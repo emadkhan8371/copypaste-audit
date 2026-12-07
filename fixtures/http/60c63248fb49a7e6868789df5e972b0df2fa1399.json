@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://pypi.org/simple/wet/",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://pypi.org/simple/wet/",
+  "body": "404 Not Found",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "note": "PyPI simple index 404 (no project)"
+}

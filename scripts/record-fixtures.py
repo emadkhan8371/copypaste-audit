@@ -27,6 +27,7 @@ URLS = {
   'https://pypi.org/pypi/mcp-server-fetch/json': 'PyPI found',
   'https://pypi.org/pypi/qiniu-mcp-server/json': 'PyPI found (spike: no source link?)',
   'https://pypi.org/pypi/wet/json': 'PyPI 404',
+  'https://pypi.org/simple/wet/': 'PyPI simple index 404 (no project)',
   'https://pypi.org/pypi/n24q02m-wet/json': 'PyPI found',
   # GitHub raw (source slice)
   'https://raw.githubusercontent.com/appcypher/awesome-mcp-servers/HEAD/README.md': 'a small awesome list (62 KB)',

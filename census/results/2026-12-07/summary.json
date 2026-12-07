@@ -1,0 +1,2350 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-07",
+  "toolVersion": "0.1.0",
+  "namesWithheld": true,
+  "complete": true,
+  "missingLists": [],
+  "lists": [
+    {
+      "slug": "punkpeye-mcp",
+      "title": "punkpeye/awesome-mcp-servers",
+      "input": "punkpeye/awesome-mcp-servers",
+      "auditedAt": "2026-12-07T21:33:07.184Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "C",
+      "stats": {
+        "reposLinked": 5066,
+        "reposFetched": 5065,
+        "reposWithReadme": 4975,
+        "reposWithCommands": 3801,
+        "commands": 5912,
+        "commandsByEcosystem": {
+          "npm": 4145,
+          "pypi": 1767
+        },
+        "uniquePackages": 4643,
+        "unpinned": {
+          "count": 5796,
+          "n": 5912,
+          "share": 0.9803788903924222
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 141,
+            "affected": 141,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.02384979702300406
+          },
+          "UNREGISTERED": {
+            "count": 31,
+            "affected": 31,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.0052435723951285524
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 18,
+            "affected": 18,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.003044654939106901
+          },
+          "NO_SOURCE_LINK": {
+            "count": 397,
+            "affected": 397,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.06715155615696888
+          },
+          "NEW_PACKAGE": {
+            "count": 118,
+            "affected": 118,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.019959404600811907
+          },
+          "DEPRECATED": {
+            "count": 57,
+            "affected": 57,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.009641407307171853
+          },
+          "PIPE_TO_SHELL": {
+            "count": 479,
+            "affected": 333,
+            "n": 5066,
+            "denominator": "repos",
+            "share": 0.06573233320173708
+          },
+          "UNPINNED": {
+            "count": 5796,
+            "affected": 5796,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.9803788903924222
+          },
+          "NO_PROVENANCE": {
+            "count": 1567,
+            "affected": 1567,
+            "n": 5912,
+            "denominator": "commands",
+            "share": 0.26505412719891747
+          },
+          "REPO_ARCHIVED": {
+            "count": 30,
+            "affected": 30,
+            "n": 5066,
+            "denominator": "repos",
+            "share": 0.005921831819976312
+          },
+          "REPO_GONE": {
+            "count": 79,
+            "affected": 79,
+            "n": 5066,
+            "denominator": "repos",
+            "share": 0.015594157125937624
+          }
+        },
+        "reposByGrade": {
+          "A": 40,
+          "B": 2927,
+          "C": 781,
+          "D": 45,
+          "F": 125,
+          "N/A": 1148
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 141,
+            "n": 5912,
+            "share": 0.02384979702300406,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 125,
+            "n": 3801,
+            "share": 0.032886082609839516,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 140,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 31,
+            "n": 5912,
+            "share": 0.0052435723951285524,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 5796,
+            "n": 5912,
+            "share": 0.9803788903924222,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 333,
+            "n": 4975,
+            "share": 0.06693467336683417,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 462,
+            "n": 479,
+            "share": 0.964509394572025,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 18,
+            "n": 2514,
+            "share": 0.007159904534606206,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 397,
+            "n": 4902,
+            "share": 0.08098735210118319,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 57,
+            "n": 5740,
+            "share": 0.009930313588850175,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 118,
+            "n": 5740,
+            "share": 0.020557491289198607,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 1,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0.00019739439399921041,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "composio-skills",
+      "title": "ComposioHQ/awesome-claude-skills",
+      "input": "ComposioHQ/awesome-claude-skills",
+      "auditedAt": "2026-12-07T21:33:22.535Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "D",
+      "stats": {
+        "reposLinked": 36,
+        "reposFetched": 36,
+        "reposWithReadme": 33,
+        "reposWithCommands": 13,
+        "commands": 25,
+        "commandsByEcosystem": {
+          "npm": 15,
+          "pypi": 10
+        },
+        "uniquePackages": 19,
+        "unpinned": {
+          "count": 25,
+          "n": 25,
+          "share": 1
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 1,
+            "affected": 1,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0.04
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 1,
+            "affected": 1,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0.04
+          },
+          "NEW_PACKAGE": {
+            "count": 0,
+            "affected": 0,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0
+          },
+          "DEPRECATED": {
+            "count": 1,
+            "affected": 1,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0.04
+          },
+          "PIPE_TO_SHELL": {
+            "count": 4,
+            "affected": 4,
+            "n": 36,
+            "denominator": "repos",
+            "share": 0.1111111111111111
+          },
+          "UNPINNED": {
+            "count": 25,
+            "affected": 25,
+            "n": 25,
+            "denominator": "commands",
+            "share": 1
+          },
+          "NO_PROVENANCE": {
+            "count": 1,
+            "affected": 1,
+            "n": 25,
+            "denominator": "commands",
+            "share": 0.04
+          },
+          "REPO_ARCHIVED": {
+            "count": 1,
+            "affected": 1,
+            "n": 36,
+            "denominator": "repos",
+            "share": 0.027777777777777776
+          },
+          "REPO_GONE": {
+            "count": 2,
+            "affected": 2,
+            "n": 36,
+            "denominator": "repos",
+            "share": 0.05555555555555555
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 8,
+          "C": 5,
+          "D": 0,
+          "F": 1,
+          "N/A": 22
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 1,
+            "n": 25,
+            "share": 0.04,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 1,
+            "n": 13,
+            "share": 0.07692307692307693,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 1,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 25,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 25,
+            "n": 25,
+            "share": 1,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 4,
+            "n": 33,
+            "share": 0.12121212121212122,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 4,
+            "n": 4,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 2,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 1,
+            "n": 15,
+            "share": 0.06666666666666667,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 1,
+            "n": 24,
+            "share": 0.041666666666666664,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 0,
+            "n": 24,
+            "share": 0,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "awesome-claude-code",
+      "title": "hesreallyhim/awesome-claude-code",
+      "input": "hesreallyhim/awesome-claude-code",
+      "auditedAt": "2026-12-07T21:33:22.652Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "B",
+      "stats": {
+        "reposLinked": 245,
+        "reposFetched": 245,
+        "reposWithReadme": 244,
+        "reposWithCommands": 124,
+        "commands": 196,
+        "commandsByEcosystem": {
+          "npm": 149,
+          "pypi": 47
+        },
+        "uniquePackages": 146,
+        "unpinned": {
+          "count": 193,
+          "n": 196,
+          "share": 0.9846938775510204
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 3,
+            "affected": 3,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.015306122448979591
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 5,
+            "affected": 5,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.025510204081632654
+          },
+          "NEW_PACKAGE": {
+            "count": 7,
+            "affected": 7,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.03571428571428571
+          },
+          "DEPRECATED": {
+            "count": 1,
+            "affected": 1,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.00510204081632653
+          },
+          "PIPE_TO_SHELL": {
+            "count": 76,
+            "affected": 48,
+            "n": 245,
+            "denominator": "repos",
+            "share": 0.19591836734693877
+          },
+          "UNPINNED": {
+            "count": 193,
+            "affected": 193,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.9846938775510204
+          },
+          "NO_PROVENANCE": {
+            "count": 28,
+            "affected": 28,
+            "n": 196,
+            "denominator": "commands",
+            "share": 0.14285714285714285
+          },
+          "REPO_ARCHIVED": {
+            "count": 2,
+            "affected": 2,
+            "n": 245,
+            "denominator": "repos",
+            "share": 0.00816326530612245
+          },
+          "REPO_GONE": {
+            "count": 1,
+            "affected": 1,
+            "n": 245,
+            "denominator": "repos",
+            "share": 0.004081632653061225
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 88,
+          "C": 58,
+          "D": 0,
+          "F": 3,
+          "N/A": 96
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 3,
+            "n": 196,
+            "share": 0.015306122448979591,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 3,
+            "n": 124,
+            "share": 0.024193548387096774,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 3,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 196,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 193,
+            "n": 196,
+            "share": 0.9846938775510204,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 48,
+            "n": 244,
+            "share": 0.19672131147540983,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 73,
+            "n": 76,
+            "share": 0.9605263157894737,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 54,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 5,
+            "n": 143,
+            "share": 0.03496503496503497,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 1,
+            "n": 193,
+            "share": 0.0051813471502590676,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 7,
+            "n": 193,
+            "share": 0.03626943005181347,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "voltagent-skills",
+      "title": "VoltAgent/awesome-agent-skills",
+      "input": "VoltAgent/awesome-agent-skills",
+      "auditedAt": "2026-12-07T21:33:24.289Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "B",
+      "stats": {
+        "reposLinked": 412,
+        "reposFetched": 412,
+        "reposWithReadme": 409,
+        "reposWithCommands": 306,
+        "commands": 567,
+        "commandsByEcosystem": {
+          "npm": 414,
+          "pypi": 153
+        },
+        "uniquePackages": 306,
+        "unpinned": {
+          "count": 557,
+          "n": 567,
+          "share": 0.982363315696649
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 3,
+            "affected": 3,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.005291005291005291
+          },
+          "UNREGISTERED": {
+            "count": 3,
+            "affected": 3,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.005291005291005291
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 14,
+            "affected": 14,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.024691358024691357
+          },
+          "NEW_PACKAGE": {
+            "count": 17,
+            "affected": 17,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.029982363315696647
+          },
+          "DEPRECATED": {
+            "count": 3,
+            "affected": 3,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.005291005291005291
+          },
+          "PIPE_TO_SHELL": {
+            "count": 51,
+            "affected": 35,
+            "n": 412,
+            "denominator": "repos",
+            "share": 0.08495145631067962
+          },
+          "UNPINNED": {
+            "count": 557,
+            "affected": 557,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.982363315696649
+          },
+          "NO_PROVENANCE": {
+            "count": 36,
+            "affected": 36,
+            "n": 567,
+            "denominator": "commands",
+            "share": 0.06349206349206349
+          },
+          "REPO_ARCHIVED": {
+            "count": 2,
+            "affected": 2,
+            "n": 412,
+            "denominator": "repos",
+            "share": 0.0048543689320388345
+          },
+          "REPO_GONE": {
+            "count": 1,
+            "affected": 1,
+            "n": 412,
+            "denominator": "repos",
+            "share": 0.0024271844660194173
+          }
+        },
+        "reposByGrade": {
+          "A": 3,
+          "B": 250,
+          "C": 61,
+          "D": 1,
+          "F": 3,
+          "N/A": 94
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 3,
+            "n": 567,
+            "share": 0.005291005291005291,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 3,
+            "n": 306,
+            "share": 0.00980392156862745,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 3,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 3,
+            "n": 567,
+            "share": 0.005291005291005291,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 557,
+            "n": 567,
+            "share": 0.982363315696649,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 35,
+            "n": 409,
+            "share": 0.08557457212713937,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 50,
+            "n": 51,
+            "share": 0.9803921568627451,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 67,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 14,
+            "n": 313,
+            "share": 0.04472843450479233,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 3,
+            "n": 561,
+            "share": 0.0053475935828877,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 17,
+            "n": 561,
+            "share": 0.030303030303030304,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "voltagent-subagents",
+      "title": "VoltAgent/awesome-claude-code-subagents",
+      "input": "VoltAgent/awesome-claude-code-subagents",
+      "auditedAt": "2026-12-07T21:33:27.292Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 8,
+        "reposFetched": 8,
+        "reposWithReadme": 7,
+        "reposWithCommands": 1,
+        "commands": 7,
+        "commandsByEcosystem": {
+          "npm": 7,
+          "pypi": 0
+        },
+        "uniquePackages": 7,
+        "unpinned": {
+          "count": 7,
+          "n": 7,
+          "share": 1
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NEW_PACKAGE": {
+            "count": 1,
+            "affected": 1,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0.14285714285714285
+          },
+          "DEPRECATED": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "PIPE_TO_SHELL": {
+            "count": 3,
+            "affected": 2,
+            "n": 8,
+            "denominator": "repos",
+            "share": 0.25
+          },
+          "UNPINNED": {
+            "count": 7,
+            "affected": 7,
+            "n": 7,
+            "denominator": "commands",
+            "share": 1
+          },
+          "NO_PROVENANCE": {
+            "count": 0,
+            "affected": 0,
+            "n": 7,
+            "denominator": "commands",
+            "share": 0
+          },
+          "REPO_ARCHIVED": {
+            "count": 0,
+            "affected": 0,
+            "n": 8,
+            "denominator": "repos",
+            "share": 0
+          },
+          "REPO_GONE": {
+            "count": 1,
+            "affected": 1,
+            "n": 8,
+            "denominator": "repos",
+            "share": 0.125
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 0,
+          "C": 3,
+          "D": 0,
+          "F": 0,
+          "N/A": 5
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 0,
+            "n": 7,
+            "share": 0,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 0,
+            "n": 1,
+            "share": 0,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 0,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 7,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 7,
+            "n": 7,
+            "share": 1,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 2,
+            "n": 7,
+            "share": 0.2857142857142857,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 3,
+            "n": 3,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 0,
+            "share": null,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 0,
+            "n": 4,
+            "share": 0,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 0,
+            "n": 7,
+            "share": 0,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 1,
+            "n": 7,
+            "share": 0.14285714285714285,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "travisvn-skills",
+      "title": "travisvn/awesome-claude-skills",
+      "input": "travisvn/awesome-claude-skills",
+      "auditedAt": "2026-12-07T21:33:27.361Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 17,
+        "reposFetched": 17,
+        "reposWithReadme": 16,
+        "reposWithCommands": 7,
+        "commands": 12,
+        "commandsByEcosystem": {
+          "npm": 6,
+          "pypi": 6
+        },
+        "uniquePackages": 8,
+        "unpinned": {
+          "count": 12,
+          "n": 12,
+          "share": 1
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NEW_PACKAGE": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "DEPRECATED": {
+            "count": 0,
+            "affected": 0,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0
+          },
+          "PIPE_TO_SHELL": {
+            "count": 2,
+            "affected": 1,
+            "n": 17,
+            "denominator": "repos",
+            "share": 0.058823529411764705
+          },
+          "UNPINNED": {
+            "count": 12,
+            "affected": 12,
+            "n": 12,
+            "denominator": "commands",
+            "share": 1
+          },
+          "NO_PROVENANCE": {
+            "count": 1,
+            "affected": 1,
+            "n": 12,
+            "denominator": "commands",
+            "share": 0.08333333333333333
+          },
+          "REPO_ARCHIVED": {
+            "count": 2,
+            "affected": 2,
+            "n": 17,
+            "denominator": "repos",
+            "share": 0.11764705882352941
+          },
+          "REPO_GONE": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "repos",
+            "share": 0
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 6,
+          "C": 1,
+          "D": 0,
+          "F": 0,
+          "N/A": 10
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 0,
+            "n": 12,
+            "share": 0,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 0,
+            "n": 7,
+            "share": 0,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 0,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 12,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 12,
+            "n": 12,
+            "share": 1,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 1,
+            "n": 16,
+            "share": 0.0625,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 2,
+            "n": 2,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 2,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 0,
+            "n": 8,
+            "share": 0,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 0,
+            "n": 12,
+            "share": 0,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 0,
+            "n": 12,
+            "share": 0,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "behisecc-skills",
+      "title": "BehiSecc/awesome-claude-skills",
+      "input": "BehiSecc/awesome-claude-skills",
+      "auditedAt": "2026-12-07T21:33:27.456Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 217,
+        "reposFetched": 217,
+        "reposWithReadme": 213,
+        "reposWithCommands": 151,
+        "commands": 266,
+        "commandsByEcosystem": {
+          "npm": 206,
+          "pypi": 60
+        },
+        "uniquePackages": 155,
+        "unpinned": {
+          "count": 258,
+          "n": 266,
+          "share": 0.9699248120300752
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 1,
+            "affected": 1,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.0037593984962406013
+          },
+          "UNREGISTERED": {
+            "count": 2,
+            "affected": 2,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.007518796992481203
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 8,
+            "affected": 8,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.03007518796992481
+          },
+          "NEW_PACKAGE": {
+            "count": 4,
+            "affected": 4,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.015037593984962405
+          },
+          "DEPRECATED": {
+            "count": 6,
+            "affected": 6,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.022556390977443608
+          },
+          "PIPE_TO_SHELL": {
+            "count": 27,
+            "affected": 18,
+            "n": 217,
+            "denominator": "repos",
+            "share": 0.08294930875576037
+          },
+          "UNPINNED": {
+            "count": 258,
+            "affected": 258,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.9699248120300752
+          },
+          "NO_PROVENANCE": {
+            "count": 22,
+            "affected": 22,
+            "n": 266,
+            "denominator": "commands",
+            "share": 0.08270676691729323
+          },
+          "REPO_ARCHIVED": {
+            "count": 1,
+            "affected": 1,
+            "n": 217,
+            "denominator": "repos",
+            "share": 0.004608294930875576
+          },
+          "REPO_GONE": {
+            "count": 3,
+            "affected": 3,
+            "n": 217,
+            "denominator": "repos",
+            "share": 0.013824884792626729
+          }
+        },
+        "reposByGrade": {
+          "A": 2,
+          "B": 121,
+          "C": 34,
+          "D": 0,
+          "F": 1,
+          "N/A": 59
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 1,
+            "n": 266,
+            "share": 0.0037593984962406013,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 1,
+            "n": 151,
+            "share": 0.006622516556291391,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 1,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 2,
+            "n": 266,
+            "share": 0.007518796992481203,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 258,
+            "n": 266,
+            "share": 0.9699248120300752,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 18,
+            "n": 213,
+            "share": 0.08450704225352113,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 27,
+            "n": 27,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 37,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 8,
+            "n": 156,
+            "share": 0.05128205128205128,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 6,
+            "n": 263,
+            "share": 0.022813688212927757,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 4,
+            "n": 263,
+            "share": 0.015209125475285171,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "heilcheng-skills",
+      "title": "heilcheng/awesome-agent-skills",
+      "input": "heilcheng/awesome-agent-skills",
+      "auditedAt": "2026-12-07T21:33:28.634Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 289,
+        "reposFetched": 289,
+        "reposWithReadme": 283,
+        "reposWithCommands": 199,
+        "commands": 471,
+        "commandsByEcosystem": {
+          "npm": 361,
+          "pypi": 110
+        },
+        "uniquePackages": 312,
+        "unpinned": {
+          "count": 471,
+          "n": 471,
+          "share": 1
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 3,
+            "affected": 3,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0.006369426751592357
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 9,
+            "affected": 9,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0.01910828025477707
+          },
+          "NEW_PACKAGE": {
+            "count": 21,
+            "affected": 21,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0.044585987261146494
+          },
+          "DEPRECATED": {
+            "count": 2,
+            "affected": 2,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0.004246284501061571
+          },
+          "PIPE_TO_SHELL": {
+            "count": 40,
+            "affected": 30,
+            "n": 289,
+            "denominator": "repos",
+            "share": 0.10380622837370242
+          },
+          "UNPINNED": {
+            "count": 471,
+            "affected": 471,
+            "n": 471,
+            "denominator": "commands",
+            "share": 1
+          },
+          "NO_PROVENANCE": {
+            "count": 30,
+            "affected": 30,
+            "n": 471,
+            "denominator": "commands",
+            "share": 0.06369426751592357
+          },
+          "REPO_ARCHIVED": {
+            "count": 0,
+            "affected": 0,
+            "n": 289,
+            "denominator": "repos",
+            "share": 0
+          },
+          "REPO_GONE": {
+            "count": 2,
+            "affected": 2,
+            "n": 289,
+            "denominator": "repos",
+            "share": 0.006920415224913495
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 165,
+          "C": 42,
+          "D": 0,
+          "F": 2,
+          "N/A": 80
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 3,
+            "n": 471,
+            "share": 0.006369426751592357,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 2,
+            "n": 199,
+            "share": 0.010050251256281407,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 3,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 471,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 471,
+            "n": 471,
+            "share": 1,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 30,
+            "n": 283,
+            "share": 0.10600706713780919,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 38,
+            "n": 40,
+            "share": 0.95,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 47,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 9,
+            "n": 313,
+            "share": 0.02875399361022364,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 2,
+            "n": 468,
+            "share": 0.004273504273504274,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 21,
+            "n": 468,
+            "share": 0.04487179487179487,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "appcypher-mcp",
+      "title": "appcypher/awesome-mcp-servers",
+      "input": "appcypher/awesome-mcp-servers",
+      "auditedAt": "2026-12-07T21:33:31.064Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 176,
+        "reposFetched": 176,
+        "reposWithReadme": 171,
+        "reposWithCommands": 132,
+        "commands": 230,
+        "commandsByEcosystem": {
+          "npm": 175,
+          "pypi": 55
+        },
+        "uniquePackages": 159,
+        "unpinned": {
+          "count": 229,
+          "n": 230,
+          "share": 0.9956521739130435
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 0,
+            "affected": 0,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 35,
+            "affected": 35,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0.15217391304347827
+          },
+          "NEW_PACKAGE": {
+            "count": 1,
+            "affected": 1,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0.004347826086956522
+          },
+          "DEPRECATED": {
+            "count": 6,
+            "affected": 6,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0.02608695652173913
+          },
+          "PIPE_TO_SHELL": {
+            "count": 15,
+            "affected": 11,
+            "n": 176,
+            "denominator": "repos",
+            "share": 0.0625
+          },
+          "UNPINNED": {
+            "count": 229,
+            "affected": 229,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0.9956521739130435
+          },
+          "NO_PROVENANCE": {
+            "count": 39,
+            "affected": 39,
+            "n": 230,
+            "denominator": "commands",
+            "share": 0.16956521739130434
+          },
+          "REPO_ARCHIVED": {
+            "count": 15,
+            "affected": 15,
+            "n": 176,
+            "denominator": "repos",
+            "share": 0.08522727272727272
+          },
+          "REPO_GONE": {
+            "count": 5,
+            "affected": 5,
+            "n": 176,
+            "denominator": "repos",
+            "share": 0.028409090909090908
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 86,
+          "C": 49,
+          "D": 0,
+          "F": 0,
+          "N/A": 41
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 0,
+            "n": 230,
+            "share": 0,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 0,
+            "n": 132,
+            "share": 0,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 0,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 230,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 229,
+            "n": 230,
+            "share": 0.9956521739130435,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 11,
+            "n": 171,
+            "share": 0.06432748538011696,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 15,
+            "n": 15,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 58,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 35,
+            "n": 159,
+            "share": 0.22012578616352202,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 6,
+            "n": 230,
+            "share": 0.02608695652173913,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 1,
+            "n": 230,
+            "share": 0.004347826086956522,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "libukai-skills",
+      "title": "libukai/awesome-agent-skills",
+      "input": "libukai/awesome-agent-skills",
+      "auditedAt": "2026-12-07T21:33:32.018Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 71,
+        "reposFetched": 71,
+        "reposWithReadme": 68,
+        "reposWithCommands": 55,
+        "commands": 84,
+        "commandsByEcosystem": {
+          "npm": 71,
+          "pypi": 13
+        },
+        "uniquePackages": 35,
+        "unpinned": {
+          "count": 82,
+          "n": 84,
+          "share": 0.9761904761904762
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 0,
+            "affected": 0,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 2,
+            "affected": 2,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0.023809523809523808
+          },
+          "NEW_PACKAGE": {
+            "count": 0,
+            "affected": 0,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0
+          },
+          "DEPRECATED": {
+            "count": 1,
+            "affected": 1,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0.011904761904761904
+          },
+          "PIPE_TO_SHELL": {
+            "count": 10,
+            "affected": 7,
+            "n": 71,
+            "denominator": "repos",
+            "share": 0.09859154929577464
+          },
+          "UNPINNED": {
+            "count": 82,
+            "affected": 82,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0.9761904761904762
+          },
+          "NO_PROVENANCE": {
+            "count": 1,
+            "affected": 1,
+            "n": 84,
+            "denominator": "commands",
+            "share": 0.011904761904761904
+          },
+          "REPO_ARCHIVED": {
+            "count": 0,
+            "affected": 0,
+            "n": 71,
+            "denominator": "repos",
+            "share": 0
+          },
+          "REPO_GONE": {
+            "count": 2,
+            "affected": 2,
+            "n": 71,
+            "denominator": "repos",
+            "share": 0.028169014084507043
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 46,
+          "C": 10,
+          "D": 0,
+          "F": 0,
+          "N/A": 15
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 0,
+            "n": 84,
+            "share": 0,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 0,
+            "n": 55,
+            "share": 0,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 0,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 84,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 82,
+            "n": 84,
+            "share": 0.9761904761904762,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 7,
+            "n": 68,
+            "share": 0.10294117647058823,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 10,
+            "n": 10,
+            "share": 1,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 10,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 2,
+            "n": 35,
+            "share": 0.05714285714285714,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 1,
+            "n": 84,
+            "share": 0.011904761904761904,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 0,
+            "n": 84,
+            "share": 0,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    },
+    {
+      "slug": "official-mcp",
+      "title": "modelcontextprotocol/servers",
+      "input": "modelcontextprotocol/servers",
+      "auditedAt": "2026-12-07T21:33:32.769Z",
+      "toolVersion": "0.1.0",
+      "tokenUsed": true,
+      "grade": "A",
+      "stats": {
+        "reposLinked": 15,
+        "reposFetched": 15,
+        "reposWithReadme": 15,
+        "reposWithCommands": 8,
+        "commands": 17,
+        "commandsByEcosystem": {
+          "npm": 16,
+          "pypi": 1
+        },
+        "uniquePackages": 14,
+        "unpinned": {
+          "count": 17,
+          "n": 17,
+          "share": 1
+        },
+        "findings": {
+          "CLAIMABLE": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "UNREGISTERED": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "IDENTITY_MISMATCH": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NO_SOURCE_LINK": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "NEW_PACKAGE": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "DEPRECATED": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "PIPE_TO_SHELL": {
+            "count": 0,
+            "affected": 0,
+            "n": 15,
+            "denominator": "repos",
+            "share": 0
+          },
+          "UNPINNED": {
+            "count": 17,
+            "affected": 17,
+            "n": 17,
+            "denominator": "commands",
+            "share": 1
+          },
+          "NO_PROVENANCE": {
+            "count": 0,
+            "affected": 0,
+            "n": 17,
+            "denominator": "commands",
+            "share": 0
+          },
+          "REPO_ARCHIVED": {
+            "count": 1,
+            "affected": 1,
+            "n": 15,
+            "denominator": "repos",
+            "share": 0.06666666666666667
+          },
+          "REPO_GONE": {
+            "count": 0,
+            "affected": 0,
+            "n": 15,
+            "denominator": "repos",
+            "share": 0
+          }
+        },
+        "reposByGrade": {
+          "A": 0,
+          "B": 8,
+          "C": 0,
+          "D": 0,
+          "F": 0,
+          "N/A": 7
+        },
+        "prereg": {
+          "M1": {
+            "numerator": 0,
+            "n": 17,
+            "share": 0,
+            "counts": "commands with CLAIMABLE",
+            "of": "all registry commands"
+          },
+          "M1b": {
+            "numerator": 0,
+            "n": 8,
+            "share": 0,
+            "counts": "repos with >= 1 CLAIMABLE",
+            "of": "repos with commands"
+          },
+          "M1c": {
+            "uniqueClaimablePackages": 0,
+            "counts": "distinct (ecosystem, name) with CLAIMABLE"
+          },
+          "M2": {
+            "numerator": 0,
+            "n": 17,
+            "share": 0,
+            "counts": "commands with UNREGISTERED",
+            "of": "all registry commands"
+          },
+          "M3": {
+            "numerator": 17,
+            "n": 17,
+            "share": 1,
+            "counts": "commands with UNPINNED",
+            "of": "all registry commands"
+          },
+          "M4": {
+            "numerator": 0,
+            "n": 15,
+            "share": 0,
+            "counts": "repos with >= 1 PIPE_TO_SHELL",
+            "of": "repos with a README"
+          },
+          "M4b": {
+            "numerator": 0,
+            "n": 0,
+            "share": null,
+            "counts": "pipe URLs flagged mutable",
+            "of": "all pipe URLs"
+          },
+          "M5": {
+            "numerator": 0,
+            "n": 4,
+            "share": 0,
+            "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+            "of": "own-by-manifest commands with known canonical names on both sides"
+          },
+          "M6": {
+            "numerator": 0,
+            "n": 14,
+            "share": 0,
+            "counts": "NO_SOURCE_LINK",
+            "of": "registered own + unknown commands"
+          },
+          "M7deprecated": {
+            "numerator": 0,
+            "n": 17,
+            "share": 0,
+            "counts": "DEPRECATED",
+            "of": "registered commands"
+          },
+          "M7new": {
+            "numerator": 0,
+            "n": 17,
+            "share": 0,
+            "counts": "NEW_PACKAGE",
+            "of": "registered commands"
+          }
+        },
+        "errors": {
+          "reposFailed": 0,
+          "lookupsFailed": 0,
+          "reposFailedShare": 0,
+          "flagged": false
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "lists": 11,
+    "dedupe": "repos-by-canonical-else-ref",
+    "auditedFrom": "2026-12-07T21:33:07.184Z",
+    "auditedTo": "2026-12-07T21:33:32.769Z",
+    "toolVersion": "0.1.0",
+    "tokenUsed": true,
+    "grade": "C",
+    "stats": {
+      "reposLinked": 6075,
+      "reposFetched": 6074,
+      "reposWithReadme": 5966,
+      "reposWithCommands": 4450,
+      "commands": 7123,
+      "commandsByEcosystem": {
+        "npm": 5069,
+        "pypi": 2054
+      },
+      "uniquePackages": 5165,
+      "unpinned": {
+        "count": 6993,
+        "n": 7123,
+        "share": 0.9817492629510038
+      },
+      "findings": {
+        "CLAIMABLE": {
+          "count": 151,
+          "affected": 151,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.02119893303383406
+        },
+        "UNREGISTERED": {
+          "count": 34,
+          "affected": 34,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.00477326968973747
+        },
+        "IDENTITY_MISMATCH": {
+          "count": 18,
+          "affected": 18,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.0025270251298610135
+        },
+        "NO_SOURCE_LINK": {
+          "count": 441,
+          "affected": 441,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.06191211568159483
+        },
+        "NEW_PACKAGE": {
+          "count": 157,
+          "affected": 157,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.02204127474378773
+        },
+        "DEPRECATED": {
+          "count": 70,
+          "affected": 70,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.009827319949459498
+        },
+        "PIPE_TO_SHELL": {
+          "count": 638,
+          "affected": 441,
+          "n": 6075,
+          "denominator": "repos",
+          "share": 0.0725925925925926
+        },
+        "UNPINNED": {
+          "count": 6993,
+          "affected": 6993,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.9817492629510038
+        },
+        "NO_PROVENANCE": {
+          "count": 1673,
+          "affected": 1673,
+          "n": 7123,
+          "denominator": "commands",
+          "share": 0.23487294679208198
+        },
+        "REPO_ARCHIVED": {
+          "count": 52,
+          "affected": 52,
+          "n": 6075,
+          "denominator": "repos",
+          "share": 0.008559670781893004
+        },
+        "REPO_GONE": {
+          "count": 90,
+          "affected": 90,
+          "n": 6075,
+          "denominator": "repos",
+          "share": 0.014814814814814815
+        }
+      },
+      "reposByGrade": {
+        "A": 43,
+        "B": 3429,
+        "C": 961,
+        "D": 46,
+        "F": 134,
+        "N/A": 1462
+      },
+      "prereg": {
+        "M1": {
+          "numerator": 151,
+          "n": 7123,
+          "share": 0.02119893303383406,
+          "counts": "commands with CLAIMABLE",
+          "of": "all registry commands"
+        },
+        "M1b": {
+          "numerator": 134,
+          "n": 4450,
+          "share": 0.0301123595505618,
+          "counts": "repos with >= 1 CLAIMABLE",
+          "of": "repos with commands"
+        },
+        "M1c": {
+          "uniqueClaimablePackages": 150,
+          "counts": "distinct (ecosystem, name) with CLAIMABLE"
+        },
+        "M2": {
+          "numerator": 34,
+          "n": 7123,
+          "share": 0.00477326968973747,
+          "counts": "commands with UNREGISTERED",
+          "of": "all registry commands"
+        },
+        "M3": {
+          "numerator": 6993,
+          "n": 7123,
+          "share": 0.9817492629510038,
+          "counts": "commands with UNPINNED",
+          "of": "all registry commands"
+        },
+        "M4": {
+          "numerator": 441,
+          "n": 5966,
+          "share": 0.07391887361716393,
+          "counts": "repos with >= 1 PIPE_TO_SHELL",
+          "of": "repos with a README"
+        },
+        "M4b": {
+          "numerator": 615,
+          "n": 638,
+          "share": 0.9639498432601881,
+          "counts": "pipe URLs flagged mutable",
+          "of": "all pipe URLs"
+        },
+        "M5": {
+          "numerator": 18,
+          "n": 2686,
+          "share": 0.006701414743112435,
+          "counts": "own-by-manifest commands with IDENTITY_MISMATCH",
+          "of": "own-by-manifest commands with known canonical names on both sides"
+        },
+        "M6": {
+          "numerator": 441,
+          "n": 5663,
+          "share": 0.07787391841779975,
+          "counts": "NO_SOURCE_LINK",
+          "of": "registered own + unknown commands"
+        },
+        "M7deprecated": {
+          "numerator": 70,
+          "n": 6938,
+          "share": 0.010089362928797925,
+          "counts": "DEPRECATED",
+          "of": "registered commands"
+        },
+        "M7new": {
+          "numerator": 157,
+          "n": 6938,
+          "share": 0.02262899971173249,
+          "counts": "NEW_PACKAGE",
+          "of": "registered commands"
+        }
+      },
+      "errors": {
+        "reposFailed": 1,
+        "lookupsFailed": 0,
+        "reposFailedShare": 0.0001646090534979424,
+        "flagged": false
+      }
+    }
+  }
+}

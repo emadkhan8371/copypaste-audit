@@ -653,6 +653,7 @@ function parseRunnerArgs(r: RunnerMatch, label: string, args: string[], ctx: Lin
   const pkgs: string[] = [];
   let recorded = false;
   let fromGiven = false;
+  const fromPkgs: string[] = [];
   let j = 0;
   for (; j < args.length; j++) {
     const a = args[j]!;
@@ -668,6 +669,7 @@ function parseRunnerArgs(r: RunnerMatch, label: string, args: string[], ctx: Lin
         const v = takeValue();
         if (v !== undefined) {
           pkgs.push(v);
+          fromPkgs.push(v);
           fromGiven = true;
         }
         continue;
@@ -710,11 +712,14 @@ function parseRunnerArgs(r: RunnerMatch, label: string, args: string[], ctx: Lin
     if (ctx.check !== true && readPackage(a, 'pypi', false).k === 'invalid') break;
     pkgs.push(a);
   }
-  if (pkgs.length === 0) {
+  // D2: `--from <spec>` names the package wherever it appears (`uv tool install tool --from git+…`);
+  // positional tokens are then the executables it provides, never packages.
+  const finalPkgs = fromGiven ? fromPkgs : pkgs;
+  if (finalPkgs.length === 0) {
     if (!recorded && !(args.length === 0 && ctx.context === 'inline')) noPackage();
     return j;
   }
-  for (const p of pkgs) emitPackage(p, 'pypi', label, ctx);
+  for (const p of finalPkgs) emitPackage(p, 'pypi', label, ctx);
   return j;
 }
 

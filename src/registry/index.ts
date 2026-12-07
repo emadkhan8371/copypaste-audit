@@ -1,7 +1,7 @@
 // Slice B owns this directory. Contract: DEFINITIONS.md D6.
 import { builtinModules } from 'node:module';
 import { normalizeName, packageKey } from '../names.js';
-import type { Claimability, Ecosystem, Http, HttpResponse, PackageFacts, RepoRef } from '../types.js';
+import type { Claimability, Ecosystem, Http, HttpRequest, HttpResponse, PackageFacts, RepoRef } from '../types.js';
 import { parseGitHubRepo as parseGitHub } from './github.js';
 import { STDLIB_MODULE_NAMES } from './stdlib.js';
 
@@ -51,9 +51,9 @@ function facts(ecosystem: Ecosystem, name: string, normalizedName: string, statu
   };
 }
 
-async function get(http: Http, url: string): Promise<HttpResponse> {
+async function get(http: Http, url: string, init?: HttpRequest): Promise<HttpResponse> {
   try {
-    return await http.get(url);
+    return await http.get(url, init);
   } catch {
     return { status: 0, url, body: '', headers: {} };
   }
@@ -66,6 +66,10 @@ export function npmUrl(name: string): string {
 }
 
 /** PyPI JSON API URL for a name (PEP 503-normalised here). */
+export function pypiSimpleUrl(name: string): string {
+  return `https://pypi.org/simple/${normalizeName('pypi', name)}/`;
+}
+
 export function pypiUrl(name: string): string {
   return `https://pypi.org/pypi/${normalizeName('pypi', name)}/json`;
 }
@@ -192,7 +196,14 @@ async function fetchNpm(http: Http, name: string, normalized: string): Promise<P
 /** GET the PyPI project → found / not-found / error. Claimability is set per spelling by resolvePyPI. */
 async function fetchPyPI(http: Http, name: string, normalized: string): Promise<PackageFacts> {
   const res = await get(http, pypiUrl(normalized));
-  if (res.status === 404) return facts('pypi', name, normalized, 'not-found');
+  if (res.status === 404) {
+    // D6: the JSON API answers 404 for a project that exists with zero releases (all deleted, or
+    // registered empty). The simple index still lists it, and the name cannot be claimed.
+    const simple = await get(http, pypiSimpleUrl(normalized), { headers: { accept: 'application/vnd.pypi.simple.v1+json' } });
+    if (simple.status === 404) return facts('pypi', name, normalized, 'not-found');
+    if (simple.status !== 200) return facts('pypi', name, normalized, 'error');
+    return facts('pypi', name, normalized, 'found'); // registered, no releases: no version facts
+  }
   if (res.status !== 200) return facts('pypi', name, normalized, 'error');
   const doc = parseObject(res.body);
   if (!doc) return facts('pypi', name, normalized, 'error');

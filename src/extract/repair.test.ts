@@ -223,3 +223,15 @@ describe('A11 no-package raw', () => {
     expect(skips('cd app; sudo pnpm install --frozen-lockfile')).toEqual(['no-package:pnpm install --frozen-lockfile']);
   });
 });
+
+describe('D2: --from names the package wherever it appears', () => {
+  it('uv tool install <exe> --from git+… → vcs skip, the executable is not a package', () => {
+    const r = extract('```bash\nuv tool install learn-faster --from git+https://github.com/o/r\n```');
+    expect(r.commands.map((c) => c.name)).toEqual([]);
+    expect(r.skipped.map((s) => s.reason)).toContain('vcs');
+  });
+  it('uv tool install <exe> --from <pypi spec> → the spec is the package', () => {
+    const r = extract('```bash\nuv tool install learn --from learn-kit==1.2.0\n```');
+    expect(r.commands.map((c) => `${c.name}@${c.version}`)).toEqual(['learn-kit@==1.2.0']);
+  });
+});

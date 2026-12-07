@@ -105,4 +105,15 @@ them (a repo name next to such a finding points straight at the README line). Th
 
 ## Changes after finalising
 
-(none yet)
+- **7 Dec 2026, after census run 1 (quality gate 2).** The hand audit of every `CLAIMABLE` /
+  `UNREGISTERED` command in run 1 found two mechanical faults, fixed in DEFINITIONS (change log):
+  PyPI answers 404 on its JSON API for a project that exists with zero releases (3 names were
+  wrongly called claimable; the tool now confirms on the simple index), and `uv tool install <exe>
+  --from <spec>` read the executable as the package (1 name). Run 2 used the same code otherwise,
+  the same date and the same HTTP cache (under 24 hours old), so it differs from run 1 only by these
+  fixes: its `CLAIMABLE` / `UNREGISTERED` set is run 1's minus those 4, with nothing added. Both runs'
+  raw files are kept. The published numbers are run 2's.
+- The hand audit's README classification (is each flagged line a live install instruction, a
+  conditional "once published" note, a binary of a package installed earlier, a prohibition, or an
+  example) is published next to M1 / M1b / M1c and M2 as their precision. The parser was not tuned
+  to those classes: the audited data is what gets published.

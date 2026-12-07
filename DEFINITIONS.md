@@ -217,3 +217,7 @@ scored in v1.
   normalisation, scoped placeholders, check mode; D5 curl value flags; D6 name as written,
   validity for every npm name incl. core modules, PyPI stdlib names, case-variant collisions;
   D7 REPO_GONE needs GraphQL, URL unescaping, placeholder owners; D8 helpers per ecosystem.
+- 7 Dec 2026 (after census run 1, from the G3 hand audit; see PREREG "Changes after finalising"):
+  D2 `--from <spec>` names the package wherever it appears (`uv tool install <exe> --from <spec>`);
+  D6 a PyPI JSON-API 404 is confirmed on the simple index (`/simple/<name>/`): a project listed
+  there with zero releases is registered (`found`), never claimable.

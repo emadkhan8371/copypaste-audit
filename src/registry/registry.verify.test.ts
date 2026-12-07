@@ -26,7 +26,8 @@ describe('clause 1: lookup URLs', () => {
   it('PyPI: PEP 503 normalised name', async () => {
     const http = createMapHttp({});
     await createRegistry(http).lookup('pypi', 'Foo__Bar..Baz');
-    expect(http.calls).toEqual(['GET https://pypi.org/pypi/foo-bar-baz/json']);
+    // D6 (change log): a JSON-API 404 is confirmed on the simple index.
+    expect(http.calls).toEqual(['GET https://pypi.org/pypi/foo-bar-baz/json', 'GET https://pypi.org/simple/foo-bar-baz/']);
   });
 });
 
@@ -258,7 +259,21 @@ describe('clause 2: PyPI', () => {
   it('PyPI makes no npm calls', async () => {
     const http = createMapHttp({});
     await createRegistry(http).lookup('pypi', 'wet');
-    expect(http.calls).toEqual(['GET https://pypi.org/pypi/wet/json']);
+    expect(http.calls).toEqual(['GET https://pypi.org/pypi/wet/json', 'GET https://pypi.org/simple/wet/']);
+  });
+});
+
+describe('D6: PyPI project with zero releases', () => {
+  it('JSON API 404 but simple index 200 → found, not claimable', async () => {
+    const http = createMapHttp({ 'https://pypi.org/simple/graphify-x/': { status: 200, body: '{"files":[]}' } });
+    const f = await createRegistry(http).lookup('pypi', 'graphify-x');
+    expect(f.status).toBe('found');
+    expect(f.claimability).toBeNull();
+  });
+  it('simple index error → error, never claimable', async () => {
+    const http = createMapHttp({ 'https://pypi.org/simple/flaky-x/': { status: 503 } });
+    const f = await createRegistry(http).lookup('pypi', 'flaky-x');
+    expect(f.status).toBe('error');
   });
 });
 

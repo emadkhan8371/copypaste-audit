@@ -112,8 +112,20 @@ them (a repo name next to such a finding points straight at the README line). Th
   --from <spec>` read the executable as the package (1 name). Run 2 used the same code otherwise,
   the same date and the same HTTP cache (under 24 hours old), so it differs from run 1 only by these
   fixes: its `CLAIMABLE` / `UNREGISTERED` set is run 1's minus those 4, with nothing added. Both runs'
-  raw files are kept. The published numbers are run 2's.
-- The hand audit's README classification (is each flagged line a live install instruction, a
+  raw files are kept.
+- **7 Dec 2026, run 3.** A check of the remaining PyPI claims against the full PyPI project index
+  found names PyPI would refuse as too similar to an existing project (same name once some or all
+  of `-` `.` `_` are removed). The tool now applies that rule (DEFINITIONS D6 change log). Run 3 is
+  run 2 with that fix, same date and cache: 4 commands moved from `CLAIMABLE` to `UNREGISTERED`, none
+  added. The published numbers are run 3's.
+- The re-check's README classification (is each flagged line a live install instruction, a
   conditional "once published" note, a binary of a package installed earlier, a prohibition, or an
   example) is published next to M1 / M1b / M1c and M2 as their precision. The parser was not tuned
-  to those classes: the audited data is what gets published.
+  to those classes: the audited data is what gets published. The README leads with the re-checked
+  count of live install instructions and shows M1 beside it; the results page leads with M1 and
+  shows the re-checked count beside it. The re-check was done by AI agents (Claude), not people;
+  their briefs and the labelling rule are in `audit/`.
+- **Correction (7 Dec 2026).** Wherever this file says "labellers", "checked by hand" or "hand
+  audit", the work was done by AI agents (Claude) working independently of the tool's code, not by
+  people: the two test-set labellers, the pilot check and the G3 re-check. The original wording above
+  is left as finalised.

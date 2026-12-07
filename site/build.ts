@@ -343,7 +343,7 @@ export interface AuditSummary {
 function auditLine(a: AuditSummary | null, code: 'CLAIMABLE' | 'UNREGISTERED'): string {
   if (!a) return '';
   const r = a.results[code];
-  return ` <em class="audit">Hand audit: ${num(r.counted.commands)} of the ${num(r.flagged)} are live install instructions (in ${num(r.counted.repos)} repos); the rest are "once published" notes, binaries of a package installed earlier, prohibitions and examples. <a href="data/audit.json">data/audit.json</a></em>`;
+  return ` <em class="audit">Independent re-check: ${num(r.counted.commands)} of the ${num(r.flagged)} are live install instructions (in ${num(r.counted.repos)} repos); the rest are "once published" notes, binaries of a package installed earlier, prohibitions and examples. <a href="data/audit.json">data/audit.json</a></em>`;
 }
 
 export async function buildSite(opts: BuildOptions): Promise<string[]> {

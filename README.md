@@ -1,14 +1,15 @@
 # copypaste-audit
 
-**95 install commands in the biggest AI-agent awesome-lists tell you to run a package name that
-does not exist, and that anyone could register today.** Hand-verified, 7 Dec 2026.
+**92 install commands in the biggest AI-agent awesome-lists tell you to run a package name that
+does not exist, and that anyone could register today.** Census of 7 Dec 2026, every finding
+independently re-checked.
 
 The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
 extensions, plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain 7,123 `npx` / `uvx` / `pip install` commands. The tool flags
-151 that name an unregistered, claimable package. Hand-checking every one of them left **95 live
-install instructions in 88 repos** (58 npm, 37 PyPI). The rest were "once published" notes,
+147 that name an unregistered, claimable package. Re-checking every one of them left **92 live
+install instructions in 85 repos** (58 npm, 34 PyPI). The rest were "once published" notes,
 binaries of a package installed earlier in the same README, "don't run this" warnings and
-examples. Whoever registers one of those 95 names first gets their code run by everyone who
+examples. Whoever registers one of those 92 names first gets their code run by everyone who
 follows the README, and by every agent that installs MCP servers from a list.
 
 Results: [census page](https://emadkhan8371.github.io/copypaste-audit/) ·
@@ -63,10 +64,10 @@ as clean and never as claimable.
 
 | Metric (PREREG) | Result | n |
 | --- | --- | --- |
-| M1 claimable commands (tool) | 151 (2.1%) | 7,123 commands |
-| … of which live install instructions (hand audit) | **95** in 88 repos | 151 checked by hand |
-| M2 unregistered, not claimable (tool) | 34 (0.5%) | 7,123 commands |
-| … of which live install instructions (hand audit) | 24 in 21 repos | 34 checked by hand |
+| M1 claimable commands (tool) | 147 (2.1%) | 7,123 commands |
+| … of which live install instructions (re-check) | **92** in 85 repos | all 147 re-checked |
+| M2 unregistered, not claimable (tool) | 38 (0.5%) | 7,123 commands |
+| … of which live install instructions (re-check) | 27 in 24 repos | all 38 re-checked |
 | M3 not pinned to an exact version | 6,993 (98.2%) | 7,123 commands |
 | M4 repos telling you to pipe a script into a shell | 441 (7.4%) | 5,966 repos with a README |
 | M5 own package points at a different source repo | 18 (0.7%) | 2,686 own-package commands |
@@ -76,16 +77,20 @@ Repos linked from several lists are counted once.
 
 ### How much to trust these numbers
 
-- **Parser.** Scored against 40 hand-labelled READMEs (two independent labellers), 25 used for
-  development and 15 held out: precision and recall 1.000 on both. `pnpm golden:fetch` then
+- **Parser.** Scored against 40 labelled READMEs (labelled independently by two AI agents, the
+  few disagreements resolved against DEFINITIONS.md), 25 used for development and 15 held out:
+  precision and recall 1.000 on both. `pnpm golden:fetch` then
   `pnpm golden` reproduces it from READMEs pinned by commit and hash.
-- **Every claimable / unregistered finding was checked by hand** (registries re-queried with plain
-  `curl`, README line read and labelled under [one written rule](audit/RULE.md)). Registry facts:
-  189 of 192 held in run 1; the 3 misses were PyPI projects with zero releases, which the tool now
-  checks. A random 100 of the other 9,394 findings: 97 correct, 2 wrong, 1 disputed. Counts:
-  [`audit.json`](census/results/2026-12-07/audit.json).
-- **Preregistered.** Lists, metrics and denominators were committed before the census ran. One
-  dated change after run 1 (the two fixes above, then run 2) is recorded in PREREG.md.
+- **Every claimable / unregistered finding was re-checked independently.** The reviewers were AI
+  agents (Claude) working without the tool's code: they re-queried the registries with plain `curl`
+  and read each README line, and one more agent labelled every item under
+  [one written rule](audit/RULE.md) ([briefs](audit/)). In run 1 the registry facts held for 189 of
+  192; the misses were PyPI projects with zero releases. A full-index check then found 3 more PyPI
+  names that PyPI would refuse as too similar to an existing project. The tool now checks both, and
+  run 3 is the published one. A random 100 of the other 9,394 findings: 97 correct, 2 wrong,
+  1 disputed. Counts: [`audit.json`](census/results/2026-12-07/audit.json).
+- **Preregistered.** Lists, metrics and denominators were committed before the census ran. The
+  changes made after run 1 (the fixes above, then runs 2 and 3) are dated in PREREG.md.
 
 ## Disclosure
 
@@ -102,7 +107,7 @@ Nothing in this project registers, reserves or squats any name it finds.
   scripts are not read.
 - npm and PyPI only (no Docker, Homebrew, cargo, go). GitHub links only.
 - The tool cannot tell a live instruction from a "once published" note or a binary of a package
-  installed earlier; that is why the headline is the hand-audited count. It flags; you judge.
+  installed earlier; that is why the headline is the re-checked count. It flags; you judge.
 - npm's punctuation-collision rule is approximated (registry search plus the stripped name).
 
 ## Development

@@ -10,7 +10,7 @@
       "slug": "punkpeye-mcp",
       "title": "punkpeye/awesome-mcp-servers",
       "input": "punkpeye/awesome-mcp-servers",
-      "auditedAt": "2026-12-07T21:33:07.184Z",
+      "auditedAt": "2026-12-07T21:48:11.545Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "C",
@@ -32,18 +32,18 @@
         },
         "findings": {
           "CLAIMABLE": {
-            "count": 141,
-            "affected": 141,
+            "count": 138,
+            "affected": 138,
             "n": 5912,
             "denominator": "commands",
-            "share": 0.02384979702300406
+            "share": 0.02334235453315291
           },
           "UNREGISTERED": {
-            "count": 31,
-            "affected": 31,
+            "count": 34,
+            "affected": 34,
             "n": 5912,
             "denominator": "commands",
-            "share": 0.0052435723951285524
+            "share": 0.005751014884979702
           },
           "IDENTITY_MISMATCH": {
             "count": 18,
@@ -113,33 +113,33 @@
           "A": 40,
           "B": 2927,
           "C": 781,
-          "D": 45,
-          "F": 125,
+          "D": 48,
+          "F": 122,
           "N/A": 1148
         },
         "prereg": {
           "M1": {
-            "numerator": 141,
+            "numerator": 138,
             "n": 5912,
-            "share": 0.02384979702300406,
+            "share": 0.02334235453315291,
             "counts": "commands with CLAIMABLE",
             "of": "all registry commands"
           },
           "M1b": {
-            "numerator": 125,
+            "numerator": 122,
             "n": 3801,
-            "share": 0.032886082609839516,
+            "share": 0.032096816627203366,
             "counts": "repos with >= 1 CLAIMABLE",
             "of": "repos with commands"
           },
           "M1c": {
-            "uniqueClaimablePackages": 140,
+            "uniqueClaimablePackages": 137,
             "counts": "distinct (ecosystem, name) with CLAIMABLE"
           },
           "M2": {
-            "numerator": 31,
+            "numerator": 34,
             "n": 5912,
-            "share": 0.0052435723951285524,
+            "share": 0.005751014884979702,
             "counts": "commands with UNREGISTERED",
             "of": "all registry commands"
           },
@@ -205,7 +205,7 @@
       "slug": "composio-skills",
       "title": "ComposioHQ/awesome-claude-skills",
       "input": "ComposioHQ/awesome-claude-skills",
-      "auditedAt": "2026-12-07T21:33:22.535Z",
+      "auditedAt": "2026-12-07T21:48:26.902Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "D",
@@ -400,7 +400,7 @@
       "slug": "awesome-claude-code",
       "title": "hesreallyhim/awesome-claude-code",
       "input": "hesreallyhim/awesome-claude-code",
-      "auditedAt": "2026-12-07T21:33:22.652Z",
+      "auditedAt": "2026-12-07T21:48:27.036Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "B",
@@ -595,7 +595,7 @@
       "slug": "voltagent-skills",
       "title": "VoltAgent/awesome-agent-skills",
       "input": "VoltAgent/awesome-agent-skills",
-      "auditedAt": "2026-12-07T21:33:24.289Z",
+      "auditedAt": "2026-12-07T21:48:28.819Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "B",
@@ -790,7 +790,7 @@
       "slug": "voltagent-subagents",
       "title": "VoltAgent/awesome-claude-code-subagents",
       "input": "VoltAgent/awesome-claude-code-subagents",
-      "auditedAt": "2026-12-07T21:33:27.292Z",
+      "auditedAt": "2026-12-07T21:48:31.650Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -985,7 +985,7 @@
       "slug": "travisvn-skills",
       "title": "travisvn/awesome-claude-skills",
       "input": "travisvn/awesome-claude-skills",
-      "auditedAt": "2026-12-07T21:33:27.361Z",
+      "auditedAt": "2026-12-07T21:48:31.680Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -1180,7 +1180,7 @@
       "slug": "behisecc-skills",
       "title": "BehiSecc/awesome-claude-skills",
       "input": "BehiSecc/awesome-claude-skills",
-      "auditedAt": "2026-12-07T21:33:27.456Z",
+      "auditedAt": "2026-12-07T21:48:31.778Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -1375,7 +1375,7 @@
       "slug": "heilcheng-skills",
       "title": "heilcheng/awesome-agent-skills",
       "input": "heilcheng/awesome-agent-skills",
-      "auditedAt": "2026-12-07T21:33:28.634Z",
+      "auditedAt": "2026-12-07T21:48:33.029Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -1397,18 +1397,18 @@
         },
         "findings": {
           "CLAIMABLE": {
-            "count": 3,
-            "affected": 3,
+            "count": 2,
+            "affected": 2,
             "n": 471,
             "denominator": "commands",
-            "share": 0.006369426751592357
+            "share": 0.004246284501061571
           },
           "UNREGISTERED": {
-            "count": 0,
-            "affected": 0,
+            "count": 1,
+            "affected": 1,
             "n": 471,
             "denominator": "commands",
-            "share": 0
+            "share": 0.0021231422505307855
           },
           "IDENTITY_MISMATCH": {
             "count": 0,
@@ -1478,33 +1478,33 @@
           "A": 0,
           "B": 165,
           "C": 42,
-          "D": 0,
-          "F": 2,
+          "D": 1,
+          "F": 1,
           "N/A": 80
         },
         "prereg": {
           "M1": {
-            "numerator": 3,
+            "numerator": 2,
             "n": 471,
-            "share": 0.006369426751592357,
+            "share": 0.004246284501061571,
             "counts": "commands with CLAIMABLE",
             "of": "all registry commands"
           },
           "M1b": {
-            "numerator": 2,
+            "numerator": 1,
             "n": 199,
-            "share": 0.010050251256281407,
+            "share": 0.005025125628140704,
             "counts": "repos with >= 1 CLAIMABLE",
             "of": "repos with commands"
           },
           "M1c": {
-            "uniqueClaimablePackages": 3,
+            "uniqueClaimablePackages": 2,
             "counts": "distinct (ecosystem, name) with CLAIMABLE"
           },
           "M2": {
-            "numerator": 0,
+            "numerator": 1,
             "n": 471,
-            "share": 0,
+            "share": 0.0021231422505307855,
             "counts": "commands with UNREGISTERED",
             "of": "all registry commands"
           },
@@ -1570,7 +1570,7 @@
       "slug": "appcypher-mcp",
       "title": "appcypher/awesome-mcp-servers",
       "input": "appcypher/awesome-mcp-servers",
-      "auditedAt": "2026-12-07T21:33:31.064Z",
+      "auditedAt": "2026-12-07T21:48:35.361Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -1765,7 +1765,7 @@
       "slug": "libukai-skills",
       "title": "libukai/awesome-agent-skills",
       "input": "libukai/awesome-agent-skills",
-      "auditedAt": "2026-12-07T21:33:32.018Z",
+      "auditedAt": "2026-12-07T21:48:36.367Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -1960,7 +1960,7 @@
       "slug": "official-mcp",
       "title": "modelcontextprotocol/servers",
       "input": "modelcontextprotocol/servers",
-      "auditedAt": "2026-12-07T21:33:32.769Z",
+      "auditedAt": "2026-12-07T21:48:37.123Z",
       "toolVersion": "0.1.0",
       "tokenUsed": true,
       "grade": "A",
@@ -2155,8 +2155,8 @@
   "aggregate": {
     "lists": 11,
     "dedupe": "repos-by-canonical-else-ref",
-    "auditedFrom": "2026-12-07T21:33:07.184Z",
-    "auditedTo": "2026-12-07T21:33:32.769Z",
+    "auditedFrom": "2026-12-07T21:48:11.545Z",
+    "auditedTo": "2026-12-07T21:48:37.123Z",
     "toolVersion": "0.1.0",
     "tokenUsed": true,
     "grade": "C",
@@ -2178,18 +2178,18 @@
       },
       "findings": {
         "CLAIMABLE": {
-          "count": 151,
-          "affected": 151,
+          "count": 147,
+          "affected": 147,
           "n": 7123,
           "denominator": "commands",
-          "share": 0.02119893303383406
+          "share": 0.020637371893864945
         },
         "UNREGISTERED": {
-          "count": 34,
-          "affected": 34,
+          "count": 38,
+          "affected": 38,
           "n": 7123,
           "denominator": "commands",
-          "share": 0.00477326968973747
+          "share": 0.005334830829706584
         },
         "IDENTITY_MISMATCH": {
           "count": 18,
@@ -2259,33 +2259,33 @@
         "A": 43,
         "B": 3429,
         "C": 961,
-        "D": 46,
-        "F": 134,
+        "D": 50,
+        "F": 130,
         "N/A": 1462
       },
       "prereg": {
         "M1": {
-          "numerator": 151,
+          "numerator": 147,
           "n": 7123,
-          "share": 0.02119893303383406,
+          "share": 0.020637371893864945,
           "counts": "commands with CLAIMABLE",
           "of": "all registry commands"
         },
         "M1b": {
-          "numerator": 134,
+          "numerator": 130,
           "n": 4450,
-          "share": 0.0301123595505618,
+          "share": 0.029213483146067417,
           "counts": "repos with >= 1 CLAIMABLE",
           "of": "repos with commands"
         },
         "M1c": {
-          "uniqueClaimablePackages": 150,
+          "uniqueClaimablePackages": 146,
           "counts": "distinct (ecosystem, name) with CLAIMABLE"
         },
         "M2": {
-          "numerator": 34,
+          "numerator": 38,
           "n": 7123,
-          "share": 0.00477326968973747,
+          "share": 0.005334830829706584,
           "counts": "commands with UNREGISTERED",
           "of": "all registry commands"
         },

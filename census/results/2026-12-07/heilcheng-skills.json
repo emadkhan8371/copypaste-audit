@@ -4,7 +4,7 @@
     "name": "copypaste-audit",
     "version": "0.1.0"
   },
-  "auditedAt": "2026-12-07T21:33:28.634Z",
+  "auditedAt": "2026-12-07T21:48:33.029Z",
   "tokenUsed": true,
   "source": {
     "input": "heilcheng/awesome-agent-skills",
@@ -21388,7 +21388,7 @@
           "ecosystem": "pypi",
           "role": "own",
           "codes": [
-            "CLAIMABLE",
+            "UNREGISTERED",
             "UNPINNED"
           ]
         }
@@ -21409,7 +21409,7 @@
         }
       ],
       "findings": [],
-      "grade": "F"
+      "grade": "D"
     },
     {
       "repo": {
@@ -32499,7 +32499,7 @@
             {
               "code": "NEW_PACKAGE",
               "severity": "medium",
-              "message": "The npm package agent-data-tools was first published 26 days before this audit (2026-11-10).",
+              "message": "The npm package agent-data-tools was first published 27 days before this audit (2026-11-10).",
               "ecosystem": "npm",
               "package": "agent-data-tools",
               "lines": [
@@ -38783,8 +38783,8 @@
     },
     "uniquePackages": 312,
     "findingsByCode": {
-      "CLAIMABLE": 3,
-      "UNREGISTERED": 0,
+      "CLAIMABLE": 2,
+      "UNREGISTERED": 1,
       "IDENTITY_MISMATCH": 0,
       "NO_SOURCE_LINK": 9,
       "NEW_PACKAGE": 21,
@@ -38799,8 +38799,8 @@
       "A": 0,
       "B": 165,
       "C": 42,
-      "D": 0,
-      "F": 2,
+      "D": 1,
+      "F": 1,
       "N/A": 80
     },
     "pipeToShell": 40,

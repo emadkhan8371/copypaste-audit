@@ -221,3 +221,7 @@ scored in v1.
   D2 `--from <spec>` names the package wherever it appears (`uv tool install <exe> --from <spec>`);
   D6 a PyPI JSON-API 404 is confirmed on the simple index (`/simple/<name>/`): a project listed
   there with zero releases is registered (`found`), never claimable.
+  D6 PyPI claimability now applies PyPI's own similarity refusal, approximated like npm's: a valid,
+  absent name is `similar-name-exists` when a spelling with some or all of its separators removed is
+  an existing project (`cpa-index` vs `cpaindex`, `cpa-demo-mcp` vs `cpademo-mcp`); if a
+  lookup fails, claimability is unknown. PyPI's confusable-letter rule (l/1, o/0) is not applied.

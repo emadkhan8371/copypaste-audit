@@ -120,6 +120,21 @@ function pypiClaimability(name: string, normalized: string): Claimability {
 }
 const stripPunct = (s: string) => s.toLowerCase().replace(/[._-]/g, '');
 
+/** PEP 503 name → every spelling with a non-empty subset of its separators removed, fully stripped first. Capped at 4 separators (15 spellings); beyond that only the fully stripped one. */
+export function separatorVariants(normalized: string): string[] {
+  const parts = normalized.split('-');
+  const k = parts.length - 1;
+  if (k === 0) return [];
+  if (k > 4) return [parts.join('')];
+  const out: string[] = [];
+  for (let mask = (1 << k) - 1; mask >= 1; mask--) {
+    let v = parts[0]!;
+    for (let i = 1; i <= k; i++) v += (mask & (1 << (i - 1)) ? '' : '-') + parts[i]!;
+    out.push(v);
+  }
+  return out;
+}
+
 interface Claim {
   claimability: Claimability | null;
   similarTo: string | null;
@@ -264,10 +279,20 @@ async function resolveNpm(http: Http, name: string, normalized: string, shared: 
 }
 
 /** The caller's result on top of the shared PyPI answer. */
-async function resolvePyPI(name: string, normalized: string, shared: Promise<PackageFacts>): Promise<PackageFacts> {
+async function resolvePyPI(http: Http, name: string, normalized: string, shared: Promise<PackageFacts>): Promise<PackageFacts> {
   const base = await shared;
   if (base.status !== 'not-found') return base;
-  return { ...base, name, claimability: pypiClaimability(name, normalized), similarTo: null };
+  const claimability = pypiClaimability(name, normalized);
+  if (claimability !== 'claimable') return { ...base, name, claimability, similarTo: null };
+  // D6: PyPI refuses a new name that equals an existing project once `.`, `-`, `_` are removed
+  // (warehouse "too similar"). Approximation: every spelling with some of the name's separators
+  // removed (`cpa-demo-mcp` → `cpademo-mcp`, `cpa-demomcp`, `cpademomcp`), on the simple index.
+  for (const variant of separatorVariants(normalized)) {
+    const res = await get(http, pypiSimpleUrl(variant), { headers: { accept: 'application/vnd.pypi.simple.v1+json' } });
+    if (res.status === 200) return { ...base, name, claimability: 'similar-name-exists', similarTo: variant };
+    if (res.status !== 404) return { ...base, name, claimability: null, similarTo: null };
+  }
+  return { ...base, name, claimability, similarTo: null };
 }
 
 export function createRegistry(http: Http): Registry {
@@ -293,7 +318,7 @@ export function createRegistry(http: Http): Registry {
         base = run.catch(() => facts(ecosystem, name, normalized, 'error'));
         shared.set(key, base);
       }
-      const resolved = ecosystem === 'npm' ? resolveNpm(http, name, normalized, base) : resolvePyPI(name, normalized, base);
+      const resolved = ecosystem === 'npm' ? resolveNpm(http, name, normalized, base) : resolvePyPI(http, name, normalized, base);
       const p = resolved.catch(() => facts(ecosystem, name, normalized, 'error'));
       perSpelling.set(spellingKey, p);
       return p;

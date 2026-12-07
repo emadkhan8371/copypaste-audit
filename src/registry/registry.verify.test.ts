@@ -27,7 +27,8 @@ describe('clause 1: lookup URLs', () => {
     const http = createMapHttp({});
     await createRegistry(http).lookup('pypi', 'Foo__Bar..Baz');
     // D6 (change log): a JSON-API 404 is confirmed on the simple index.
-    expect(http.calls).toEqual(['GET https://pypi.org/pypi/foo-bar-baz/json', 'GET https://pypi.org/simple/foo-bar-baz/']);
+    expect(http.calls.slice(0, 3)).toEqual(['GET https://pypi.org/pypi/foo-bar-baz/json', 'GET https://pypi.org/simple/foo-bar-baz/', 'GET https://pypi.org/simple/foobarbaz/']);
+    expect(http.calls).toHaveLength(5); // + foobar-baz, foo-barbaz
   });
 });
 
@@ -260,6 +261,32 @@ describe('clause 2: PyPI', () => {
     const http = createMapHttp({});
     await createRegistry(http).lookup('pypi', 'wet');
     expect(http.calls).toEqual(['GET https://pypi.org/pypi/wet/json', 'GET https://pypi.org/simple/wet/']);
+  });
+});
+
+describe('D6: PyPI punctuation collision', () => {
+  it('cpa-index is refused when cpaindex exists → similar-name-exists, not claimable', async () => {
+    const http = createMapHttp({ 'https://pypi.org/simple/cpaindex/': { status: 200, body: '{}' } });
+    const f = await createRegistry(http).lookup('pypi', 'cpa-index');
+    expect(f.claimability).toBe('similar-name-exists');
+    expect(f.similarTo).toBe('cpaindex');
+  });
+  it('partial collision: cpa-demo-mcp is refused when cpademo-mcp exists', async () => {
+    const http = createMapHttp({ 'https://pypi.org/simple/cpademo-mcp/': { status: 200, body: '{}' } });
+    const f = await createRegistry(http).lookup('pypi', 'cpa-demo-mcp');
+    expect(f.claimability).toBe('similar-name-exists');
+    expect(f.similarTo).toBe('cpademo-mcp');
+  });
+  it('collision lookup error → claimability unknown, never claimable', async () => {
+    const http = createMapHttp({ 'https://pypi.org/simple/flakyx/': { status: 503 } });
+    const f = await createRegistry(http).lookup('pypi', 'flaky-x');
+    expect(f.claimability).toBeNull();
+  });
+  it('no punctuation → no extra lookup', async () => {
+    const http = createMapHttp({});
+    const f = await createRegistry(http).lookup('pypi', 'plainname');
+    expect(f.claimability).toBe('claimable');
+    expect(http.calls).toHaveLength(2);
   });
 });
 

@@ -4,7 +4,7 @@
     "name": "copypaste-audit",
     "version": "0.1.0"
   },
-  "auditedAt": "2026-12-07T21:33:07.184Z",
+  "auditedAt": "2026-12-07T21:48:11.545Z",
   "tokenUsed": true,
   "source": {
     "input": "punkpeye/awesome-mcp-servers",
@@ -406963,7 +406963,7 @@
             {
               "code": "NEW_PACKAGE",
               "severity": "medium",
-              "message": "The npm package tailprint was first published 25 days before this audit (2026-11-11).",
+              "message": "The npm package tailprint was first published 26 days before this audit (2026-11-11).",
               "ecosystem": "npm",
               "package": "tailprint",
               "lines": [
@@ -415984,7 +415984,7 @@
           "ecosystem": "pypi",
           "role": "own",
           "codes": [
-            "CLAIMABLE",
+            "UNREGISTERED",
             "UNPINNED"
           ]
         }
@@ -415992,7 +415992,7 @@
       "pipeToShell": [],
       "skipped": [],
       "findings": [],
-      "grade": "F"
+      "grade": "D"
     },
     {
       "repo": {
@@ -457014,7 +457014,7 @@
           "ecosystem": "pypi",
           "role": "own",
           "codes": [
-            "CLAIMABLE",
+            "UNREGISTERED",
             "UNPINNED"
           ]
         }
@@ -457029,7 +457029,7 @@
         }
       ],
       "findings": [],
-      "grade": "F"
+      "grade": "D"
     },
     {
       "repo": {
@@ -482701,7 +482701,7 @@
           "ecosystem": "pypi",
           "role": "own",
           "codes": [
-            "CLAIMABLE",
+            "UNREGISTERED",
             "UNPINNED"
           ]
         }
@@ -482722,7 +482722,7 @@
         }
       ],
       "findings": [],
-      "grade": "F"
+      "grade": "D"
     },
     {
       "repo": {
@@ -564895,8 +564895,8 @@
     },
     "uniquePackages": 4643,
     "findingsByCode": {
-      "CLAIMABLE": 141,
-      "UNREGISTERED": 31,
+      "CLAIMABLE": 138,
+      "UNREGISTERED": 34,
       "IDENTITY_MISMATCH": 18,
       "NO_SOURCE_LINK": 397,
       "NEW_PACKAGE": 118,
@@ -564911,8 +564911,8 @@
       "A": 40,
       "B": 2927,
       "C": 781,
-      "D": 45,
-      "F": 125,
+      "D": 48,
+      "F": 122,
       "N/A": 1148
     },
     "pipeToShell": 479,

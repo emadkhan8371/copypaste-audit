@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "census": "2026-12-07 (run 2)",
-  "method": "Every CLAIMABLE and UNREGISTERED command was re-checked by hand: registry re-queried with plain curl (npm package, scope org/user endpoints, punctuation-stripped name and search; PyPI JSON API and simple index), and the README line read and labelled under one written rule (audit/RULE.md). Labels from run 1 carry over: run 2 flags a strict subset of run 1.",
+  "census": "2026-12-07 (run 3)",
+  "method": "Every CLAIMABLE and UNREGISTERED command was independently re-checked by AI reviewer agents (Claude), working without the tool's code: registries re-queried with plain curl (npm package, scope org/user endpoints, punctuation-stripped name and search; PyPI JSON API and simple index), and each README line read. One further agent then re-labelled all items under a single written rule (audit/RULE.md). Labels carry over between runs: runs 2 and 3 flag a subset of run 1. PyPI claims were also checked against the full PyPI project index for punctuation collisions.",
   "labels": {
     "counted": "following the README as written makes npx/uvx/pip/npm fetch this exact name from the public registry",
     "bin_after_install": "a command of a differently-named package that the same README installs first",
@@ -13,45 +13,46 @@
   },
   "results": {
     "CLAIMABLE": {
-      "flagged": 151,
+      "flagged": 147,
       "byLabel": {
-        "counted": 95,
+        "counted": 92,
         "prohibition": 12,
-        "conditional": 10,
+        "conditional": 9,
         "bin_after_install": 27,
         "example": 4,
         "disputed": 2,
         "other_registry": 1
       },
       "counted": {
-        "commands": 95,
-        "repos": 88,
-        "uniqueNames": 95,
+        "commands": 92,
+        "repos": 85,
+        "uniqueNames": 92,
         "byEcosystem": {
-          "pypi": 37,
+          "pypi": 34,
           "npm": 58
         }
       },
-      "precision": 0.629
+      "precision": 0.626
     },
     "UNREGISTERED": {
-      "flagged": 34,
+      "flagged": 38,
       "byLabel": {
-        "counted": 24,
-        "conditional": 5,
+        "counted": 27,
+        "conditional": 6,
         "example": 3,
         "other_registry": 1,
         "prohibition": 1
       },
       "counted": {
-        "commands": 24,
-        "repos": 21,
-        "uniqueNames": 24,
+        "commands": 27,
+        "repos": 24,
+        "uniqueNames": 27,
         "byEcosystem": {
-          "npm": 24
+          "npm": 24,
+          "pypi": 3
         }
       },
-      "precision": 0.706
+      "precision": 0.711
     }
   },
   "registryFactsRun1": {
@@ -66,5 +67,6 @@
     "wrong": 2,
     "disputed": 1,
     "note": "2 wrong = install commands quoted as examples inside prose sentences (UNPINNED); disputed = `npx tsc` flagged DEPRECATED (it does fetch the deprecated `tsc` package outside a TypeScript project)"
-  }
+  },
+  "reviewers": "AI agents (Claude), not people. Their briefs are in audit/."
 }

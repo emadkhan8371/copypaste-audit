@@ -48,5 +48,13 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "marked": "^18.4.0",
     "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emadkhan8371/copypaste-audit.git"
+  },
+  "homepage": "https://github.com/emadkhan8371/copypaste-audit#readme",
+  "bugs": {
+    "url": "https://github.com/emadkhan8371/copypaste-audit/issues"
   }
 }

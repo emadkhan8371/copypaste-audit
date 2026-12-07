@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://pypi.org/pypi/wet/json",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://pypi.org/pypi/wet/json",
+  "body": "{\"message\": \"Not Found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "PyPI 404"
+}

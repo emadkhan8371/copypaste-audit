@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://raw.githubusercontent.com/kukapay/crypto-news-mcp/HEAD/pyproject.toml",
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "url": "https://raw.githubusercontent.com/kukapay/crypto-news-mcp/HEAD/pyproject.toml",
+  "body": "[project]\nname = \"crypto-news-mcp\"\nversion = \"0.1.0\"\ndescription = \"Add your description here\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\ndependencies = [\n    \"httpx>=0.28.1\",\n    \"mcp[cli]>=1.6.0\",\n    \"python-dotenv>=1.1.0\",\n]\n",
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  }
+ },
+ "note": "root pyproject.toml"
+}

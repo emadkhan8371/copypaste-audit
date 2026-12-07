@@ -1,0 +1,298 @@
+{
+ "4DA-Systems__4DA": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@4da/mcp-server",
+    "normalized": "@4da/mcp-server",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "LamantinAI__kaeru": {
+  "commands": [],
+  "pipeToShell": 1
+ },
+ "Phygital-Brain__phygital-key-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@phygital-key/mcp",
+    "normalized": "@phygital-key/mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 2
+ },
+ "Tommertom__awesome-ionic-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "awesome-ionic-mcp",
+    "normalized": "awesome-ionic-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "Tommkruix__archprint": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "archprint",
+    "normalized": "archprint",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "eslint",
+    "normalized": "eslint",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "Toraastrta__sphior-code": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@sphior/scan",
+    "normalized": "@sphior/scan",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "sphior-code-mcp",
+    "normalized": "sphior-code-mcp",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "skills",
+    "normalized": "skills",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "aimdb-dev__aimdb": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@aimdb/aimdb-wasm-adapter",
+    "normalized": "@aimdb/aimdb-wasm-adapter",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "ajipurn__fida": {
+  "commands": [],
+  "pipeToShell": 1
+ },
+ "bunkerity__bunkerweb-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "bunkerweb-mcp",
+    "normalized": "bunkerweb-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "ellmos-ai__ellmos-codecommander-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "ellmos-codecommander-mcp",
+    "normalized": "ellmos-codecommander-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "horw__esp-mcp": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "jessedu29260-netizen__booboo": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@booboo-brain/cli",
+    "normalized": "@booboo-brain/cli",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "create-booboo",
+    "normalized": "create-booboo",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "mambalabsdev__mcp-domain-to-linkedin-url-resolver": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@mambalabsdev/mcp-domain-to-linkedin-url-resolver",
+    "normalized": "@mambalabsdev/mcp-domain-to-linkedin-url-resolver",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "mambalabsdev__mcp-site-crawler-links-tables": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@mambalabsdev/mcp-site-crawler-links-tables",
+    "normalized": "@mambalabsdev/mcp-site-crawler-links-tables",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "n24q02m__wet-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "n24q02m-wet",
+    "normalized": "n24q02m-wet",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "pouriaetab__llmledger": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "llmledger-mcp",
+    "normalized": "llmledger-mcp",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "skills",
+    "normalized": "skills",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "qiniu__qiniu-mcp-server": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "qiniu-mcp-server",
+    "normalized": "qiniu-mcp-server",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "@modelcontextprotocol/inspector",
+    "normalized": "@modelcontextprotocol/inspector",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 2
+ },
+ "qq418716640__botbell-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@botbell/mcp-server",
+    "normalized": "@botbell/mcp-server",
+    "pinned": false
+   },
+   {
+    "ecosystem": "pypi",
+    "name": "botbell",
+    "normalized": "botbell",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "@botbell/sdk",
+    "normalized": "@botbell/sdk",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "richer-richard__fenestra": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "theserverlessdev__wsc": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "wsc-mcp",
+    "normalized": "wsc-mcp",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "wsc-lint",
+    "normalized": "wsc-lint",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "wrangler",
+    "normalized": "wrangler",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "thu-lawyer__china-law-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "china-law-mcp",
+    "normalized": "china-law-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "touchlinewire__touchlinewire-mcp": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "vercel__next-devtools-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "add-mcp",
+    "normalized": "add-mcp",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "next-devtools-mcp",
+    "normalized": "next-devtools-mcp",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "@next/codemod",
+    "normalized": "@next/codemod",
+    "pinned": false
+   },
+   {
+    "ecosystem": "npm",
+    "name": "agent-browser",
+    "normalized": "agent-browser",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ }
+}

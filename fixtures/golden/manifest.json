@@ -1,0 +1,293 @@
+{
+ "note": "Test-set READMEs pinned by commit and content hash, fetched with `pnpm golden:fetch`. 2 dev and 2 holdout READMEs are withheld until the disclosure date because they name unregistered packages; the published scores were computed on all 40.",
+ "readmes": [
+  {
+   "key": "4DA-Systems__4DA",
+   "split": "dev",
+   "repo": "4DA-Systems/4DA",
+   "commit": "d62f4a8ac648bd47b65ae42989bf76a447249b8b",
+   "path": "README.md",
+   "sha256": "420a63db47f29d42cb6711b5b3cc7b30c1c045b07fee9c632189bdd1b76aed57"
+  },
+  {
+   "key": "AIops-tools__TrueNAS-AIops",
+   "split": "holdout",
+   "repo": "AIops-tools/TrueNAS-AIops",
+   "commit": "8eabb1b2ab75acd1d200876c94c1550bc5c52274",
+   "path": "README.md",
+   "sha256": "664cb3b52bba1d15b59f58b807f5f28863cdbcdd229229c4b27745a8283e8135"
+  },
+  {
+   "key": "DrMkdaddy__cat-burglar",
+   "split": "holdout",
+   "repo": "DrMkdaddy/cat-burglar",
+   "commit": "2f1c96c5ffa3bd60b9769034acf5657a8a628334",
+   "path": "README.md",
+   "sha256": "335a3fb4422fec96c78543228b05e79ecea776235183d9a2718820d24034133d"
+  },
+  {
+   "key": "LamantinAI__kaeru",
+   "split": "dev",
+   "repo": "LamantinAI/kaeru",
+   "commit": "b095f00e079ecd9c9845fa5e0783943ce05b91d1",
+   "path": "README.md",
+   "sha256": "4ed18caf46166f4395cdf7230cfa2f463b200419c52ee365e0a8633ea7653b7b"
+  },
+  {
+   "key": "MakeaMouse__fish-bridge-mcp",
+   "split": "holdout",
+   "repo": "MakeaMouse/fish-bridge-mcp",
+   "commit": "e995e569fbb9bb396fa26f82c5c0d4445cea204e",
+   "path": "README.md",
+   "sha256": "4701926e139dce83002a9de1a989ca0fdb84b196e569fd893587da0335b132b2"
+  },
+  {
+   "key": "MervinPraison__praisonai-mcp",
+   "split": "holdout",
+   "repo": "MervinPraison/praisonai-mcp",
+   "commit": "266476e39aa735b6450556161153a380916f8010",
+   "path": "README.md",
+   "sha256": "8bef04cd8d5609a0b3d501c28fcf0e5c978db671f1e8f38ac2571d8b39a9ad4d"
+  },
+  {
+   "key": "Phygital-Brain__phygital-key-mcp",
+   "split": "dev",
+   "repo": "Phygital-Brain/phygital-key-mcp",
+   "commit": "f00079e52ba175bda66d1a7bf56503418f7bc0f5",
+   "path": "README.md",
+   "sha256": "86242115f827647a8c4ae1fd9408147e2b90a43fbdd630bc98d2e62f3f2a245e"
+  },
+  {
+   "key": "SecurityRonin__docx-mcp",
+   "split": "holdout",
+   "repo": "SecurityRonin/docx-mcp",
+   "commit": "9c0c0b7694d8123e82fe6b7c480899890dca0695",
+   "path": "README.md",
+   "sha256": "5507482636fcd8ab6f14927e859cf3b5ff21884de014efeed23f8cddb844508d"
+  },
+  {
+   "key": "Tommertom__awesome-ionic-mcp",
+   "split": "dev",
+   "repo": "Tommertom/awesome-ionic-mcp",
+   "commit": "1353ea2d2f4dbe41ec4b078f32a67e1a939fd62a",
+   "path": "README.md",
+   "sha256": "2f2671839e64dfeb9ea5e5d49779340d9ecddcfe0f692695f5cc10470f5e2749"
+  },
+  {
+   "key": "Tommkruix__archprint",
+   "split": "dev",
+   "repo": "Tommkruix/archprint",
+   "commit": "52e63c2f136982be23ca2416dfbe622b2ce2d3fd",
+   "path": "README.md",
+   "sha256": "9dd365b639054e9f2ba0fb2a7c3914298b5218b3d4e79c52c42bc930199ba031"
+  },
+  {
+   "key": "Toraastrta__sphior-code",
+   "split": "dev",
+   "repo": "Toraastrta/sphior-code",
+   "commit": "c444390e53bfc03034f6456dba51378096ca7abf",
+   "path": "README.md",
+   "sha256": "971e765a6bc27ce03a4a454b7abd126fec08391323586d364d3b0fffc2f8c716"
+  },
+  {
+   "key": "Yocoolab__mcp-server",
+   "split": "holdout",
+   "repo": "Yocoolab/mcp-server",
+   "commit": "0dbf167e455f44d497f93907cf0e445775c997b4",
+   "path": "README.md",
+   "sha256": "2420d3d4f972520e48ba76e72784e4dedca105fce2f0d49f1d65fe87cc95acfc"
+  },
+  {
+   "key": "aimdb-dev__aimdb",
+   "split": "dev",
+   "repo": "aimdb-dev/aimdb",
+   "commit": "b4817ff6d605ff5ae558306ab2684a550e833ca6",
+   "path": "README.md",
+   "sha256": "b808d3165bc6b5504180ef2b9b9b176e5dad86507114fa672ab814bd8e5fead7"
+  },
+  {
+   "key": "ajipurn__fida",
+   "split": "dev",
+   "repo": "ajipurn/fida",
+   "commit": "3ad58f5d3228895c72e8f6161a3c86fc57159d89",
+   "path": "README.md",
+   "sha256": "b10088a2e970ae518dd8db8a2fa15f202bb43822c42218e1ba7784e46db23f05"
+  },
+  {
+   "key": "bit2beat__bitrix24-mcp",
+   "split": "holdout",
+   "repo": "bit2beat/bitrix24-mcp",
+   "commit": "db97cb41e747d9848e9fa35b62b88a535542c544",
+   "path": "README.md",
+   "sha256": "2674be6ef861d2553632545600291c5576987d4b88284b51e89297f29d6d60e9"
+  },
+  {
+   "key": "bunkerity__bunkerweb-mcp",
+   "split": "dev",
+   "repo": "bunkerity/bunkerweb-mcp",
+   "commit": "2d4c2362347682f1b72a265c86e0c3e1cc83e9e4",
+   "path": "README.md",
+   "sha256": "c431ea85bd4c3db5e3c3f34f4b5987b5cd40c557b319a756c80b1ff376149343"
+  },
+  {
+   "key": "dearlordylord__5e-quint",
+   "split": "holdout",
+   "repo": "dearlordylord/5e-quint",
+   "commit": "9a7ddef51bec9d502a076c1db23f93e74f33eaa9",
+   "path": "README.md",
+   "sha256": "9d9a1ca6ebefe9c36347f8f2955436796eb4f5831594d607dd40a06f7c718e4a"
+  },
+  {
+   "key": "ellmos-ai__ellmos-codecommander-mcp",
+   "split": "dev",
+   "repo": "ellmos-ai/ellmos-codecommander-mcp",
+   "commit": "889d0ba8a4b1b6072942fe50ea6ff5c8cc5887ef",
+   "path": "README.md",
+   "sha256": "b114ce962a00322d629d29c703fc5784d65434ef0cc55efa10af1f94132cd055"
+  },
+  {
+   "key": "gambadio__apple-productivity-mcp",
+   "split": "holdout",
+   "repo": "gambadio/apple-productivity-mcp",
+   "commit": "68fdccd4e43a7dfa76ae17b781991993a55f18da",
+   "path": "README.md",
+   "sha256": "712b7eaac570993f8a878e5e28abfcdde0df422faf4625c2cff6e3d8ecffcfe9"
+  },
+  {
+   "key": "getmockd__mockd",
+   "split": "holdout",
+   "repo": "getmockd/mockd",
+   "commit": "45c2906b095a0428842faaa931afab0edbde3fdb",
+   "path": "README.md",
+   "sha256": "32228fa875a05f2cb089c7e42ea27aa7b5f863acfe63f36366bbe616888894a9"
+  },
+  {
+   "key": "horw__esp-mcp",
+   "split": "dev",
+   "repo": "horw/esp-mcp",
+   "commit": "28afddf9ff41ada117bb45fd49b526d3bf89749e",
+   "path": "README.md",
+   "sha256": "630cd45a89e557bf4db50023bb7e64b177091ef2a70c86ce9b0dd36fc1f9f0fd"
+  },
+  {
+   "key": "jessedu29260-netizen__booboo",
+   "split": "dev",
+   "repo": "jessedu29260-netizen/booboo",
+   "commit": "7580fcf2e9b8a8ae242a681e178e767e3ac644bc",
+   "path": "README.md",
+   "sha256": "7f0cf159e9fb675c059bcb9341ad77b59ca7d9ced12bc73146674beef1d0e476"
+  },
+  {
+   "key": "mambalabsdev__mcp-domain-to-linkedin-url-resolver",
+   "split": "dev",
+   "repo": "mambalabsdev/mcp-domain-to-linkedin-url-resolver",
+   "commit": "012d6d241c29b97250bbfdda7400e562e6548df8",
+   "path": "README.md",
+   "sha256": "ef71bd54b3b05e73c46a3a7c5b5821e68abbe596fefc1990fcf4cb25b37adad7"
+  },
+  {
+   "key": "mambalabsdev__mcp-site-crawler-links-tables",
+   "split": "dev",
+   "repo": "mambalabsdev/mcp-site-crawler-links-tables",
+   "commit": "94b03c565562ffb3e88f9b97452af8aa6695e25b",
+   "path": "README.md",
+   "sha256": "1bee4094d37ac1094b2d35e4fb0e84b156781090320af0651ca83c1f9cef10b1"
+  },
+  {
+   "key": "n24q02m__wet-mcp",
+   "split": "dev",
+   "repo": "n24q02m/wet-mcp",
+   "commit": "6337c53b13e538843a1b1ca177ca90e100d508d6",
+   "path": "README.md",
+   "sha256": "c3b61178947f88c7bd8bc363b61621398e1f2b454251e1f9b0ee92eb4a75f7f4"
+  },
+  {
+   "key": "neufagents__mcp-triage",
+   "split": "holdout",
+   "repo": "neufagents/mcp-triage",
+   "commit": "443fefac8a2bcea27bf60af4d4d1f3159705d911",
+   "path": "README.md",
+   "sha256": "454e4c6e8a5b6a12416884f1f760fb8a677d37fc199e388a6d6c2a3653323695"
+  },
+  {
+   "key": "pouriaetab__llmledger",
+   "split": "dev",
+   "repo": "pouriaetab/llmledger",
+   "commit": "15d9f958b79084efb689e77b95665dcf80e56ec4",
+   "path": "README.md",
+   "sha256": "fa448af70214166f63e4ddef617016ea60768d3036d83004d66002ce7a278729"
+  },
+  {
+   "key": "qiniu__qiniu-mcp-server",
+   "split": "dev",
+   "repo": "qiniu/qiniu-mcp-server",
+   "commit": "52dd33532655721816b3efb61285522ec94c485a",
+   "path": "README.md",
+   "sha256": "05db31d6f9b567a528a54a5d36c79f3e1c924a85e98d2c069311b895b20690b5"
+  },
+  {
+   "key": "qq418716640__botbell-mcp",
+   "split": "dev",
+   "repo": "qq418716640/botbell-mcp",
+   "commit": "d0be4179f8ae82790938bf095985a8011fc34fc5",
+   "path": "README.md",
+   "sha256": "51335bfa70782a6e829fdba85b8fad3d90973c830d4596b81d1bf400fe3cbcac"
+  },
+  {
+   "key": "richer-richard__fenestra",
+   "split": "dev",
+   "repo": "richer-richard/fenestra",
+   "commit": "44beeced8965c00d9a94b565dffb2163c4e98680",
+   "path": "README.md",
+   "sha256": "fec405acd79333e226de179ee98e9d36a6c1b0c191225e998fc115d788a26a90"
+  },
+  {
+   "key": "shlim-t__labview-mcp",
+   "split": "holdout",
+   "repo": "shlim-t/labview-mcp",
+   "commit": "17e2f0823e0ba0526663e8f4eb35dc47b54ff4c5",
+   "path": "README.md",
+   "sha256": "18cb52ff82e2f87a263d7290ad9148f2465caf1f9507445dbb34e76fbf6e60a1"
+  },
+  {
+   "key": "takumi0706__google-calendar-mcp",
+   "split": "holdout",
+   "repo": "takumi0706/google-calendar-mcp",
+   "commit": "ec82c3a41d26cedc540035d653a82b86803ee6a3",
+   "path": "README.md",
+   "sha256": "0c3eda39f124d513a47c8cac2a000dcfcec099084cd377d15cd1ea755bd70e40"
+  },
+  {
+   "key": "theserverlessdev__wsc",
+   "split": "dev",
+   "repo": "theserverlessdev/wsc",
+   "commit": "5ecd1e8b0ad7316aaef7f56c6688ae17970610aa",
+   "path": "README.md",
+   "sha256": "ddcbda433af83f661de748d35db2ba8586f71534cfefd35bcbc9e2012987a1e8"
+  },
+  {
+   "key": "thu-lawyer__china-law-mcp",
+   "split": "dev",
+   "repo": "thu-lawyer/china-law-mcp",
+   "commit": "a8e5a0d9c40cd1f8eda6c144c64176dfb4b7ed24",
+   "path": "README.md",
+   "sha256": "c1637621c7d1ce7dfd6aa5eef78454d389cda8dab9c15a353a9174a992374f9d"
+  },
+  {
+   "key": "touchlinewire__touchlinewire-mcp",
+   "split": "dev",
+   "repo": "touchlinewire/touchlinewire-mcp",
+   "commit": "13c9051e0a50c34b14277295bcb599543745f72e",
+   "path": "README.md",
+   "sha256": "8056ff8b22d377e9bc4c4e55c57579ed9038f7f2d99e3cad7f0f0be974470ad9"
+  },
+  {
+   "key": "vercel__next-devtools-mcp",
+   "split": "dev",
+   "repo": "vercel/next-devtools-mcp",
+   "commit": "1b212fcfcdcbe258fde6a1111ae75a3d522692bf",
+   "path": "README.md",
+   "sha256": "977660cbe8c9aaf0d77a73c52c819ef27ea8fde7bca677390b14d6740c2b59e6"
+  }
+ ]
+}

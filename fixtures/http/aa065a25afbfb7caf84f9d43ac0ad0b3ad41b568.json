@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://raw.githubusercontent.com/emadkhan8371/definitely-not-a-repo-cpa/HEAD/README.md",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://raw.githubusercontent.com/emadkhan8371/definitely-not-a-repo-cpa/HEAD/README.md",
+  "body": "404: Not Found",
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  }
+ },
+ "note": "404 (gone repo)"
+}

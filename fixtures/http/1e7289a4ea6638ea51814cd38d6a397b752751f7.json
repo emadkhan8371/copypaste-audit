@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/mcp_remote",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/mcp_remote",
+  "body": "{\"error\":\"Not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "npm 404; punctuation-collides with mcp-remote"
+}

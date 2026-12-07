@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://raw.githubusercontent.com/zcaceres/fetch-mcp/HEAD/package.json",
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "url": "https://raw.githubusercontent.com/zcaceres/fetch-mcp/HEAD/package.json",
+  "body": "{\n  \"name\": \"mcp-fetch-server\",\n  \"version\": \"2.0.1\",\n  \"description\": \"MCP server and CLI for fetching web content as HTML, Markdown, plain text, JSON, or YouTube transcripts\",\n  \"type\": \"module\",\n  \"main\": \"dist/index.js\",\n  \"license\": \"MIT\",\n  \"author\": \"zcaceres (@zachcaceres zach.dev)\",\n  \"contributors\": [\n    \"pwilkin (ilintar@gmail.com)\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/zcaceres/fetch-mcp.git\"\n  },\n  \"homepage\": \"https://fetch.zach.dev\",\n  \"bugs\": {\n    \"url\": \"https://github.com/zcaceres/fetch-mcp/issues\"\n  },\n  \"files\": [\n    \"dist\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"scripts\": {\n    \"build\": \"bun build src/index.ts src/cli.ts --outdir dist --target node --external jsdom --external @mozilla/readability --external turndown\",\n    \"prepublishOnly\": \"bun run build\",\n    \"dev\": \"bun run --watch src/index.ts\",\n    \"start\": \"bun run src/index.ts\",\n    \"harness\": \"bun run cli/main.ts\",\n    \"test\": \"bun test\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"lint\": \"biome ci .\",\n    \"lint:fix\": \"biome check --write .\",\n    \"verify:replay\": \"bun run build && bun run src/integrations/replay/runner.ts --replay\",\n    \"verify:live\": \"bun run build && bun run src/integrations/replay/runner.ts --live\",\n    \"publish:npm\": \"bun run build && bun test && npm publish\"\n  },\n  \"bin\": {\n    \"mcp-fetch-server\": \"dist/index.js\",\n    \"mcp-fetch\": \"dist/cli.js\"\n  },\n  \"engines\": {\n    \"node\": \">=22\"\n  },\n  \"keywords\": [\n    \"mcp\",\n    \"fetch\",\n    \"web\",\n    \"scrape\",\n    \"markdown\",\n    \"youtube\",\n    \"transcript\"\n  ],\n  \"dependencies\": {\n    \"@modelcontextprotocol/sdk\": \"^1.32.2\",\n    \"@mozilla/readability\": \"^0.6.0\",\n    \"jsdom\": \"^28.1.0\",\n    \"turndown\": \"^7.2.2\",\n    \"zod\": \"^4.6.7\"\n  },\n  \"devDependencies\": {\n    \"@biomejs/biome\": \"^2.6.9\",\n    \"@types/bun\": \"^1.4.5\",\n    \"@types/jsdom\": \"^28.0.0\",\n    \"@types/mozilla__readability\": \"^0.4.2\",\n    \"@types/turndown\": \"^5.0.6\",\n    \"typescript\": \"^7.0.2\"\n  }\n}\n",
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  }
+ },
+ "note": "root package.json"
+}

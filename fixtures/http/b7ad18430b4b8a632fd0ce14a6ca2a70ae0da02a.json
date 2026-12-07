@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/cpa-demo-unclaimed-two",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/cpa-demo-unclaimed-two",
+  "body": "{\"error\":\"Not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "npm 404 unscoped"
+}

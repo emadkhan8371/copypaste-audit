@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://raw.githubusercontent.com/kukapay/crypto-news-mcp/HEAD/package.json",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://raw.githubusercontent.com/kukapay/crypto-news-mcp/HEAD/package.json",
+  "body": "404: Not Found",
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  }
+ },
+ "note": "expected 404"
+}

@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/cpademounclaimedtwo",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/cpademounclaimedtwo",
+  "body": "{\"error\":\"Not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "stripped-name direct lookup"
+}

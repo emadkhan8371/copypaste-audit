@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/demomcp",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/demomcp",
+  "body": "{\"error\":\"Not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "stripped-name lookup for e2e demo name"
+}

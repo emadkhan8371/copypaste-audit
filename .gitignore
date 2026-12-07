@@ -1,0 +1,14 @@
+node_modules
+dist
+.cache
+coverage
+*.log
+.env*
+census/results-raw/
+
+# local-only (public tree)
+fixtures/golden/readmes/
+fixtures/golden/holdout/readmes/
+*.withheld.json
+site/dist/
+census/results-raw/

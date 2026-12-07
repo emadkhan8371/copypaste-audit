@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/-/org/modelcontextprotocol/package",
+  "body": null
+ },
+ "response": {
+  "status": 200,
+  "url": "https://registry.npmjs.org/-/org/modelcontextprotocol/package",
+  "body": "{\"@modelcontextprotocol/sdk\":\"write\",\"@modelcontextprotocol/create-server\":\"write\",\"@modelcontextprotocol/server-everything\":\"write\",\"@modelcontextprotocol/server-gdrive\":\"write\",\"@modelcontextprotocol/server-postgres\":\"write\",\"@modelcontextprotocol/server-puppeteer\":\"write\",\"@modelcontextprotocol/server-slack\":\"write\",\"@modelcontextprotocol/inspector\":\"write\",\"@modelcontextprotocol/inspector-client\":\"write\",\"@modelcontextprotocol/inspector-server\":\"write\",\"@modelcontextprotocol/server-brave-search\":\"write\",\"@modelcontextprotocol/server-filesystem\":\"write\",\"@modelcontextprotocol/server-github\":\"write\",\"@modelcontextprotocol/server-google-maps\":\"write\",\"@modelcontextprotocol/server-memory\":\"write\",\"@modelcontextprotocol/server-sequential-thinking\":\"write\",\"@modelcontextprotocol/server-gitlab\":\"write\",\"@modelcontextprotocol/server-everart\":\"write\",\"@modelcontextprotocol/server-aws-kb-retrieval\":\"write\",\"@modelcontextprotocol/server-redis\":\"write\",\"@modelcontextprotocol/inspector-cli\":\"write\",\"@modelcontextprotocol/conformance\":\"write\",\"@modelcontextprotocol/ext-apps\":\"write\",\"@modelcontextprotocol/server-budget-allocator\":\"write\",\"@modelcontextprotocol/server-cohort-heatmap\":\"write\",\"@modelcontextprotocol/server-customer-segmentation\":\"write\",\"@modelcontextprotocol/server-map\":\"write\",\"@modelcontextprotocol/server-pdf\":\"write\",\"@modelcontextprotocol/server-scenario-modeler\":\"write\",\"@modelcontextprotocol/server-shadertoy\":\"write\",\"@modelcontextprotocol/server-sheet-music\":\"write\",\"@modelcontextprotocol/server-system-monitor\":\"write\",\"@modelcontextprotocol/server-threejs\":\"write\",\"@modelcontextprotocol/server-transcript\":\"write\",\"@modelcontextprotocol/server-video-resource\":\"write\",\"@modelcontextprotocol/server-wiki-explorer\":\"write\",\"@modelcontextprotocol/server-basic-preact\":\"write\",\"@modelcontextprotocol/server-basic-react\":\"write\",\"@modelcontextprotocol/server-basic-solid\":\"write\",\"@modelcontextprotocol/server-basic-svelte\":\"write\",\"@modelcontextprotocol/server-basic-vanillajs\":\"write\",\"@modelcontextprotocol/server-basic-vue\":\"write\",\"@modelcontextprotocol/server-debug\":\"write\",\"@modelcontextprotocol/express\":\"write\",\"@modelcontextprotocol/hono\":\"write\",\"@modelcontextprotocol/fastify\":\"write\",\"@modelcontextprotocol/client\":\"write\",\"@modelcontextprotocol/server\":\"write\",\"@modelcontextprotocol/node\":\"write\",\"@modelcontextprotocol/server-lazy-auth\":\"write\",\"@modelcontextprotocol/core\":\"write\",\"@modelcontextprotocol/codemod\":\"write\",\"@modelcontextprotocol/server-legacy\":\"write\",\"@modelcontextprotocol/ext-tasks\":\"write\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "scope lookup 200 = scope-owned"
+}

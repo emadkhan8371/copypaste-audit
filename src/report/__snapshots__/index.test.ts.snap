@@ -1,0 +1,478 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderCheck > matches the snapshot (no colour) 1`] = `
+"copypaste-audit check
+Command:  npx -y x && curl https://example.sh | sh
+Found:    1 registry command(s), 1 pipe-to-shell, 1 skipped
+
+Findings by code
+  CODE           SEVERITY  COUNT
+  PIPE_TO_SHELL  medium        1
+  UNPINNED       low           1
+
+Findings
+   PIPE_TO_SHELL  Pipes https://example.sh to a shell (mutable URL).  (L1)
+   UNPINNED  npm:x  x is not pinned to an exact version.  (L1)
+
+Skipped
+   [placeholder]  your-package
+"
+`;
+
+exports[`renderJson > matches the snapshot 1`] = `
+"{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "copypaste-audit",
+    "version": "0.1.0"
+  },
+  "auditedAt": "2026-12-07T10:00:00.000Z",
+  "tokenUsed": false,
+  "source": {
+    "input": "punkpeye/awesome-mcp-servers",
+    "kind": "github-repo",
+    "repo": {
+      "owner": "punkpeye",
+      "name": "awesome-mcp-servers"
+    }
+  },
+  "repos": [
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "clean-mcp"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "clean-mcp",
+            "normalizedName": "clean-mcp",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 12,
+                "text": "npx -y clean-mcp",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": null,
+          "sourceRepoCanonical": null,
+          "findings": []
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "lazy-mcp"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "lazy-mcp",
+            "normalizedName": "lazy-mcp",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 12,
+                "text": "npx -y lazy-mcp",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": null,
+          "sourceRepoCanonical": null,
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "UNPINNED message",
+              "ecosystem": "npm",
+              "package": "lazy-mcp",
+              "lines": [
+                3,
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "ghost-mcp"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "ghost-mcp",
+            "normalizedName": "ghost-mcp",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 12,
+                "text": "npx -y ghost-mcp",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": null,
+          "sourceRepoCanonical": null,
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "UNPINNED message",
+              "ecosystem": "npm",
+              "package": "ghost-mcp",
+              "lines": [
+                12,
+                40
+              ]
+            },
+            {
+              "code": "CLAIMABLE",
+              "severity": "critical",
+              "message": "npm has no package named ghost-mcp and the name can be registered by anyone.",
+              "ecosystem": "npm",
+              "package": "ghost-mcp",
+              "lines": [
+                12,
+                40
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "F"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "curl-mcp"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "Pipes https://example.sh | sh (mutable URL).",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "grade": "C"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "odd-mcp"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "odd_mcp",
+            "normalizedName": "odd_mcp",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 12,
+                "text": "npx -y odd_mcp",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": null,
+          "sourceRepoCanonical": null,
+          "findings": [
+            {
+              "code": "UNREGISTERED",
+              "severity": "high",
+              "message": "PyPI has no project named odd_mcp.",
+              "ecosystem": "pypi",
+              "package": "odd_mcp",
+              "lines": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "D"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "acme",
+          "name": "empty-repo"
+        },
+        "canonical": null,
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    }
+  ],
+  "summary": {
+    "reposLinked": 8,
+    "reposFetched": 6,
+    "reposWithReadme": 6,
+    "reposWithCommands": 4,
+    "commands": 4,
+    "commandsByEcosystem": {
+      "npm": 4,
+      "pypi": 0
+    },
+    "uniquePackages": 4,
+    "findingsByCode": {
+      "CLAIMABLE": 1,
+      "UNREGISTERED": 1,
+      "IDENTITY_MISMATCH": 0,
+      "NO_SOURCE_LINK": 0,
+      "NEW_PACKAGE": 0,
+      "DEPRECATED": 0,
+      "PIPE_TO_SHELL": 1,
+      "UNPINNED": 2,
+      "NO_PROVENANCE": 0,
+      "REPO_ARCHIVED": 0,
+      "REPO_GONE": 0
+    },
+    "reposByGrade": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 1,
+      "F": 1,
+      "N/A": 1
+    },
+    "pipeToShell": 1,
+    "reposFailed": 0,
+    "lookupsFailed": 0
+  },
+  "grade": "D"
+}
+"
+`;
+
+exports[`renderMarkdown > matches the snapshot 1`] = `
+"# copypaste-audit report
+
+**List grade: D**
+
+| | |
+| --- | --- |
+| Source | punkpeye/awesome-mcp-servers |
+| Audited | 2026-12-07T10:00:00.000Z |
+| Tool | copypaste-audit 0.1.0 |
+| List grade | D |
+| Repos linked | 8 |
+| Repos fetched | 6 |
+| Repos failed (not checked) | 0 |
+| Repos with a README | 6 |
+| Repos with install commands | 4 |
+| Registry commands | 4 (npm 4, PyPI 0) |
+| Unique packages | 4 |
+| Package lookups failed (not checked) | 0 |
+| Pipe-to-shell | 1 |
+| Repos by grade | F 1, D 1, C 1, B 1, A 1, N/A 1 |
+| GitHub token | not used: identity, archived and fork checks need GITHUB_TOKEN |
+
+## Findings by code
+
+| Code | Severity | Count |
+| --- | --- | ---: |
+| CLAIMABLE | critical | 1 |
+| UNREGISTERED | high | 1 |
+| PIPE_TO_SHELL | medium | 1 |
+| UNPINNED | low | 2 |
+
+## Repos with findings
+
+### F · acme/ghost-mcp
+
+| Code | Severity | Package | Message | Lines |
+| --- | --- | --- | --- | --- |
+| CLAIMABLE | critical | npm:ghost-mcp | npm has no package named ghost-mcp and the name can be registered by anyone. | L12, L40 |
+| UNPINNED | low | npm:ghost-mcp | UNPINNED message | L12, L40 |
+
+### D · acme/odd-mcp
+
+| Code | Severity | Package | Message | Lines |
+| --- | --- | --- | --- | --- |
+| UNREGISTERED | high | pypi:odd_mcp | PyPI has no project named odd_mcp. | L5 |
+
+### C · acme/curl-mcp
+
+| Code | Severity | Package | Message | Lines |
+| --- | --- | --- | --- | --- |
+| PIPE_TO_SHELL | medium |  | Pipes https://example.sh \\| sh (mutable URL). | L7 |
+
+### B · acme/lazy-mcp
+
+| Code | Severity | Package | Message | Lines |
+| --- | --- | --- | --- | --- |
+| UNPINNED | low | npm:lazy-mcp | UNPINNED message | L3, L9 |
+
+2 repo(s) with no findings not listed.
+"
+`;
+
+exports[`renderTerminal > matches the snapshot (no colour) 1`] = `
+"copypaste-audit 0.1.0
+Source:   punkpeye/awesome-mcp-servers
+Audited:  2026-12-07
+Repos:    6 audited of 8 linked
+Grade:    D
+
+Findings by code
+  CODE           SEVERITY  COUNT
+  CLAIMABLE      critical      1
+  UNREGISTERED   high          1
+  PIPE_TO_SHELL  medium        1
+  UNPINNED       low           2
+
+Repos with findings
+F  acme/ghost-mcp
+   CLAIMABLE  npm:ghost-mcp  npm has no package named ghost-mcp and the name can be registered by anyone.  (L12, L40)
+   UNPINNED  npm:ghost-mcp  UNPINNED message  (L12, L40)
+D  acme/odd-mcp
+   UNREGISTERED  pypi:odd_mcp  PyPI has no project named odd_mcp.  (L5)
+C  acme/curl-mcp
+   PIPE_TO_SHELL  Pipes https://example.sh | sh (mutable URL).  (L7)
+B  acme/lazy-mcp
+   UNPINNED  npm:lazy-mcp  UNPINNED message  (L3, L9)
+
+No GitHub token: identity, archived and fork checks need GITHUB_TOKEN (or GH_TOKEN).
+"
+`;
+
+exports[`renderTerminal > verbose also lists repos with no findings 1`] = `
+"copypaste-audit 0.1.0
+Source:   punkpeye/awesome-mcp-servers
+Audited:  2026-12-07
+Repos:    6 audited of 8 linked
+Grade:    D
+
+Findings by code
+  CODE           SEVERITY  COUNT
+  CLAIMABLE      critical      1
+  UNREGISTERED   high          1
+  PIPE_TO_SHELL  medium        1
+  UNPINNED       low           2
+
+Repos
+F  acme/ghost-mcp
+   CLAIMABLE  npm:ghost-mcp  npm has no package named ghost-mcp and the name can be registered by anyone.  (L12, L40)
+   UNPINNED  npm:ghost-mcp  UNPINNED message  (L12, L40)
+D  acme/odd-mcp
+   UNREGISTERED  pypi:odd_mcp  PyPI has no project named odd_mcp.  (L5)
+C  acme/curl-mcp
+   PIPE_TO_SHELL  Pipes https://example.sh | sh (mutable URL).  (L7)
+B  acme/lazy-mcp
+   UNPINNED  npm:lazy-mcp  UNPINNED message  (L3, L9)
+A  acme/clean-mcp
+N/A  acme/empty-repo
+
+No GitHub token: identity, archived and fork checks need GITHUB_TOKEN (or GH_TOKEN).
+"
+`;

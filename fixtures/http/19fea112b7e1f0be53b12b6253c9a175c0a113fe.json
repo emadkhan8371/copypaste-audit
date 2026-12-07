@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/-/org/cpa-demo-unowned/package",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/-/org/cpa-demo-unowned/package",
+  "body": "{\"error\":\"Scope not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "scope lookup (404 = unowned \u2192 claimable)"
+}

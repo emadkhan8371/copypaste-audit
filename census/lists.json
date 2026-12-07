@@ -1,0 +1,13 @@
+[
+  { "slug": "punkpeye-mcp", "input": "punkpeye/awesome-mcp-servers", "title": "punkpeye/awesome-mcp-servers" },
+  { "slug": "composio-skills", "input": "ComposioHQ/awesome-claude-skills", "title": "ComposioHQ/awesome-claude-skills" },
+  { "slug": "awesome-claude-code", "input": "hesreallyhim/awesome-claude-code", "title": "hesreallyhim/awesome-claude-code" },
+  { "slug": "voltagent-skills", "input": "VoltAgent/awesome-agent-skills", "title": "VoltAgent/awesome-agent-skills" },
+  { "slug": "voltagent-subagents", "input": "VoltAgent/awesome-claude-code-subagents", "title": "VoltAgent/awesome-claude-code-subagents" },
+  { "slug": "travisvn-skills", "input": "travisvn/awesome-claude-skills", "title": "travisvn/awesome-claude-skills" },
+  { "slug": "behisecc-skills", "input": "BehiSecc/awesome-claude-skills", "title": "BehiSecc/awesome-claude-skills" },
+  { "slug": "heilcheng-skills", "input": "heilcheng/awesome-agent-skills", "title": "heilcheng/awesome-agent-skills" },
+  { "slug": "appcypher-mcp", "input": "appcypher/awesome-mcp-servers", "title": "appcypher/awesome-mcp-servers" },
+  { "slug": "libukai-skills", "input": "libukai/awesome-agent-skills", "title": "libukai/awesome-agent-skills" },
+  { "slug": "official-mcp", "input": "modelcontextprotocol/servers", "title": "modelcontextprotocol/servers" }
+]

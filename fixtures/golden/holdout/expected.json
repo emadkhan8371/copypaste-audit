@@ -1,0 +1,110 @@
+{
+ "AIops-tools__TrueNAS-AIops": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "truenas-aiops",
+    "normalized": "truenas-aiops",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "DrMkdaddy__cat-burglar": {
+  "commands": [],
+  "pipeToShell": 1
+ },
+ "MakeaMouse__fish-bridge-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "fish-bridge-mcp",
+    "normalized": "fish-bridge-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 1
+ },
+ "MervinPraison__praisonai-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "praisonai-mcp",
+    "normalized": "praisonai-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "SecurityRonin__docx-mcp": {
+  "commands": [
+   {
+    "ecosystem": "pypi",
+    "name": "docx-mcp-server",
+    "normalized": "docx-mcp-server",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "Yocoolab__mcp-server": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@yocoolab/mcp-server",
+    "normalized": "@yocoolab/mcp-server",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 1
+ },
+ "bit2beat__bitrix24-mcp": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "dearlordylord__5e-quint": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "gambadio__apple-productivity-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@gambadio/apple-productivity-mcp",
+    "normalized": "@gambadio/apple-productivity-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "getmockd__mockd": {
+  "commands": [],
+  "pipeToShell": 1
+ },
+ "neufagents__mcp-triage": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "mcp-triage",
+    "normalized": "mcp-triage",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ },
+ "shlim-t__labview-mcp": {
+  "commands": [],
+  "pipeToShell": 0
+ },
+ "takumi0706__google-calendar-mcp": {
+  "commands": [
+   {
+    "ecosystem": "npm",
+    "name": "@takumi0706/google-calendar-mcp",
+    "normalized": "@takumi0706/google-calendar-mcp",
+    "pinned": false
+   }
+  ],
+  "pipeToShell": 0
+ }
+}

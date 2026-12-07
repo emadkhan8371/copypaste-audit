@@ -1,0 +1,16 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://registry.npmjs.org/@modelcontextprotocol%2fserver-does-not-exist-cpa",
+  "body": null
+ },
+ "response": {
+  "status": 404,
+  "url": "https://registry.npmjs.org/@modelcontextprotocol%2fserver-does-not-exist-cpa",
+  "body": "{\"error\":\"Not found\"}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "note": "npm 404 scoped, scope owned"
+}

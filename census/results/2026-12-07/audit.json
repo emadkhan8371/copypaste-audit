@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "census": "2026-12-07 (run 2)",
+  "method": "Every CLAIMABLE and UNREGISTERED command was re-checked by hand: registry re-queried with plain curl (npm package, scope org/user endpoints, punctuation-stripped name and search; PyPI JSON API and simple index), and the README line read and labelled under one written rule (audit/RULE.md). Labels from run 1 carry over: run 2 flags a strict subset of run 1.",
+  "labels": {
+    "counted": "following the README as written makes npx/uvx/pip/npm fetch this exact name from the public registry",
+    "bin_after_install": "a command of a differently-named package that the same README installs first",
+    "conditional": "explicitly future (\"once published\", \"coming soon\", roadmap)",
+    "prohibition": "the README says not to run it / it does not exist",
+    "example": "placeholder, sample output, diagram or prose example",
+    "other_registry": "the README points that scope at another registry",
+    "disputed": "`uvx install X` typos: the verb would be fetched, but PyPI blocked names cannot be checked from outside"
+  },
+  "results": {
+    "CLAIMABLE": {
+      "flagged": 151,
+      "byLabel": {
+        "counted": 95,
+        "prohibition": 12,
+        "conditional": 10,
+        "bin_after_install": 27,
+        "example": 4,
+        "disputed": 2,
+        "other_registry": 1
+      },
+      "counted": {
+        "commands": 95,
+        "repos": 88,
+        "uniqueNames": 95,
+        "byEcosystem": {
+          "pypi": 37,
+          "npm": 58
+        }
+      },
+      "precision": 0.629
+    },
+    "UNREGISTERED": {
+      "flagged": 34,
+      "byLabel": {
+        "counted": 24,
+        "conditional": 5,
+        "example": 3,
+        "other_registry": 1,
+        "prohibition": 1
+      },
+      "counted": {
+        "commands": 24,
+        "repos": 21,
+        "uniqueNames": 24,
+        "byEcosystem": {
+          "npm": 24
+        }
+      },
+      "precision": 0.706
+    }
+  },
+  "registryFactsRun1": {
+    "checked": 192,
+    "wrong": 3,
+    "cause": "PyPI JSON API 404 for projects with zero releases; fixed in run 2"
+  },
+  "sampleOfOtherFindings": {
+    "n": 100,
+    "seed": 20261207,
+    "correct": 97,
+    "wrong": 2,
+    "disputed": 1,
+    "note": "2 wrong = install commands quoted as examples inside prose sentences (UNPINNED); disputed = `npx tsc` flagged DEPRECATED (it does fetch the deprecated `tsc` package outside a TypeScript project)"
+  }
+}

@@ -3,6 +3,7 @@
 //
 //   npx tsx site/build.ts --date YYYY-MM-DD
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,7 +55,7 @@ function identityNotChecked(tokenUsed: boolean, stats: Stats): boolean {
   return !tokenUsed || stats.prereg.M5.n === 0;
 }
 
-function headline(summary: CensusSummary): string {
+function headline(summary: CensusSummary, audit: AuditSummary | null = null): string {
   const s = summary.aggregate.stats;
   const p = s.prereg;
   const when = `audited ${esc(summary.auditDate)}`;
@@ -73,16 +74,18 @@ function headline(summary: CensusSummary): string {
         `of install commands for a repo's own package (${num(p.M5.numerator)}) name a package whose registry entry says its source is a different repo`,
         `n = ${num(p.M5.n)} own-by-manifest commands with known canonical names on both sides, across ${across}`,
       ];
-  const items: [string, string, string][] = [
+  const items: [string, string, string, string?][] = [
     [
       pct(p.M1.share),
       `of install commands (${num(p.M1.numerator)}) name a package nobody has registered, so anyone could publish it`,
       `n = ${num(p.M1.n)} commands across ${across}`,
+      auditLine(audit, 'CLAIMABLE'),
     ],
     [
       pct(p.M2.share),
       `of install commands (${num(p.M2.numerator)}) name a package that is not on its registry, where the name could not be confirmed as claimable`,
       `n = ${num(p.M2.n)} commands across ${across}`,
+      auditLine(audit, 'UNREGISTERED'),
     ],
     [
       pct(p.M3.share),
@@ -101,8 +104,8 @@ function headline(summary: CensusSummary): string {
 <ul class="headline">
 ${items
   .map(
-    ([big, text, n]) =>
-      `<li><strong>${esc(big)}</strong> <span>${esc(text)}.</span> <small>${esc(n)}, ${when}. <a href="data/summary.json">Source: data/summary.json</a></small></li>`,
+    ([big, text, n, auditHtml]) =>
+      `<li><strong>${esc(big)}</strong> <span>${esc(text)}.</span> <small>${esc(n)}, ${when}. <a href="data/summary.json">Source: data/summary.json</a></small>${auditHtml ?? ''}</li>`,
   )
   .join('\n')}
 </ul>
@@ -275,6 +278,7 @@ h2{margin-top:2.2rem;border-bottom:1px solid var(--line)}
 .headline{list-style:none;padding:0;display:grid;gap:.8rem}
 .headline li{border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem}
 .headline strong{font-size:1.6rem;margin-right:.3rem}
+.headline .audit{display:block;margin-top:.4rem;font-style:normal;font-size:.9rem;border-left:3px solid var(--line);padding-left:.6rem}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}
 caption{text-align:left;color:var(--muted);padding:.3rem 0}
@@ -302,7 +306,7 @@ function incompleteNote(summary: CensusSummary): string {
   return `<p class="flagged" role="note"><strong>Incomplete census:</strong> no results for ${esc(summary.missingLists.join(', '))}. The numbers below cover only the lists shown.</p>`;
 }
 
-export function renderPage(summary: CensusSummary, reports: Map<string, PublicListReport>): string {
+export function renderPage(summary: CensusSummary, reports: Map<string, PublicListReport>, audit: AuditSummary | null = null): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -318,7 +322,7 @@ export function renderPage(summary: CensusSummary, reports: Map<string, PublicLi
 </header>
 <main>
 ${incompleteNote(summary)}
-${headline(summary)}
+${headline(summary, audit)}
 ${leaderboard(summary)}
 ${detail(summary, reports)}
 ${methodology(summary)}
@@ -330,10 +334,23 @@ ${limitations()}
 `;
 }
 
+/** Quality gate 2 (PREREG): the hand audit of every CLAIMABLE / UNREGISTERED command, counts only. */
+export interface AuditSummary {
+  results: Record<'CLAIMABLE' | 'UNREGISTERED', { flagged: number; counted: { commands: number; repos: number; uniqueNames: number }; precision: number }>;
+  sampleOfOtherFindings: { n: number; correct: number };
+}
+
+function auditLine(a: AuditSummary | null, code: 'CLAIMABLE' | 'UNREGISTERED'): string {
+  if (!a) return '';
+  const r = a.results[code];
+  return ` <em class="audit">Hand audit: ${num(r.counted.commands)} of the ${num(r.flagged)} are live install instructions (in ${num(r.counted.repos)} repos); the rest are "once published" notes, binaries of a package installed earlier, prohibitions and examples. <a href="data/audit.json">data/audit.json</a></em>`;
+}
+
 export async function buildSite(opts: BuildOptions): Promise<string[]> {
   const log = opts.log ?? ((line: string) => process.stderr.write(`${line}\n`));
   const inDir = join(opts.resultsDir, opts.date);
   const summary = JSON.parse(await readFile(join(inDir, 'summary.json'), 'utf8')) as CensusSummary;
+  const audit = existsSync(join(inDir, 'audit.json')) ? (JSON.parse(await readFile(join(inDir, 'audit.json'), 'utf8')) as AuditSummary) : null;
   const reports = new Map<string, PublicListReport>();
   for (const l of summary.lists) {
     reports.set(l.slug, JSON.parse(await readFile(join(inDir, `${l.slug}.json`), 'utf8')) as PublicListReport);
@@ -345,7 +362,7 @@ export async function buildSite(opts: BuildOptions): Promise<string[]> {
   await mkdir(join(opts.outDir, 'badges'), { recursive: true });
   const files: string[] = [];
   const index = join(opts.outDir, 'index.html');
-  const page = renderPage(summary, reports);
+  const page = renderPage(summary, reports, audit);
   await writeFile(
     index,
     commit !== undefined
@@ -354,7 +371,7 @@ export async function buildSite(opts: BuildOptions): Promise<string[]> {
   );
   files.push(index);
   // Only the files the summary names: a stray JSON left in the results folder is never published.
-  for (const f of ['summary.json', ...summary.lists.map((l) => `${l.slug}.json`)]) {
+  for (const f of ['summary.json', ...(audit ? ['audit.json'] : []), ...summary.lists.map((l) => `${l.slug}.json`)]) {
     const dest = join(opts.outDir, 'data', f);
     await copyFile(join(inDir, f), dest);
     files.push(dest);

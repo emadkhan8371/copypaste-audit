@@ -266,4 +266,25 @@ describe('buildSite', () => {
     await build();
     for (const { text } of await allFiles(outDir)) expect(text.toLowerCase()).not.toContain('ghost-pkg-zeta');
   });
+
+  it('renders the audit counts and the dated live re-check beside the claimable headline', async () => {
+    await setup(false);
+    const counts = (commands: number, repos: number, flagged: number) => ({ flagged, counted: { commands, repos, uniqueNames: commands }, precision: commands / flagged });
+    const audit = {
+      results: { CLAIMABLE: counts(92, 85, 147), UNREGISTERED: counts(27, 24, 38) },
+      sampleOfOtherFindings: { n: 100, correct: 97 },
+      liveRecheck: {
+        date: '2026-12-09',
+        CLAIMABLE: { stillOpen: 89, repos: 84, publishedByOwnMaintainer: 3, registeredByOthers: 0 },
+        UNREGISTERED: { stillOpen: 27, repos: 24 },
+      },
+    };
+    await writeFile(join(resultsDir, DATE, 'audit.json'), JSON.stringify(audit));
+    await build();
+    const html = await readFile(join(outDir, 'index.html'), 'utf8');
+    expect(html).toContain('Independent re-check: 92 of the 147 are live install instructions (in 85 repos)');
+    expect(html).toContain('Re-checked live 2026-12-09: 89 still open (in 84 repos); 3 had been published by their own maintainer, none by anyone else.');
+    expect(html).toContain('Re-checked live 2026-12-09: all 27 unchanged.');
+    expect((await allFiles(outDir)).map((f) => f.file)).toContain('data/audit.json');
+  });
 });

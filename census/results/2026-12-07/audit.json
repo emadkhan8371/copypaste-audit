@@ -68,5 +68,23 @@
     "disputed": 1,
     "note": "2 wrong = install commands quoted as examples inside prose sentences (UNPINNED); disputed = `npx tsc` flagged DEPRECATED (it does fetch the deprecated `tsc` package outside a TypeScript project)"
   },
-  "reviewers": "AI agents (Claude), not people. Their briefs are in audit/."
+  "reviewers": "AI agents (Claude), not people. Their briefs are in audit/.",
+  "liveRecheck": {
+    "date": "2026-12-08",
+    "method": "Every counted name re-queried live with plain HTTP (npm package and scope org endpoints; PyPI JSON API and simple index) and with the tool, uncached. Census numbers above are unchanged; this records what has happened since.",
+    "CLAIMABLE": {
+      "stillOpen": 89,
+      "repos": 84,
+      "byEcosystem": {
+        "npm": 58,
+        "pypi": 31
+      },
+      "publishedByOwnMaintainer": 3,
+      "registeredByOthers": 0
+    },
+    "UNREGISTERED": {
+      "stillOpen": 27,
+      "repos": 24
+    }
+  }
 }

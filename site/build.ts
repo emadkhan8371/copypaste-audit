@@ -338,12 +338,28 @@ ${limitations()}
 export interface AuditSummary {
   results: Record<'CLAIMABLE' | 'UNREGISTERED', { flagged: number; counted: { commands: number; repos: number; uniqueNames: number }; precision: number }>;
   sampleOfOtherFindings: { n: number; correct: number };
+  liveRecheck?: {
+    date: string;
+    CLAIMABLE: { stillOpen: number; repos: number; publishedByOwnMaintainer: number; registeredByOthers: number };
+    UNREGISTERED: { stillOpen: number; repos: number };
+  };
+}
+
+function recheckLine(a: AuditSummary, code: 'CLAIMABLE' | 'UNREGISTERED'): string {
+  const l = a.liveRecheck;
+  if (!l) return '';
+  const r = l[code];
+  const counted = a.results[code].counted.commands;
+  if (code === 'UNREGISTERED' || r.stillOpen === counted) return ` Re-checked live ${esc(l.date)}: all ${num(counted)} unchanged.`;
+  const c = l.CLAIMABLE;
+  const others = c.registeredByOthers ? `, ${num(c.registeredByOthers)} registered by someone else` : ', none by anyone else';
+  return ` Re-checked live ${esc(l.date)}: ${num(c.stillOpen)} still open (in ${num(c.repos)} repos); ${num(c.publishedByOwnMaintainer)} had been published by their own maintainer${others}.`;
 }
 
 function auditLine(a: AuditSummary | null, code: 'CLAIMABLE' | 'UNREGISTERED'): string {
   if (!a) return '';
   const r = a.results[code];
-  return ` <em class="audit">Independent re-check: ${num(r.counted.commands)} of the ${num(r.flagged)} are live install instructions (in ${num(r.counted.repos)} repos); the rest are "once published" notes, binaries of a package installed earlier, prohibitions and examples. <a href="data/audit.json">data/audit.json</a></em>`;
+  return ` <em class="audit">Independent re-check: ${num(r.counted.commands)} of the ${num(r.flagged)} are live install instructions (in ${num(r.counted.repos)} repos); the rest are "once published" notes, binaries of a package installed earlier, prohibitions and examples.${recheckLine(a, code)} <a href="data/audit.json">data/audit.json</a></em>`;
 }
 
 export async function buildSite(opts: BuildOptions): Promise<string[]> {

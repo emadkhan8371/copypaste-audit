@@ -1,15 +1,15 @@
 # copypaste-audit
 
-**92 install commands in the biggest AI-agent awesome-lists tell you to run a package name that
-does not exist, and that anyone could register today.** Census of 7 Dec 2026, every finding
-independently re-checked.
+**92 install commands in the biggest AI-agent awesome-lists told you to run a package name that
+did not exist, and that anyone could register.** Census of 7 Dec 2026, every finding
+independently re-checked. Checked again live on 8 Dec: 89 are still open.
 
 The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
 extensions, plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain 7,123 `npx` / `uvx` / `pip install` commands. The tool flags
 147 that name an unregistered, claimable package. Re-checking every one of them left **92 live
 install instructions in 85 repos** (58 npm, 34 PyPI). The rest were "once published" notes,
 binaries of a package installed earlier in the same README, "don't run this" warnings and
-examples. Whoever registers one of those 92 names first gets their code run by everyone who
+examples. Whoever registers one of those names first gets their code run by everyone who
 follows the README, and by every agent that installs MCP servers from a list.
 
 Results: [census page](https://emadkhan8371.github.io/copypaste-audit/) ·
@@ -71,6 +71,10 @@ as clean and never as claimable.
 | M3 not pinned to an exact version | 6,993 (98.2%) | 7,123 commands |
 | M4 repos telling you to pipe a script into a shell | 441 (7.4%) | 5,966 repos with a README |
 | M5 own package points at a different source repo | 18 (0.7%) | 2,686 own-package commands |
+
+Live re-check, 8 Dec 2026: 89 of the 92 are still open, in 84 repos. The other 3 had been published
+by their own maintainer, and none by anyone else. The 27 unregistered are unchanged. The census numbers
+above stay as measured on 7 Dec.
 
 Per-list grades, counts and the raw JSON are on the [census page](https://emadkhan8371.github.io/copypaste-audit/).
 Repos linked from several lists are counted once.

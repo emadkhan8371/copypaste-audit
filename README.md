@@ -2,7 +2,7 @@
 
 **92 install commands in the biggest AI-agent awesome-lists told you to run a package name that
 did not exist, and that anyone could register.** Census of 7 Dec 2026, every finding
-independently re-checked. Checked again live on 8 Dec: 89 are still open.
+independently re-checked. Checked again live on 9 Dec: 89 are still open.
 
 The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
 extensions, plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain 7,123 `npx` / `uvx` / `pip install` commands. The tool flags
@@ -72,7 +72,7 @@ as clean and never as claimable.
 | M4 repos telling you to pipe a script into a shell | 441 (7.4%) | 5,966 repos with a README |
 | M5 own package points at a different source repo | 18 (0.7%) | 2,686 own-package commands |
 
-Live re-check, 8 Dec 2026: 89 of the 92 are still open, in 84 repos. The other 3 had been published
+Live re-check, 9 Dec 2026: 89 of the 92 are still open, in 84 repos. The other 3 had been published
 by their own maintainer, and none by anyone else. The 27 unregistered are unchanged. The census numbers
 above stay as measured on 7 Dec.
 

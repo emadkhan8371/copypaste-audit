@@ -70,7 +70,7 @@
   },
   "reviewers": "AI agents (Claude), not people. Their briefs are in audit/.",
   "liveRecheck": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "method": "Every counted name re-queried live with plain HTTP (npm package and scope org endpoints; PyPI JSON API and simple index) and with the tool, uncached. Census numbers above are unchanged; this records what has happened since. \"Published by their own maintainer\" means each release carries a PyPI provenance attestation (Trusted Publishing) from the README's own GitHub repo, published after that repo's matching release.",
     "CLAIMABLE": {
       "stillOpen": 89,
@@ -85,6 +85,9 @@
     "UNREGISTERED": {
       "stillOpen": 27,
       "repos": 24
+    },
+    "earlierRechecks": {
+      "2026-12-08": "same result"
     }
   }
 }

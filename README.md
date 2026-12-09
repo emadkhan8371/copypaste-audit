@@ -1,16 +1,31 @@
 # hijackable
 
-**92 install commands in the biggest AI-agent awesome-lists were hijackable: they told you to run a
-package name that did not exist, and that anyone could register.** Census of 7 Dec 2026, every
-finding independently re-checked. Checked again live on 9 Dec: 89 still are.
+## The problem
 
-The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
-extensions, plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain 7,123 `npx` / `uvx` / `pip install` commands. The tool flags
-147 that name an unregistered, claimable package. Re-checking every one of them left **92 live
-install instructions in 85 repos** (58 npm, 34 PyPI). The rest were "once published" notes,
-binaries of a package installed earlier in the same README, "don't run this" warnings and
-examples. Whoever registers one of those names first gets their code run by everyone who
-follows the README, and by every agent that installs MCP servers from a list.
+READMEs tell you to install things by name:
+
+```sh
+npx -y <package-name>
+```
+
+`npx`, `uvx` and `pip install` fetch whatever is registered under that name and run it. If nobody
+has published that name (the author renamed the package, never released it, or typed it wrong), the
+name is free. Whoever registers it first gets their code run by everyone who copies that line, and
+by every AI agent that installs tools from an awesome-list. No exploit needed: registering the name
+is enough.
+
+## How common it is
+
+On 7 Dec 2026, **92 install commands in the biggest AI-agent awesome-lists pointed at a package
+name anyone could register**, in 85 repos (58 npm, 34 PyPI). Every one was independently
+re-checked. Checked again live on 9 Dec: 89 still do.
+
+The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code extensions,
+plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain
+7,123 `npx` / `uvx` / `pip install` commands. The tool flags 147 that name an unregistered,
+claimable package. Re-checking every one left the 92 live install instructions; the rest were
+"once published" notes, binaries of a package installed earlier in the same README, "don't run
+this" warnings and examples.
 
 Results: [census page](https://emadkhan8371.github.io/hijackable/) ·
 [`census/results/2026-12-07/`](census/results/2026-12-07/) ·

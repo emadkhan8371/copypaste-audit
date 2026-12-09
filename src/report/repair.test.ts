@@ -107,7 +107,7 @@ describe('E1: CLI exit codes and stderr warnings', () => {
   it('check with a failed lookup -> 2 even without --fail-on, warning on stderr, report on stdout', async () => {
     const f = fakeDeps({ checkCommandText: vi.fn(async () => ({ ...sampleCheck(), commands: [errored('x')] })) });
     expect(await main(['check', 'npx -y x'], f.deps)).toBe(2);
-    expect(f.err()).toMatch(/^copypaste-audit: warning: 1 package lookup\(s\) failed/);
+    expect(f.err()).toMatch(/^hijackable: warning: 1 package lookup\(s\) failed/);
     expect(f.out()).toContain('NOT CHECKED');
   });
 

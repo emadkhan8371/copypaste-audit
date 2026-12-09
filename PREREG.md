@@ -133,3 +133,6 @@ them (a repo name next to such a finding points straight at the README line). Th
   at launch: the withheld names stay withheld until a date is added here. The live re-check of
   8 Dec (89 of 92 claimable still open) is recorded in `census/results/2026-12-07/audit.json`; the
   census numbers above are unchanged.
+- **9 Dec 2026, rename.** The tool is now called `hijackable` (npm package and GitHub repo). The
+  census ran as `copypaste-audit` 0.1.0, which is the same code under the old name; the results JSON
+  keeps the name it ran under. Nothing about the method, lists or metrics changed.

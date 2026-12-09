@@ -32,7 +32,7 @@ function realDeps(): McpDeps {
     checkCommandText,
     renderTerminal,
     renderCheck,
-    http: createHttp({ cacheDir: join(homedir(), '.cache', 'copypaste-audit') }),
+    http: createHttp({ cacheDir: join(homedir(), '.cache', 'hijackable') }),
     token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || undefined,
   };
 }
@@ -85,13 +85,13 @@ function ok(text: string, result: object): ToolResult {
 
 function fail(what: string, err: unknown): ToolResult {
   const message = err instanceof Error ? err.message : String(err);
-  return { content: [{ type: 'text', text: `copypaste-audit could not ${what}: ${message}` }], isError: true };
+  return { content: [{ type: 'text', text: `hijackable could not ${what}: ${message}` }], isError: true };
 }
 
 /** Build the configured server without connecting it. */
 export function createServer(deps: Partial<McpDeps> = {}): McpServer {
   const d: McpDeps = { ...realDeps(), ...deps };
-  const server = new McpServer({ name: 'copypaste-audit', version: VERSION });
+  const server = new McpServer({ name: 'hijackable', version: VERSION });
 
   server.registerTool(
     'check_install_command',
@@ -200,7 +200,7 @@ export async function startServer(): Promise<void> {
   await server.connect(new StdioServerTransport());
 }
 
-/** True when this file is the process entry (the `copypaste-audit-mcp` bin), following symlinks. */
+/** True when this file is the process entry (the `hijackable-mcp` bin), following symlinks. */
 function isMain(): boolean {
   try {
     const argv1 = process.argv[1];
@@ -213,7 +213,7 @@ function isMain(): boolean {
 
 if (isMain()) {
   startServer().catch((err: unknown) => {
-    console.error(`copypaste-audit-mcp: ${err instanceof Error ? err.message : String(err)}`);
+    console.error(`hijackable-mcp: ${err instanceof Error ? err.message : String(err)}`);
     process.exitCode = 1;
   });
 }

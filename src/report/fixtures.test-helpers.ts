@@ -72,7 +72,7 @@ export function listReport(repos: RepoReport[], grade: Grade = 'D'): ListReport 
   const commands = repos.reduce((n, r) => n + r.commands.length, 0);
   return {
     schemaVersion: 1,
-    tool: { name: 'copypaste-audit', version: '0.1.0' },
+    tool: { name: 'hijackable', version: '0.1.0' },
     auditedAt: '2026-12-07T10:00:00.000Z',
     tokenUsed: false,
     source: { input: 'punkpeye/awesome-mcp-servers', kind: 'github-repo', repo: { owner: 'punkpeye', name: 'awesome-mcp-servers' } },

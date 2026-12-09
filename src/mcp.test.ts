@@ -38,7 +38,7 @@ const CHECK: CheckResult = {
 function listReport(input: string): ListReport {
   return {
     schemaVersion: 1,
-    tool: { name: 'copypaste-audit', version: '0.1.0' },
+    tool: { name: 'hijackable', version: '0.1.0' },
     auditedAt: '2026-12-07T00:00:00.000Z',
     tokenUsed: false,
     source: { input, kind: 'github-repo', repo: null },
@@ -135,7 +135,7 @@ function textOf(result: Awaited<ReturnType<Client['callTool']>>): string {
 describe('mcp server', () => {
   it('reports name and version', async () => {
     const c = await connect(fakes().deps);
-    expect(c.getServerVersion()).toMatchObject({ name: 'copypaste-audit', version: '0.1.0' });
+    expect(c.getServerVersion()).toMatchObject({ name: 'hijackable', version: '0.1.0' });
   });
 
   it('lists three read-only tools whose descriptions say nothing is executed', async () => {
@@ -326,7 +326,7 @@ describe('mcp server', () => {
       const res = await c.callTool({ name, arguments: args });
       expect(res.isError).toBe(true);
       expect(res.structuredContent).toBeUndefined();
-      expect(textOf(res)).toMatch(/^copypaste-audit could not .*: network down$/);
+      expect(textOf(res)).toMatch(/^hijackable could not .*: network down$/);
     }
   });
 
@@ -351,7 +351,7 @@ describe('skill/SKILL.md', () => {
     expect(m).not.toBeNull();
     const lines = m![1]!.split('\n');
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toBe('name: copypaste-audit');
+    expect(lines[0]).toBe('name: hijackable');
     const desc = /^description: "([^"\\]*)"$/.exec(lines[1]!);
     expect(desc).not.toBeNull();
     expect(desc![1]!.length).toBeLessThanOrEqual(1024);
@@ -360,7 +360,7 @@ describe('skill/SKILL.md', () => {
   });
 
   it('pins the version it tells the agent to run and covers every finding code', () => {
-    expect(raw).toContain('npx -y copypaste-audit@0.1.0 check');
+    expect(raw).toContain('npx -y hijackable@0.1.0 check');
     for (const code of [
       'CLAIMABLE',
       'UNREGISTERED',

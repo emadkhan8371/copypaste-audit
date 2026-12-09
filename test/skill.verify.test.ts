@@ -15,11 +15,11 @@ const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { ve
 const skillQuote = (cmd: string) => `'${cmd.replace(/'/g, `'\\''`)}'`;
 
 describe('SKILL.md frontmatter', () => {
-  it('parses as YAML (real parser) with name copypaste-audit and a description that names the triggers', () => {
+  it('parses as YAML (real parser) with name hijackable and a description that names the triggers', () => {
     const fm = /^---\n([\s\S]*?)\n---\n/.exec(skill)![1]!;
     const out = execFileSync('python3', ['-I', '-c', 'import sys,json,yaml; print(json.dumps(yaml.safe_load(sys.stdin.read())))'], { input: fm, encoding: 'utf8' });
     const meta = JSON.parse(out) as { name: string; description: string };
-    expect(meta.name).toBe('copypaste-audit');
+    expect(meta.name).toBe('hijackable');
     expect(meta.description.length).toBeLessThanOrEqual(1024);
     for (const w of ['npx', 'bunx', 'uvx', 'pip install', 'pipx', 'curl', 'README', 'awesome-list', 'web page', 'vet']) expect(meta.description).toContain(w);
   });
@@ -37,7 +37,7 @@ describe('SKILL.md quoting is safe to follow literally', () => {
   for (const p of payloads) {
     it(`the shell receives the command verbatim and runs nothing in it: ${JSON.stringify(p).slice(0, 50)}`, () => {
       const dir = mkdtempSync(join(tmpdir(), 'cpa-skill-'));
-      // Stand-in for `npx -y copypaste-audit@0.1.0 check '<command>'`: print the argument the program receives.
+      // Stand-in for `npx -y hijackable@0.1.0 check '<command>'`: print the argument the program receives.
       const line = `node -e 'process.stdout.write(process.argv[1])' ${skillQuote(p)}`;
       const got = execFileSync('bash', ['-c', line], { cwd: dir, encoding: 'utf8' });
       expect(got).toBe(p);
@@ -46,36 +46,36 @@ describe('SKILL.md quoting is safe to follow literally', () => {
   }
 
   it('the documented template uses single quotes, and no documented check line uses double quotes', () => {
-    const lines = (skill + readme).split('\n').filter((l) => /copypaste-audit@[\d.]+ check /.test(l));
+    const lines = (skill + readme).split('\n').filter((l) => /hijackable@[\d.]+ check /.test(l));
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) expect(l).toMatch(/ check '/);
   });
 });
 
 describe('pinning: every snippet pins the published version', () => {
-  it('extract() on the skill files finds only pinned copypaste-audit commands at package.json version', () => {
+  it('extract() on the skill files finds only pinned hijackable commands at package.json version', () => {
     for (const md of [skill, readme]) {
       const { commands } = extract(md);
       expect(commands.length).toBeGreaterThan(0);
       for (const c of commands) {
-        expect(c.name).toBe('copypaste-audit');
+        expect(c.name).toBe('hijackable');
         expect(c.pinned).toBe(true);
         expect(c.version).toBe(pkg.version);
       }
     }
   });
 
-  it('every line that runs copypaste-audit through a runner pins @<version>', () => {
-    const lines = (skill + readme).split('\n').filter((l) => /\b(npx|bunx|pnpm dlx|npm exec) (-y |-p )*copypaste-audit|"args".*copypaste-audit/.test(l));
+  it('every line that runs hijackable through a runner pins @<version>', () => {
+    const lines = (skill + readme).split('\n').filter((l) => /\b(npx|bunx|pnpm dlx|npm exec) (-y |-p )*hijackable|"args".*hijackable/.test(l));
     expect(lines.length).toBeGreaterThanOrEqual(8);
-    for (const l of lines) expect(l, l).toContain(`copypaste-audit@${pkg.version}`);
+    for (const l of lines) expect(l, l).toContain(`hijackable@${pkg.version}`);
   });
 });
 
 describe('skill/README.md', () => {
-  it('has install for Claude Code (copy into ~/.claude/skills/copypaste-audit/) and MCP snippets for Claude Code, Claude Desktop, Cursor', () => {
-    expect(readme).toContain('~/.claude/skills/copypaste-audit');
-    expect(readme).toMatch(/claude mcp add copypaste-audit -- npx -y -p copypaste-audit@\d+\.\d+\.\d+ copypaste-audit-mcp/);
+  it('has install for Claude Code (copy into ~/.claude/skills/hijackable/) and MCP snippets for Claude Code, Claude Desktop, Cursor', () => {
+    expect(readme).toContain('~/.claude/skills/hijackable');
+    expect(readme).toMatch(/claude mcp add hijackable -- npx -y -p hijackable@\d+\.\d+\.\d+ hijackable-mcp/);
     expect(readme).toMatch(/Claude Desktop/);
     expect(readme).toMatch(/Cursor/);
   });
@@ -84,10 +84,10 @@ describe('skill/README.md', () => {
     const blocks = [...readme.matchAll(/```json\n([\s\S]*?)```/g)].map((m) => JSON.parse(m[1]!) as { mcpServers: Record<string, { command: string; args: string[] }> });
     expect(blocks.length).toBeGreaterThanOrEqual(2);
     for (const b of blocks) {
-      const s = b.mcpServers['copypaste-audit']!;
+      const s = b.mcpServers['hijackable']!;
       expect(s.command).toBe('npx');
-      expect(s.args).toEqual(['-y', '-p', `copypaste-audit@${pkg.version}`, 'copypaste-audit-mcp']);
-      expect(Object.keys(pkg.bin)).toContain('copypaste-audit-mcp');
+      expect(s.args).toEqual(['-y', '-p', `hijackable@${pkg.version}`, 'hijackable-mcp']);
+      expect(Object.keys(pkg.bin)).toContain('hijackable-mcp');
     }
   });
 });

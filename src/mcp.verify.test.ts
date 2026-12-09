@@ -106,7 +106,7 @@ describe('real pipeline + real renderer behind the MCP tools (map Http, no netwo
     const c = await connect({ http, token: undefined });
     const r = await c.callTool({ name: 'audit_list', arguments: { list: 'acme/missing' } });
     expect(r.isError).toBe(true);
-    expect(text(r)).toMatch(/^copypaste-audit could not audit the list acme\/missing: /);
+    expect(text(r)).toMatch(/^hijackable could not audit the list acme\/missing: /);
     expect(r.structuredContent).toBeUndefined();
   });
 

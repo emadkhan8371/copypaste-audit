@@ -1,13 +1,13 @@
 {
-  "name": "copypaste-audit",
+  "name": "hijackable",
   "version": "0.1.0",
   "description": "Audit the install commands that awesome-lists tell people (and agents) to copy-paste.",
   "type": "module",
   "license": "MIT",
   "author": "Emad Khan",
   "bin": {
-    "copypaste-audit": "dist/cli.js",
-    "copypaste-audit-mcp": "dist/mcp.js"
+    "hijackable": "dist/cli.js",
+    "hijackable-mcp": "dist/mcp.js"
   },
   "files": [
     "dist",
@@ -51,10 +51,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/emadkhan8371/copypaste-audit.git"
+    "url": "git+https://github.com/emadkhan8371/hijackable.git"
   },
-  "homepage": "https://github.com/emadkhan8371/copypaste-audit#readme",
+  "homepage": "https://github.com/emadkhan8371/hijackable#readme",
   "bugs": {
-    "url": "https://github.com/emadkhan8371/copypaste-audit/issues"
+    "url": "https://github.com/emadkhan8371/hijackable/issues"
   }
 }

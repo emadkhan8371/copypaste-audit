@@ -28,9 +28,9 @@ export interface CliDeps {
 }
 
 const USAGE = `Usage:
-  copypaste-audit <list-url | owner/repo | path.md>   audit every repo a list links to (one hop)
-  copypaste-audit repo <owner/repo>                   audit one repo's README
-  copypaste-audit check "<command>"                   audit one install command
+  hijackable <list-url | owner/repo | path.md>   audit every repo a list links to (one hop)
+  hijackable repo <owner/repo>                   audit one repo's README
+  hijackable check "<command>"                   audit one install command
 
 Options:
   --json                  print the report as JSON
@@ -38,7 +38,7 @@ Options:
   --badge <file.svg>      also write an SVG grade badge to <file.svg>
   --limit <n>             audit only the first n linked repos
   --fail-on <severity>    exit 1 if a finding is at or above: critical, high, medium, low, info
-  --no-cache              do not read or write the response cache (~/.cache/copypaste-audit)
+  --no-cache              do not read or write the response cache (~/.cache/hijackable)
   --concurrency <n>       repos processed at once (default 8)
   -h, --help              show this help
   -v, --version           show the version
@@ -82,7 +82,7 @@ function listWarning(report: ListReport): string | null {
   const parts: string[] = [];
   if (repos > 0) parts.push(`${repos} repo(s) could not be fetched`);
   if (lookups > 0) parts.push(`${lookups} package lookup(s) failed`);
-  return parts.length ? `copypaste-audit: warning: ${parts.join(' and ')}; those were not checked.\n` : null;
+  return parts.length ? `hijackable: warning: ${parts.join(' and ')}; those were not checked.\n` : null;
 }
 
 function exitFor(findings: Finding[], failOn: Severity | undefined): number {
@@ -150,7 +150,7 @@ export async function main(argv: string[], deps: Partial<CliDeps> = {}): Promise
     if (values.badge === '') throw new UsageError('--badge needs a file path');
 
     const http =
-      d.http ?? createHttp({ cacheDir: values['no-cache'] ? undefined : join(homedir(), '.cache', 'copypaste-audit') });
+      d.http ?? createHttp({ cacheDir: values['no-cache'] ? undefined : join(homedir(), '.cache', 'hijackable') });
     const token = d.env.GITHUB_TOKEN || d.env.GH_TOKEN || undefined;
     // https://no-color.org: a non-empty NO_COLOR disables colour.
     const color = d.stdoutIsTTY && !d.env.NO_COLOR;
@@ -167,7 +167,7 @@ export async function main(argv: string[], deps: Partial<CliDeps> = {}): Promise
       const failed = result.commands.filter((c) => c.package?.status === 'error').length;
       if (failed > 0) {
         // A package that was never looked up is not a pass, whatever --fail-on says (PLAN §6: network error → 2).
-        d.stderr(`copypaste-audit: warning: ${failed} package lookup(s) failed (network error); not checked.\n`);
+        d.stderr(`hijackable: warning: ${failed} package lookup(s) failed (network error); not checked.\n`);
         return 2;
       }
       return exitFor(checkFindings(result), failOn);
@@ -201,8 +201,8 @@ export async function main(argv: string[], deps: Partial<CliDeps> = {}): Promise
     return exitFor(listFindings(report), failOn);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    d.stderr(`copypaste-audit: ${message}\n`);
-    if (err instanceof UsageError) d.stderr('Run copypaste-audit --help for usage.\n');
+    d.stderr(`hijackable: ${message}\n`);
+    if (err instanceof UsageError) d.stderr('Run hijackable --help for usage.\n');
     return 2;
   }
 }
@@ -218,7 +218,7 @@ function isMain(): boolean {
 }
 
 if (isMain()) {
-  // `copypaste-audit … | head`: the reader closed the pipe. Stop quietly with the exit code set so far.
+  // `hijackable … | head`: the reader closed the pipe. Stop quietly with the exit code set so far.
   process.stdout.on('error', (err: NodeJS.ErrnoException) => {
     if (err.code === 'EPIPE') process.exit(process.exitCode ?? 0);
     throw err;

@@ -251,7 +251,7 @@ export interface Summary {
 
 export interface ListReport {
   schemaVersion: 1;
-  tool: { name: 'copypaste-audit'; version: string };
+  tool: { name: 'hijackable'; version: string };
   auditedAt: string;
   /** Whether a GitHub token was used (identity / archived / gone checks need it). */
   tokenUsed: boolean;
@@ -273,7 +273,7 @@ export interface AuditOptions {
   onProgress?: (done: number, total: number, repo: RepoRef) => void;
 }
 
-/** Result of `copypaste-audit check "<command>"`: one command line audited with no repo context. */
+/** Result of `hijackable check "<command>"`: one command line audited with no repo context. */
 export interface CheckResult {
   input: string;
   commands: CommandReport[];

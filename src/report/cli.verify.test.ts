@@ -113,9 +113,9 @@ describe('verify clause 4: token, cache, usage', () => {
     expect(vi.mocked(b.deps.audit!).mock.calls[0]![1].token).toBe('two');
   });
 
-  it('real http uses ~/.cache/copypaste-audit, and no cache dir with --no-cache', async () => {
+  it('real http uses ~/.cache/hijackable, and no cache dir with --no-cache', async () => {
     await main(['l'], harness().deps);
-    expect(createHttpCalls).toEqual([{ cacheDir: join(homedir(), '.cache', 'copypaste-audit') }]);
+    expect(createHttpCalls).toEqual([{ cacheDir: join(homedir(), '.cache', 'hijackable') }]);
     createHttpCalls.length = 0;
     await main(['l', '--no-cache'], harness().deps);
     expect(createHttpCalls).toHaveLength(1);
@@ -128,7 +128,7 @@ describe('verify clause 4: token, cache, usage', () => {
       const h = harness();
       expect(await main(argv, h.deps)).toBe(2);
       expect(h.out()).toBe('');
-      expect(h.err()).toMatch(/^copypaste-audit: /);
+      expect(h.err()).toMatch(/^hijackable: /);
       expect(h.deps.audit).not.toHaveBeenCalled();
       expect(h.deps.checkCommandText).not.toHaveBeenCalled();
     },

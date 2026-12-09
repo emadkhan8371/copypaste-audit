@@ -1,8 +1,8 @@
-# copypaste-audit
+# hijackable
 
-**92 install commands in the biggest AI-agent awesome-lists told you to run a package name that
-did not exist, and that anyone could register.** Census of 7 Dec 2026, every finding
-independently re-checked. Checked again live on 9 Dec: 89 are still open.
+**92 install commands in the biggest AI-agent awesome-lists were hijackable: they told you to run a
+package name that did not exist, and that anyone could register.** Census of 7 Dec 2026, every
+finding independently re-checked. Checked again live on 9 Dec: 89 still are.
 
 The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
 extensions, plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain 7,123 `npx` / `uvx` / `pip install` commands. The tool flags
@@ -12,14 +12,14 @@ binaries of a package installed earlier in the same README, "don't run this" war
 examples. Whoever registers one of those names first gets their code run by everyone who
 follows the README, and by every agent that installs MCP servers from a list.
 
-Results: [census page](https://emadkhan8371.github.io/copypaste-audit/) ·
+Results: [census page](https://emadkhan8371.github.io/hijackable/) ·
 [`census/results/2026-12-07/`](census/results/2026-12-07/) ·
 method fixed in advance in [`PREREG.md`](PREREG.md) · definitions in [`DEFINITIONS.md`](DEFINITIONS.md)
 
 ## Check a command before you run it
 
 ```console
-$ npx copypaste-audit@0.1.0 check 'npx -y cpa-demo-unclaimed'
+$ npx hijackable@0.1.0 check 'npx -y cpa-demo-unclaimed'
 Findings
    CLAIMABLE  npm:cpa-demo-unclaimed  No npm package named cpa-demo-unclaimed exists,
               and no existing name blocks it: anyone can register it.  (L1)
@@ -30,9 +30,9 @@ Findings
 Audit a whole awesome-list (every linked repo, one hop) or a single repo:
 
 ```sh
-npx copypaste-audit@0.1.0 punkpeye/awesome-mcp-servers --limit 100
-npx copypaste-audit@0.1.0 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
-npx copypaste-audit@0.1.0 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
+npx hijackable@0.1.0 punkpeye/awesome-mcp-servers --limit 100
+npx hijackable@0.1.0 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
+npx hijackable@0.1.0 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
 ```
 
 Set `GITHUB_TOKEN` (or `GH_TOKEN`) to enable the archived / gone / identity checks. The tool never
@@ -41,7 +41,7 @@ installs or runs anything it reads; it only queries GitHub, npm and PyPI.
 ### For agents (MCP)
 
 ```json
-{ "mcpServers": { "copypaste-audit": { "command": "npx", "args": ["-y", "-p", "copypaste-audit@0.1.0", "copypaste-audit-mcp"] } } }
+{ "mcpServers": { "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"] } } }
 ```
 
 Tools: `check_install_command`, `audit_repo`, `audit_list` (read-only). A Claude skill that tells
@@ -76,7 +76,7 @@ Live re-check, 9 Dec 2026: 89 of the 92 are still open, in 84 repos. The other 3
 by their own maintainer, and none by anyone else. The 27 unregistered are unchanged. The census numbers
 above stay as measured on 7 Dec.
 
-Per-list grades, counts and the raw JSON are on the [census page](https://emadkhan8371.github.io/copypaste-audit/).
+Per-list grades, counts and the raw JSON are on the [census page](https://emadkhan8371.github.io/hijackable/).
 Repos linked from several lists are counted once.
 
 ### How much to trust these numbers
@@ -118,6 +118,9 @@ follows that README. Tell the maintainer instead.
 - npm's punctuation-collision rule is approximated (registry search plus the stripped name).
 
 ## Development
+
+Renamed from `copypaste-audit` on 9 Dec 2026. The census ran under that name with the same code;
+`copypaste-audit@0.1.0` on npm is that build and is deprecated in favour of `hijackable`.
 
 ```sh
 pnpm install && pnpm test && pnpm build

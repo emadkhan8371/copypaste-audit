@@ -46,10 +46,10 @@ async function tokenSeen(): Promise<string | undefined> {
 }
 
 describe('real deps', () => {
-  it('createHttp gets cacheDir ~/.cache/copypaste-audit', () => {
+  it('createHttp gets cacheDir ~/.cache/hijackable', () => {
     createServer();
     expect(created).toHaveLength(1);
-    expect(created[0]!.cacheDir).toBe(join(homedir(), '.cache', 'copypaste-audit'));
+    expect(created[0]!.cacheDir).toBe(join(homedir(), '.cache', 'hijackable'));
   });
 
   it('GITHUB_TOKEN wins over GH_TOKEN', async () => {

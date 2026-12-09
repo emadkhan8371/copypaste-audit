@@ -164,7 +164,7 @@ async function main(): Promise<number> {
     token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || undefined,
     concurrency: 8,
     audit,
-    http: createHttp({ cacheDir: join(homedir(), '.cache', 'copypaste-audit') }),
+    http: createHttp({ cacheDir: join(homedir(), '.cache', 'hijackable') }),
   });
   return result.failed.length > 0 ? 1 : 0;
 }

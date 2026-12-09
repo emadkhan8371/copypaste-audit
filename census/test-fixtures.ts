@@ -87,7 +87,7 @@ export function listReport(input: string, repos: RepoReport[], grade: Grade, aud
   const [owner = '', name = ''] = input.split('/');
   return {
     schemaVersion: 1,
-    tool: { name: 'copypaste-audit', version: '0.1.0' },
+    tool: { name: 'hijackable', version: '0.1.0' },
     auditedAt,
     tokenUsed: false,
     source: { input, kind: 'github-repo', repo: { owner, name } },

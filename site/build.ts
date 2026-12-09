@@ -11,7 +11,7 @@ import { WITHHELD, isWithheld, isWithheldRepo, type PublicListReport, type Publi
 import type { CensusSummary, ListSummary, Stats } from '../census/summary.js';
 import type { Finding, FindingCode, Grade } from '../src/types.js';
 
-export const REPO_URL = 'https://github.com/emadkhan8371/copypaste-audit';
+export const REPO_URL = 'https://github.com/emadkhan8371/hijackable';
 /** Replaced at build with the PREREG-finalising commit (G9), so DEFINITIONS.md is linked as preregistered. */
 export const DEFINITIONS_COMMIT_TOKEN = '__DEFINITIONS_COMMIT__';
 const DEFINITIONS_LINK = `<a href="${REPO_URL}/blob/${DEFINITIONS_COMMIT_TOKEN}/DEFINITIONS.md">DEFINITIONS.md</a>`;
@@ -222,7 +222,7 @@ function detail(summary: CensusSummary, reports: Map<string, PublicListReport>):
     const e = l.stats.errors;
     return `<section id="list-${esc(l.slug)}" class="list" aria-labelledby="h-list-${esc(l.slug)}">
 <h3 id="h-list-${esc(l.slug)}">${esc(l.title)} ${gradeTag(l.grade)}</h3>
-<p>${num(l.stats.reposLinked)} repos audited ${esc(l.auditedAt)} with copypaste-audit ${esc(l.toolVersion)}${l.tokenUsed ? '' : ' (no GitHub token: identity, archived and gone checks not run)'}; ${num(repos.length)} with findings. Not checked: ${num(e.reposFailed)} repos could not be fetched (${esc(pct(e.reposFailedShare))})${e.flagged ? ' <strong class="flag">flagged: more than 5%</strong>' : ''}, ${num(e.lookupsFailed)} package lookups failed. Raw data: <a href="data/${esc(l.slug)}.json">data/${esc(l.slug)}.json</a>. Badge: <a href="badges/${esc(l.slug)}.svg">SVG</a>, <a href="badges/${esc(l.slug)}.json">shields endpoint</a>.</p>
+<p>${num(l.stats.reposLinked)} repos audited ${esc(l.auditedAt)} with hijackable ${esc(l.toolVersion)}${l.tokenUsed ? '' : ' (no GitHub token: identity, archived and gone checks not run)'}; ${num(repos.length)} with findings. Not checked: ${num(e.reposFailed)} repos could not be fetched (${esc(pct(e.reposFailedShare))})${e.flagged ? ' <strong class="flag">flagged: more than 5%</strong>' : ''}, ${num(e.lookupsFailed)} package lookups failed. Raw data: <a href="data/${esc(l.slug)}.json">data/${esc(l.slug)}.json</a>. Badge: <a href="badges/${esc(l.slug)}.svg">SVG</a>, <a href="badges/${esc(l.slug)}.json">shields endpoint</a>.</p>
 <details>
 <summary>Repos with findings (${num(repos.length)})</summary>
 <div class="scroll">
@@ -248,9 +248,9 @@ function methodology(summary: CensusSummary): string {
   return `<section aria-labelledby="h-method">
 <h2 id="h-method">Methodology</h2>
 <p>Each list is read for links to GitHub repos (one hop). Each linked repo's README is parsed for install commands in code only (fenced, indented and inline code, and MCP JSON config), and every npm or PyPI package named is looked up on its registry. What counts as a command, a pin, a claimable name and each finding is defined in ${DEFINITIONS_LINK}, at the commit that finalised PREREG.md.</p>
-<p>Every number on this page comes from <a href="data/summary.json">data/summary.json</a>; the per-list reports are in <code>data/&lt;list&gt;.json</code>. Audit date ${esc(summary.auditDate)}, copypaste-audit ${esc(summary.toolVersion)}. Shares carry their n. The headline numbers are PREREG metrics M1 to M5 (<code>stats.prereg</code> in summary.json, with M1b, M1c, M4b, M6 and M7). In the per-code counts (<code>stats.findings</code>), command findings are a share of registry commands and pipe-to-shell, archived and gone are a share of linked repos.</p>
+<p>Every number on this page comes from <a href="data/summary.json">data/summary.json</a>; the per-list reports are in <code>data/&lt;list&gt;.json</code>. Audit date ${esc(summary.auditDate)}, hijackable ${esc(summary.toolVersion)}. Shares carry their n. The headline numbers are PREREG metrics M1 to M5 (<code>stats.prereg</code> in summary.json, with M1b, M1c, M4b, M6 and M7). In the per-code counts (<code>stats.findings</code>), command findings are a share of registry commands and pipe-to-shell, archived and gone are a share of linked repos.</p>
 ${summary.namesWithheld ? '<p>Package names of commands with a claimable or unregistered finding are withheld until disclosure, and so is the name of any repo that contains one of those package names. All counts are published.</p>' : ''}
-<p>Reproduce one list with one command: <code>npx copypaste-audit &lt;owner/repo&gt; --json</code>. Reproduce the whole census from a clone of the repo: <code>npx tsx census/run.ts --date ${esc(summary.auditDate)}</code>, then <code>census/publish.ts</code> and <code>site/build.ts</code> with the same date.</p>
+<p>Reproduce one list with one command: <code>npx hijackable &lt;owner/repo&gt; --json</code>. Reproduce the whole census from a clone of the repo: <code>npx tsx census/run.ts --date ${esc(summary.auditDate)}</code>, then <code>census/publish.ts</code> and <code>site/build.ts</code> with the same date.</p>
 </section>`;
 }
 
@@ -312,13 +312,13 @@ export function renderPage(summary: CensusSummary, reports: Map<string, PublicLi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>copypaste-audit census ${esc(summary.auditDate)}</title>
+<title>hijackable census ${esc(summary.auditDate)}</title>
 <style>${CSS}</style>
 </head>
 <body>
 <header>
-<h1>copypaste-audit census</h1>
-<p class="sub">Are the install commands that awesome-lists tell you to copy-paste safe to run? Audited ${esc(summary.auditDate)} with <a href="${REPO_URL}">copypaste-audit</a> ${esc(summary.toolVersion)}.</p>
+<h1>hijackable census</h1>
+<p class="sub">Are the install commands that awesome-lists tell you to copy-paste safe to run? Audited ${esc(summary.auditDate)} with <a href="${REPO_URL}">hijackable</a> ${esc(summary.toolVersion)} (named copypaste-audit when the census ran; same code).</p>
 </header>
 <main>
 ${incompleteNote(summary)}

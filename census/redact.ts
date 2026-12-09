@@ -83,7 +83,7 @@ export interface PublicRepoReport {
 
 export interface PublicListReport {
   schemaVersion: 1;
-  tool: { name: 'copypaste-audit'; version: string };
+  tool: { name: 'hijackable'; version: string };
   auditedAt: string;
   tokenUsed: boolean;
   source: ListSource;

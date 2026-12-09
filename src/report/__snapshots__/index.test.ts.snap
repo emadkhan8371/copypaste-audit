@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`renderCheck > matches the snapshot (no colour) 1`] = `
-"copypaste-audit check
+"hijackable check
 Command:  npx -y x && curl https://example.sh | sh
 Found:    1 registry command(s), 1 pipe-to-shell, 1 skipped
 
@@ -23,7 +23,7 @@ exports[`renderJson > matches the snapshot 1`] = `
 "{
   "schemaVersion": 1,
   "tool": {
-    "name": "copypaste-audit",
+    "name": "hijackable",
     "version": "0.1.0"
   },
   "auditedAt": "2026-12-07T10:00:00.000Z",
@@ -355,7 +355,7 @@ exports[`renderJson > matches the snapshot 1`] = `
 `;
 
 exports[`renderMarkdown > matches the snapshot 1`] = `
-"# copypaste-audit report
+"# hijackable report
 
 **List grade: D**
 
@@ -363,7 +363,7 @@ exports[`renderMarkdown > matches the snapshot 1`] = `
 | --- | --- |
 | Source | punkpeye/awesome-mcp-servers |
 | Audited | 2026-12-07T10:00:00.000Z |
-| Tool | copypaste-audit 0.1.0 |
+| Tool | hijackable 0.1.0 |
 | List grade | D |
 | Repos linked | 8 |
 | Repos fetched | 6 |
@@ -418,7 +418,7 @@ exports[`renderMarkdown > matches the snapshot 1`] = `
 `;
 
 exports[`renderTerminal > matches the snapshot (no colour) 1`] = `
-"copypaste-audit 0.1.0
+"hijackable 0.1.0
 Source:   punkpeye/awesome-mcp-servers
 Audited:  2026-12-07
 Repos:    6 audited of 8 linked
@@ -447,7 +447,7 @@ No GitHub token: identity, archived and fork checks need GITHUB_TOKEN (or GH_TOK
 `;
 
 exports[`renderTerminal > verbose also lists repos with no findings 1`] = `
-"copypaste-audit 0.1.0
+"hijackable 0.1.0
 Source:   punkpeye/awesome-mcp-servers
 Audited:  2026-12-07
 Repos:    6 audited of 8 linked

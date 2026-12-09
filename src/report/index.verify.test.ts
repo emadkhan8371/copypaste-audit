@@ -213,11 +213,11 @@ describe('verify clause 3: badge + endpoint', () => {
   it.each(Object.keys(colors) as Grade[])('grade %s: title, aria-label, colour, default label', (g) => {
     const svg = renderBadge(g);
     expect(svg.startsWith('<svg')).toBe(true);
-    expect(svg).toContain(`aria-label="copypaste-audit: ${g}"`);
-    expect(svg).toContain(`<title>copypaste-audit: ${g}</title>`);
+    expect(svg).toContain(`aria-label="hijackable: ${g}"`);
+    expect(svg).toContain(`<title>hijackable: ${g}</title>`);
     expect(svg).toContain(colors[g]);
     for (const other of Object.values(colors).filter((c) => c !== colors[g])) expect(svg).not.toContain(`"${other}"`);
-    expect(JSON.parse(renderBadgeEndpoint(g))).toEqual({ schemaVersion: 1, label: 'copypaste-audit', message: g, color: colors[g] });
+    expect(JSON.parse(renderBadgeEndpoint(g))).toEqual({ schemaVersion: 1, label: 'hijackable', message: g, color: colors[g] });
   });
 
   it('width follows label text length', () => {

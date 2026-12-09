@@ -119,7 +119,7 @@ async function auditRefs(refs: RepoRef[], source: ListSource, opts: AuditOptions
   });
   return {
     schemaVersion: 1,
-    tool: { name: 'copypaste-audit', version: VERSION },
+    tool: { name: 'hijackable', version: VERSION },
     auditedAt: now.toISOString(),
     tokenUsed: !!opts.token,
     source,

@@ -19,7 +19,7 @@ const renderBadge = (g: Grade, label?: string) => {
 };
 const renderBadgeEndpoint = (g: Grade, label?: string) => {
   badgeCalls.push(`json:${g}:${label ?? ''}`);
-  return JSON.stringify({ schemaVersion: 1, label: label ?? 'copypaste-audit', message: g, color: 'red' });
+  return JSON.stringify({ schemaVersion: 1, label: label ?? 'hijackable', message: g, color: 'red' });
 };
 const quiet = () => {};
 
@@ -230,7 +230,7 @@ describe('buildSite', () => {
     const sha = '0123456789abcdef0123456789abcdef01234567';
     await buildSite({ resultsDir, date: DATE, outDir, renderBadge, renderBadgeEndpoint, definitionsCommit: sha, log: quiet });
     html = await readFile(join(outDir, 'index.html'), 'utf8');
-    expect(html).toContain(`href="https://github.com/emadkhan8371/copypaste-audit/blob/${sha}/DEFINITIONS.md"`);
+    expect(html).toContain(`href="https://github.com/emadkhan8371/hijackable/blob/${sha}/DEFINITIONS.md"`);
     expect(html).not.toContain('__DEFINITIONS_COMMIT__');
     await expect(buildSite({ resultsDir, date: DATE, outDir, renderBadge, renderBadgeEndpoint, definitionsCommit: 'main', log: quiet })).rejects.toThrow();
   });

@@ -45,7 +45,7 @@ for url, note in URLS.items():
     key = hashlib.sha1(f'GET {url}\n'.encode()).hexdigest()
     if os.path.exists(f'{OUT}/{key}.json'):
         index.append(f'| (kept) | `{url}` | `{key}.json` | {note} |'); continue  # already recorded
-    req = urllib.request.Request(url, headers={'User-Agent': 'copypaste-audit/0.1.0 (fixture recorder)'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'hijackable/0.1.0 (fixture recorder)'})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             status, final, body, headers = r.status, r.geturl(), r.read().decode('utf-8', 'replace'), dict(r.headers)

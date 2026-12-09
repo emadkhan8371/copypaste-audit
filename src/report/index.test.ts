@@ -111,7 +111,7 @@ describe('renderMarkdown', () => {
 
   it('has a title, summary table, list grade and per-repo tables with escaped pipes', () => {
     const out = renderMarkdown(sampleReport());
-    expect(out.startsWith('# copypaste-audit report\n')).toBe(true);
+    expect(out.startsWith('# hijackable report\n')).toBe(true);
     expect(out).toContain('| List grade | D |');
     expect(out).toContain('| Repos linked | 8 |');
     expect(out).toContain('### F · acme/ghost-mcp');
@@ -189,8 +189,8 @@ describe('renderBadge', () => {
     const { root, attrs, texts } = assertWellFormedXml(svg);
     expect(root).toBe('svg');
     expect(attrs.xmlns).toBe('http://www.w3.org/2000/svg');
-    expect(attrs['aria-label']).toBe(`copypaste-audit: ${grade}`);
-    expect(svg).toContain(`<title>copypaste-audit: ${grade}</title>`);
+    expect(attrs['aria-label']).toBe(`hijackable: ${grade}`);
+    expect(svg).toContain(`<title>hijackable: ${grade}</title>`);
     expect(svg).toContain(`fill="${COLORS[grade]}"`);
     expect(texts).toContain(grade);
     expect(Number(attrs.width)).toBeGreaterThan(0);
@@ -215,7 +215,7 @@ describe('renderBadge', () => {
 describe('renderBadgeEndpoint', () => {
   it.each(GRADES)('grade %s', (grade) => {
     const out = renderBadgeEndpoint(grade);
-    expect(JSON.parse(out)).toEqual({ schemaVersion: 1, label: 'copypaste-audit', message: grade, color: COLORS[grade] });
+    expect(JSON.parse(out)).toEqual({ schemaVersion: 1, label: 'hijackable', message: grade, color: COLORS[grade] });
     expect(Object.keys(JSON.parse(out))).toEqual(['schemaVersion', 'label', 'message', 'color']);
   });
 

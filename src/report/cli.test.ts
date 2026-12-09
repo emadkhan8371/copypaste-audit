@@ -115,7 +115,7 @@ describe('main: list and repo', () => {
     const f = fakeDeps();
     expect(await main(['x', '--badge', 'out/badge.svg'], f.deps)).toBe(0);
     expect(f.files['out/badge.svg']).toBe(renderBadge('D'));
-    expect(f.stdout()).toContain('copypaste-audit 0.1.0');
+    expect(f.stdout()).toContain('hijackable 0.1.0');
   });
 
   it('passes --limit, --concurrency and the token through', async () => {
@@ -186,7 +186,7 @@ describe('main: exit codes', () => {
     const f = fakeDeps();
     expect(await main(argv, f.deps)).toBe(2);
     expect(f.stdout()).toBe('');
-    expect(f.stderr()).toMatch(/^copypaste-audit: /);
+    expect(f.stderr()).toMatch(/^hijackable: /);
     expect(f.deps.audit).not.toHaveBeenCalled();
   });
 
@@ -194,7 +194,7 @@ describe('main: exit codes', () => {
     const f = fakeDeps({ audit: vi.fn(async () => Promise.reject(new Error('list not found: nope'))) });
     expect(await main(['nope'], f.deps)).toBe(2);
     expect(f.stdout()).toBe('');
-    expect(f.stderr()).toBe('copypaste-audit: list not found: nope\n');
+    expect(f.stderr()).toBe('hijackable: list not found: nope\n');
   });
 
   it('--help and --version print to stdout and exit 0', async () => {

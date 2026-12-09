@@ -228,7 +228,7 @@ export function renderTerminal(report: ListReport, opts: RenderOptions): string 
 export function renderCheck(result: CheckResult, opts: RenderOptions): string {
   const paint = painter(opts.color);
   const out: string[] = [];
-  out.push(paint('bold', 'copypaste-audit check'));
+  out.push(paint('bold', 'hijackable check'));
   out.push(`Command:  ${clean(result.input)}`);
   out.push(
     `Found:    ${result.commands.length} registry command(s), ${result.pipeToShell.length} pipe-to-shell, ${result.skipped.length} skipped`,
@@ -304,7 +304,7 @@ export function renderMarkdown(report: ListReport): string {
   const reposFailed = s.reposFailed || report.repos.filter((r) => r.repo.status === 'error').length;
   const lookupsFailed = s.lookupsFailed || notChecked.filter((n) => n.pkg !== null).length;
   const out: string[] = [];
-  out.push('# copypaste-audit report');
+  out.push('# hijackable report');
   out.push('');
   out.push(`**List grade: ${report.grade}**`);
   out.push('');
@@ -420,8 +420,8 @@ function textWidth(text: string): number {
   return Math.ceil(w);
 }
 
-/** Self-contained SVG badge (shields.io flat style): left "copypaste-audit" (or label), right the grade, colour by grade. */
-export function renderBadge(grade: Grade, label = 'copypaste-audit'): string {
+/** Self-contained SVG badge (shields.io flat style): left "hijackable" (or label), right the grade, colour by grade. */
+export function renderBadge(grade: Grade, label = 'hijackable'): string {
   // XML 1.0 forbids most control characters, lone surrogates and U+FFFE/FFFF; drop them before escaping.
   const safeLabel = badgeText(label);
   const lw = textWidth(safeLabel) + 10;
@@ -447,6 +447,6 @@ export function renderBadge(grade: Grade, label = 'copypaste-audit'): string {
 }
 
 /** shields.io endpoint JSON: {"schemaVersion":1,"label":…,"message":grade,"color":…}. */
-export function renderBadgeEndpoint(grade: Grade, label = 'copypaste-audit'): string {
+export function renderBadgeEndpoint(grade: Grade, label = 'hijackable'): string {
   return JSON.stringify({ schemaVersion: 1, label, message: grade, color: BADGE_COLOR[grade] });
 }

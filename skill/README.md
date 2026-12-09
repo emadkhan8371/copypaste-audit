@@ -1,48 +1,48 @@
-# copypaste-audit for agents
+# hijackable for agents
 
 Two ways to have an agent check an install command before it runs it. Both are read-only: the tool
 looks packages up on npm / PyPI and GitHub and never installs or executes anything it reads.
 
 - **Skill** (`SKILL.md`): tells Claude Code when to check a command and what to do with each finding.
   Advice only, it blocks nothing.
-- **MCP server** (`copypaste-audit-mcp`): exposes three read-only tools, `check_install_command`,
+- **MCP server** (`hijackable-mcp`): exposes three read-only tools, `check_install_command`,
   `audit_repo` and `audit_list`.
 
-Every snippet below pins `copypaste-audit@0.1.0`. Pinning is the point of the tool; bump it on purpose.
+Every snippet below pins `hijackable@0.1.0`. Pinning is the point of the tool; bump it on purpose.
 
 ## Claude Code skill
 
-The skill is the `skill/` folder at the root of the copypaste-audit repository; the published npm
+The skill is the `skill/` folder at the root of the hijackable repository; the published npm
 package ships the same folder (`skill/SKILL.md` inside the package). Copy `skill/SKILL.md` into your
 skills directory. From the root of a clone of the repository:
 
 ```sh
-mkdir -p ~/.claude/skills/copypaste-audit
-cp skill/SKILL.md ~/.claude/skills/copypaste-audit/
+mkdir -p ~/.claude/skills/hijackable
+cp skill/SKILL.md ~/.claude/skills/hijackable/
 ```
 
-Restart Claude Code. The skill runs `npx -y copypaste-audit@0.1.0 check '<command>'`, or uses the MCP
+Restart Claude Code. The skill runs `npx -y hijackable@0.1.0 check '<command>'`, or uses the MCP
 tools below when they are connected.
 
 ## MCP server
 
-The package ships two binaries, `copypaste-audit` (the CLI) and `copypaste-audit-mcp` (the MCP server,
+The package ships two binaries, `hijackable` (the CLI) and `hijackable-mcp` (the MCP server,
 stdio). Because the server binary's name differs from the package name, npx needs `-p` to pick it.
 
 A GitHub token is optional. Set `GITHUB_TOKEN` (or `GH_TOKEN`) in the server's environment to raise
-rate limits and add archived / renamed-repo facts. Responses are cached in `~/.cache/copypaste-audit`
+rate limits and add archived / renamed-repo facts. Responses are cached in `~/.cache/hijackable`
 for 24 hours.
 
 ### Claude Code
 
 ```sh
-claude mcp add copypaste-audit -- npx -y -p copypaste-audit@0.1.0 copypaste-audit-mcp
+claude mcp add hijackable -- npx -y -p hijackable@0.1.0 hijackable-mcp
 ```
 
 With a token:
 
 ```sh
-claude mcp add copypaste-audit -e GITHUB_TOKEN=<your-token> -- npx -y -p copypaste-audit@0.1.0 copypaste-audit-mcp
+claude mcp add hijackable -e GITHUB_TOKEN=<your-token> -- npx -y -p hijackable@0.1.0 hijackable-mcp
 ```
 
 ### Claude Desktop
@@ -52,9 +52,9 @@ In `claude_desktop_config.json` (Settings → Developer → Edit Config):
 ```json
 {
   "mcpServers": {
-    "copypaste-audit": {
+    "hijackable": {
       "command": "npx",
-      "args": ["-y", "-p", "copypaste-audit@0.1.0", "copypaste-audit-mcp"]
+      "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"]
     }
   }
 }
@@ -67,9 +67,9 @@ In `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 ```json
 {
   "mcpServers": {
-    "copypaste-audit": {
+    "hijackable": {
       "command": "npx",
-      "args": ["-y", "-p", "copypaste-audit@0.1.0", "copypaste-audit-mcp"]
+      "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"]
     }
   }
 }

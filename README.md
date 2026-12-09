@@ -1,6 +1,7 @@
 # hijackable
 
-**Find the install commands anyone could hijack, before you run them.**
+**Find the install commands anyone could hijack to put malware, or just the wrong package, on your
+machine. Before you run them.**
 
 <p align="center"><img src="docs/demo.svg" width="790" alt="hijackable check flags `npx -y cpa-demo-unclaimed` as CLAIMABLE: no npm package by that name exists, and anyone can register it"></p>
 
@@ -20,6 +21,10 @@ the release, or made a typo. Now suppose someone else noticed first and publishe
 that exact name. No exploit, just a few minutes on npm. `npx` fetches their code and runs it with
 your permissions: your files, your environment variables, your tokens.
 
+That package could be malware: a credential stealer, a backdoor, a crypto miner. Or it could be
+someone else's unrelated project that happened to take the name, and now you're running code you
+never meant to install. Either way, you didn't choose it, and nothing warned you.
+
 Nothing in that chain is a bug. The README, the list, npm and `npx` all do their jobs. A package name
 in a README is a promise that nobody checks.
 
@@ -29,7 +34,7 @@ flowchart LR
     B --> C{"is 'name' on npm?"}
     C -- "yes, the author's" --> D["the author's code runs"]
     C -- "no, nobody owns it" --> E["anyone can publish 'name'"]
-    E --> F["their code runs for everyone,<br/>and every agent, that copies the line"]
+    E --> F["malware, or the wrong package,<br/>runs for everyone (and every agent)<br/>that copies the line"]
 ```
 
 ## We measured it

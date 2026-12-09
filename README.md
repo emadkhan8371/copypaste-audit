@@ -1,66 +1,111 @@
 # hijackable
 
-## The problem
+**Find the install commands anyone could hijack, before you run them.**
 
-READMEs tell you to install things by name:
+<p align="center"><img src="docs/demo.svg" width="790" alt="hijackable check flags `npx -y cpa-demo-unclaimed` as CLAIMABLE: no npm package by that name exists, and anyone can register it"></p>
+
+## How it goes wrong
+
+You're wiring up an AI agent. A popular awesome-list points you to an MCP server, and its README
+says:
 
 ```sh
 npx -y <package-name>
 ```
 
-`npx`, `uvx` and `pip install` fetch whatever is registered under that name and run it. If nobody
-has published that name (the author renamed the package, never released it, or typed it wrong), the
-name is free. Whoever registers it first gets their code run by everyone who copies that line, and
-by every AI agent that installs tools from an awesome-list. No exploit needed: registering the name
-is enough.
+You paste it. Or your agent does, because it installs tools from lists on its own.
 
-## How common it is
+But the author never published `<package-name>`. Maybe they renamed the package, never got round to
+the release, or made a typo. Now suppose someone else noticed first and published a package under
+that exact name. No exploit, just a few minutes on npm. `npx` fetches their code and runs it with
+your permissions: your files, your environment variables, your tokens.
 
-On 7 Dec 2026, **92 install commands in the biggest AI-agent awesome-lists pointed at a package
-name anyone could register**, in 85 repos (58 npm, 34 PyPI). Every one was independently
-re-checked. Checked again live on 9 Dec: 89 still do.
+Nothing in that chain is a bug. The README, the list, npm and `npx` all do their jobs. A package name
+in a README is a promise that nobody checks.
 
-The ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code extensions,
-plus the official `modelcontextprotocol/servers` list, link to 6,075 repos. Their READMEs contain
-7,123 `npx` / `uvx` / `pip install` commands. The tool flags 147 that name an unregistered,
-claimable package. Re-checking every one left the 92 live install instructions; the rest were
-"once published" notes, binaries of a package installed earlier in the same README, "don't run
-this" warnings and examples.
-
-Results: [census page](https://emadkhan8371.github.io/hijackable/) ·
-[`census/results/2026-12-07/`](census/results/2026-12-07/) ·
-method fixed in advance in [`PREREG.md`](PREREG.md) · definitions in [`DEFINITIONS.md`](DEFINITIONS.md)
-
-## Check a command before you run it
-
-```console
-$ npx hijackable@0.1.1 check 'npx -y cpa-demo-unclaimed'
-Findings
-   CLAIMABLE  npm:cpa-demo-unclaimed  No npm package named cpa-demo-unclaimed exists,
-              and no existing name blocks it: anyone can register it.  (L1)
-   UNPINNED   npm:cpa-demo-unclaimed  The npm package cpa-demo-unclaimed is not pinned
-              to an exact version: no version is given.  (L1)
+```mermaid
+flowchart LR
+    A["awesome-list"] --> B["README says<br/>npx -y name"]
+    B --> C{"is 'name' on npm?"}
+    C -- "yes, the author's" --> D["the author's code runs"]
+    C -- "no, nobody owns it" --> E["anyone can publish 'name'"]
+    E --> F["their code runs for everyone,<br/>and every agent, that copies the line"]
 ```
 
-Audit a whole awesome-list (every linked repo, one hop) or a single repo:
+## We measured it
+
+We took the ten awesome-lists with ≥ 5,000 stars for MCP servers, agent skills and Claude Code
+extensions, plus the official `modelcontextprotocol/servers` list. We followed all 6,075 repos they
+link to and checked every `npx` / `uvx` / `pip install` command in those READMEs (7,123 of them)
+against npm and PyPI.
+
+| Number | What it means |
+| --- | --- |
+| **92** | install commands pointed at a package name anyone could register, in 85 repos (58 npm, 34 PyPI) |
+| **89** | still did two days later (live re-check, 9 Dec 2026). The other 3 were published by their own maintainer |
+| **98%** | of all 7,123 commands are not pinned to a version, so whatever is published next is what runs |
+| **441** | repos tell you to pipe a downloaded script straight into your shell |
+
+The tool flagged 147 commands as claimable. We re-checked every one of them and kept only live
+install instructions; the other 55 were "once published" notes, binaries of a package installed
+earlier in the same README, "don't run this" warnings and examples.
+
+Full results: [census page](https://emadkhan8371.github.io/hijackable/) ·
+[raw JSON](census/results/2026-12-07/) · [method, fixed in advance](PREREG.md) ·
+[definitions](DEFINITIONS.md)
+
+## Why you can trust the numbers
+
+- **We fixed the method before we looked.** The lists, metrics and denominators were committed
+  ([`8b4aeb1`](https://github.com/emadkhan8371/hijackable/commit/8b4aeb1)) before the census ran.
+  Everything we changed afterwards (two fixes, then runs 2 and 3) is dated in PREREG.md, and the
+  published numbers are run 3's.
+- **Every claimable and unregistered finding was re-checked independently.** The reviewers were AI
+  agents (Claude) working without the tool's code: they re-queried the registries with plain `curl`
+  and read each README line, and one more agent labelled every item under
+  [one written rule](audit/RULE.md) ([briefs](audit/)). In run 1 the registry facts held for 189 of
+  192; the misses were PyPI projects with zero releases. A full-index check then found 3 more PyPI
+  names that PyPI would refuse as too similar to an existing project. The tool now checks both. A
+  random 100 of the other 9,394 findings: 97 correct, 2 wrong, 1 disputed
+  ([`audit.json`](census/results/2026-12-07/audit.json)).
+- **The parser was tested on READMEs it had never seen.** 40 labelled READMEs (labelled
+  independently by two AI agents, disagreements resolved against DEFINITIONS.md), 25 for
+  development and 15 held out: precision and recall 1.000 on both. `pnpm golden:fetch` then
+  `pnpm golden` reproduces it from READMEs pinned by commit and hash.
+- **Unknown is never a finding.** A registry or network error is reported as "not checked", never
+  as clean and never as claimable.
+
+## Use it
+
+Check one command before you run it (that's the demo above):
 
 ```sh
-npx hijackable@0.1.1 punkpeye/awesome-mcp-servers --limit 100
+npx hijackable@0.1.1 check 'npx -y some-package'
+```
+
+Audit a single repo, or a whole awesome-list (every repo it links to, one hop):
+
+```sh
 npx hijackable@0.1.1 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
+npx hijackable@0.1.1 punkpeye/awesome-mcp-servers --limit 100
 npx hijackable@0.1.1 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
 ```
 
-Set `GITHUB_TOKEN` (or `GH_TOKEN`) to enable the archived / gone / identity checks. The tool never
-installs or runs anything it reads; it only queries GitHub, npm and PyPI.
-
-### For agents (MCP)
+Give it to your agent (MCP), so it checks before it installs:
 
 ```json
-{ "mcpServers": { "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"] } } }
+{
+  "mcpServers": {
+    "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"] }
+  }
+}
 ```
 
-Tools: `check_install_command`, `audit_repo`, `audit_list` (read-only). A Claude skill that tells
-the agent to check before it installs is in [`skill/`](skill/).
+Tools: `check_install_command`, `audit_repo`, `audit_list` (read-only). There's also a Claude skill
+that tells the agent to check first, in [`skill/`](skill/).
+
+Set `GITHUB_TOKEN` (or `GH_TOKEN`) to turn on the archived / gone / identity checks. hijackable never
+installs or runs anything it reads; it only asks GitHub, npm and PyPI questions.
 
 ## What it checks
 
@@ -72,10 +117,7 @@ the agent to check before it installs is in [`skill/`](skill/).
 | `PIPE_TO_SHELL` | `curl … \| sh` style; flagged mutable unless pinned to a commit or version. |
 | `UNPINNED`, `NO_PROVENANCE`, `NO_SOURCE_LINK`, `NEW_PACKAGE`, `DEPRECATED`, `REPO_ARCHIVED`, `REPO_GONE` | See [`DEFINITIONS.md`](DEFINITIONS.md) D9. |
 
-Unknown never produces a finding: a registry or network error is reported as "not checked", never
-as clean and never as claimable.
-
-## The census, 7 Dec 2026
+## The full census, 7 Dec 2026
 
 | Metric (PREREG) | Result | n |
 | --- | --- | --- |
@@ -94,29 +136,11 @@ above stay as measured on 7 Dec.
 Per-list grades, counts and the raw JSON are on the [census page](https://emadkhan8371.github.io/hijackable/).
 Repos linked from several lists are counted once.
 
-### How much to trust these numbers
-
-- **Parser.** Scored against 40 labelled READMEs (labelled independently by two AI agents, the
-  few disagreements resolved against DEFINITIONS.md), 25 used for development and 15 held out:
-  precision and recall 1.000 on both. `pnpm golden:fetch` then
-  `pnpm golden` reproduces it from READMEs pinned by commit and hash.
-- **Every claimable / unregistered finding was re-checked independently.** The reviewers were AI
-  agents (Claude) working without the tool's code: they re-queried the registries with plain `curl`
-  and read each README line, and one more agent labelled every item under
-  [one written rule](audit/RULE.md) ([briefs](audit/)). In run 1 the registry facts held for 189 of
-  192; the misses were PyPI projects with zero releases. A full-index check then found 3 more PyPI
-  names that PyPI would refuse as too similar to an existing project. The tool now checks both, and
-  run 3 is the published one. A random 100 of the other 9,394 findings: 97 correct, 2 wrong,
-  1 disputed. Counts: [`audit.json`](census/results/2026-12-07/audit.json).
-- **Preregistered.** Lists, metrics and denominators were committed before the census ran. The
-  changes made after run 1 (the fixes above, then runs 2 and 3) are dated in PREREG.md.
-
 ## Disclosure
 
 The names of the claimable and unregistered packages, and of the repos whose READMEs contain them,
 are withheld from the published data, so this page is not a shopping list. They appear as
-`withheld repo #n`. Every count is published. If you maintain an MCP server or skill, run the tool
-on your own README: it takes a second.
+`withheld repo #n`. Every count is published.
 
 Nothing in this project registers, reserves or squats any name it finds. If you find one of these
 names yourself, don't be stupid: publishing under a name someone else's README points at is
@@ -131,6 +155,16 @@ follows that README. Tell the maintainer instead.
 - The tool cannot tell a live instruction from a "once published" note or a binary of a package
   installed earlier; that is why the headline is the re-checked count. It flags; you judge.
 - npm's punctuation-collision rule is approximated (registry search plus the stripped name).
+
+## Do one thing today
+
+- **Maintain an MCP server or skill?** Run `npx hijackable@0.1.1 repo you/your-repo`. It takes
+  seconds and tells you if your README points at a name you don't own.
+- **Run an awesome-list?** `npx hijackable@0.1.1 you/your-list --badge grade.svg` grades every repo
+  you link to. Put the badge on your list.
+- **Building agents?** Add the MCP server above, or the Claude skill, so your agent checks before it
+  installs.
+- **Found a hijackable name?** Tell the maintainer. Don't register it.
 
 ## Development
 

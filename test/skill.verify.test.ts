@@ -37,7 +37,7 @@ describe('SKILL.md quoting is safe to follow literally', () => {
   for (const p of payloads) {
     it(`the shell receives the command verbatim and runs nothing in it: ${JSON.stringify(p).slice(0, 50)}`, () => {
       const dir = mkdtempSync(join(tmpdir(), 'cpa-skill-'));
-      // Stand-in for `npx -y hijackable@0.1.1 check '<command>'`: print the argument the program receives.
+      // Stand-in for `npx -y hijackable@0.1.2 check '<command>'`: print the argument the program receives.
       const line = `node -e 'process.stdout.write(process.argv[1])' ${skillQuote(p)}`;
       const got = execFileSync('bash', ['-c', line], { cwd: dir, encoding: 'utf8' });
       expect(got).toBe(p);

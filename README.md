@@ -85,15 +85,15 @@ Full results: [census page](https://emadkhan8371.github.io/hijackable/) ·
 Check one command before you run it (that's the demo above):
 
 ```sh
-npx hijackable@0.1.1 check 'npx -y some-package'
+npx hijackable@0.1.2 check 'npx -y some-package'
 ```
 
 Audit a single repo, or a whole awesome-list (every repo it links to, one hop):
 
 ```sh
-npx hijackable@0.1.1 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
-npx hijackable@0.1.1 punkpeye/awesome-mcp-servers --limit 100
-npx hijackable@0.1.1 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
+npx hijackable@0.1.2 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
+npx hijackable@0.1.2 punkpeye/awesome-mcp-servers --limit 100
+npx hijackable@0.1.2 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
 ```
 
 Give it to your agent (MCP), so it checks before it installs:
@@ -101,7 +101,7 @@ Give it to your agent (MCP), so it checks before it installs:
 ```json
 {
   "mcpServers": {
-    "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"] }
+    "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.2", "hijackable-mcp"] }
   }
 }
 ```
@@ -163,9 +163,9 @@ follows that README. Tell the maintainer instead.
 
 ## Do one thing today
 
-- **Maintain an MCP server or skill?** Run `npx hijackable@0.1.1 repo you/your-repo`. It takes
+- **Maintain an MCP server or skill?** Run `npx hijackable@0.1.2 repo you/your-repo`. It takes
   seconds and tells you if your README points at a name you don't own.
-- **Run an awesome-list?** `npx hijackable@0.1.1 you/your-list --badge grade.svg` grades every repo
+- **Run an awesome-list?** `npx hijackable@0.1.2 you/your-list --badge grade.svg` grades every repo
   you link to. Put the badge on your list.
 - **Building agents?** Add the MCP server above, or the Claude skill, so your agent checks before it
   installs.

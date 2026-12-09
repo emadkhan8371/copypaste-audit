@@ -135,7 +135,7 @@ function textOf(result: Awaited<ReturnType<Client['callTool']>>): string {
 describe('mcp server', () => {
   it('reports name and version', async () => {
     const c = await connect(fakes().deps);
-    expect(c.getServerVersion()).toMatchObject({ name: 'hijackable', version: '0.1.1' });
+    expect(c.getServerVersion()).toMatchObject({ name: 'hijackable', version: '0.1.2' });
   });
 
   it('lists three read-only tools whose descriptions say nothing is executed', async () => {
@@ -360,7 +360,7 @@ describe('skill/SKILL.md', () => {
   });
 
   it('pins the version it tells the agent to run and covers every finding code', () => {
-    expect(raw).toContain('npx -y hijackable@0.1.1 check');
+    expect(raw).toContain('npx -y hijackable@0.1.2 check');
     for (const code of [
       'CLAIMABLE',
       'UNREGISTERED',

@@ -129,3 +129,7 @@ them (a repo name next to such a finding points straight at the README line). Th
   audit", the work was done by AI agents (Claude) working independently of the tool's code, not by
   people: the two test-set labellers, the pilot check and the G3 re-check. The original wording above
   is left as finalised.
+- **9 Dec 2026, disclosure.** Maintainers are not notified individually. No disclosure date was set
+  at launch: the withheld names stay withheld until a date is added here. The live re-check of
+  8 Dec (89 of 92 claimable still open) is recorded in `census/results/2026-12-07/audit.json`; the
+  census numbers above are unchanged.

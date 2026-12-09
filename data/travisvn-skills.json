@@ -1,0 +1,1383 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "copypaste-audit",
+    "version": "0.1.0"
+  },
+  "auditedAt": "2026-12-07T21:48:31.680Z",
+  "tokenUsed": true,
+  "source": {
+    "input": "travisvn/awesome-claude-skills",
+    "kind": "github-repo",
+    "repo": {
+      "owner": "travisvn",
+      "name": "awesome-claude-skills"
+    }
+  },
+  "repos": [
+    {
+      "repo": {
+        "ref": {
+          "owner": "anthropics",
+          "name": "skills"
+        },
+        "canonical": {
+          "owner": "anthropics",
+          "name": "skills"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-04T17:29:03Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "obra",
+          "name": "superpowers"
+        },
+        "canonical": {
+          "owner": "obra",
+          "name": "superpowers"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "superpowers"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-11-28T05:13:56Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "obra",
+          "name": "superpowers-skills"
+        },
+        "canonical": {
+          "owner": "obra",
+          "name": "superpowers-skills"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": true,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2025-10-14T20:52:50Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "REPO_ARCHIVED",
+          "severity": "medium",
+          "message": "The repo obra/superpowers-skills is archived on GitHub.",
+          "ecosystem": null,
+          "package": null,
+          "lines": []
+        }
+      ],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "obra",
+          "name": "superpowers-lab"
+        },
+        "canonical": {
+          "owner": "obra",
+          "name": "superpowers-lab"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-06-01T21:42:58Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "conorluddy",
+          "name": "ios-simulator-skill"
+        },
+        "canonical": {
+          "owner": "conorluddy",
+          "name": "ios-simulator-skill"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "pypi",
+            "name": "ios-simulator-skill"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-11-08T15:21:32Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 36,
+                "text": "npx skills",
+                "context": "inline"
+              },
+              {
+                "line": 43,
+                "text": "npx skills add conorluddy/ios-simulator-skill # project-level (./.claude/skills, ./.agents/skills, ...)",
+                "context": "fence"
+              },
+              {
+                "line": 44,
+                "text": "npx skills add conorluddy/ios-simulator-skill -g # user-level, for every project",
+                "context": "fence"
+              },
+              {
+                "line": 45,
+                "text": "npx skills add conorluddy/ios-simulator-skill -a claude-code # only one agent",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/vercel-labs/skills.git",
+            "sourceRepo": {
+              "owner": "vercel-labs",
+              "name": "skills"
+            },
+            "createdAt": "2016-10-06T18:56:01.340Z",
+            "latestVersion": "1.10.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "vercel-labs",
+            "name": "skills"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package skills is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "skills",
+              "lines": [
+                36,
+                43,
+                44,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "pillow",
+            "normalizedName": "pillow",
+            "version": null,
+            "pinned": false,
+            "runner": "pip install",
+            "occurrences": [
+              {
+                "line": 96,
+                "text": "[withheld until disclosure]",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "pillow",
+            "normalizedName": "pillow",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/python-pillow/Pillow",
+            "sourceRepo": {
+              "owner": "python-pillow",
+              "name": "Pillow"
+            },
+            "createdAt": "2010-07-31T06:23:55.860541Z",
+            "latestVersion": "13.0.0",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "python-pillow",
+            "name": "Pillow"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package pillow is not pinned to an exact version: no version is given.",
+              "ecosystem": "pypi",
+              "package": "pillow",
+              "lines": [
+                96
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "jthack",
+          "name": "ffuf_claude_skill"
+        },
+        "canonical": {
+          "owner": "jthack",
+          "name": "ffuf_claude_skill"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2025-10-16T19:39:14Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "lackeyjb",
+          "name": "playwright-skill"
+        },
+        "canonical": {
+          "owner": "lackeyjb",
+          "name": "playwright-skill"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-01T07:51:29Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 59,
+                "text": "npx skills add lackeyjb/playwright-skill --skill playwright-skill --global --yes",
+                "context": "fence"
+              },
+              {
+                "line": 65,
+                "text": "npx skills add lackeyjb/playwright-skill --skill playwright-skill --yes",
+                "context": "fence"
+              },
+              {
+                "line": 71,
+                "text": "npx skills add lackeyjb/playwright-skill --skill playwright-skill --agent claude-code cursor --global --yes",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/vercel-labs/skills.git",
+            "sourceRepo": {
+              "owner": "vercel-labs",
+              "name": "skills"
+            },
+            "createdAt": "2016-10-06T18:56:01.340Z",
+            "latestVersion": "1.10.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "vercel-labs",
+            "name": "skills"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package skills is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "skills",
+              "lines": [
+                59,
+                65,
+                71
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "chrisvoncsefalvay",
+          "name": "claude-d3js-skill"
+        },
+        "canonical": {
+          "owner": "chrisvoncsefalvay",
+          "name": "claude-d3js-skill"
+        },
+        "status": "ok",
+        "readmePath": null,
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2025-10-18T02:29:55Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "K-Dense-AI",
+          "name": "claude-scientific-skills"
+        },
+        "canonical": {
+          "owner": "K-Dense-AI",
+          "name": "scientific-agent-skills"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "pypi",
+            "name": "scientific-agent-skills"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T09:22:48Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 173,
+                "text": "npx skills add K-Dense-AI/scientific-agent-skills",
+                "context": "fence"
+              },
+              {
+                "line": 243,
+                "text": "npx skills add",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/vercel-labs/skills.git",
+            "sourceRepo": {
+              "owner": "vercel-labs",
+              "name": "skills"
+            },
+            "createdAt": "2016-10-06T18:56:01.340Z",
+            "latestVersion": "1.10.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "vercel-labs",
+            "name": "skills"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package skills is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "skills",
+              "lines": [
+                173,
+                243
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "cisco-ai-skill-scanner",
+            "normalizedName": "cisco-ai-skill-scanner",
+            "version": null,
+            "pinned": false,
+            "runner": "uv pip install",
+            "occurrences": [
+              {
+                "line": 281,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 814,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "cisco-ai-skill-scanner",
+            "normalizedName": "cisco-ai-skill-scanner",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/cisco-ai-defense/skill-scanner",
+            "sourceRepo": {
+              "owner": "cisco-ai-defense",
+              "name": "skill-scanner"
+            },
+            "createdAt": "2026-01-29T02:08:10.719166Z",
+            "latestVersion": "2.3.3",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "cisco-ai-defense",
+            "name": "skill-scanner"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package cisco-ai-skill-scanner is not pinned to an exact version: no version is given.",
+              "ecosystem": "pypi",
+              "package": "cisco-ai-skill-scanner",
+              "lines": [
+                281,
+                814
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [
+        {
+          "kind": "pipe-to-shell",
+          "url": "[withheld until disclosure]",
+          "mutable": true,
+          "occurrences": [
+            {
+              "line": 321,
+              "text": "[withheld until disclosure]",
+              "context": "fence"
+            }
+          ]
+        },
+        {
+          "kind": "pipe-to-shell",
+          "url": "[withheld until disclosure]",
+          "mutable": true,
+          "occurrences": [
+            {
+              "line": 326,
+              "text": "[withheld until disclosure]",
+              "context": "fence"
+            }
+          ]
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "skipped",
+          "reason": "no-package",
+          "raw": "uv sync",
+          "line": 313
+        },
+        {
+          "kind": "skipped",
+          "reason": "no-package",
+          "raw": "[withheld until disclosure]",
+          "line": 331
+        },
+        {
+          "kind": "skipped",
+          "reason": "no-package",
+          "raw": "uv sync",
+          "line": 785
+        },
+        {
+          "kind": "skipped",
+          "reason": "placeholder",
+          "raw": "package-name",
+          "line": 847
+        }
+      ],
+      "findings": [
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "[withheld until disclosure]",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            321
+          ]
+        },
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "[withheld until disclosure]",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            326
+          ]
+        }
+      ],
+      "grade": "C"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "alonw0",
+          "name": "web-asset-generator"
+        },
+        "canonical": {
+          "owner": "alonw0",
+          "name": "web-asset-generator"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-01-28T09:11:01Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "Pillow",
+            "normalizedName": "pillow",
+            "version": null,
+            "pinned": false,
+            "runner": "pip install",
+            "occurrences": [
+              {
+                "line": 65,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 93,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "pillow",
+            "normalizedName": "pillow",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/python-pillow/Pillow",
+            "sourceRepo": {
+              "owner": "python-pillow",
+              "name": "Pillow"
+            },
+            "createdAt": "2010-07-31T06:23:55.860541Z",
+            "latestVersion": "13.0.0",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "python-pillow",
+            "name": "Pillow"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package Pillow is not pinned to an exact version: no version is given.",
+              "ecosystem": "pypi",
+              "package": "Pillow",
+              "lines": [
+                65,
+                93
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "pilmoji",
+            "normalizedName": "pilmoji",
+            "version": null,
+            "pinned": false,
+            "runner": "pip install",
+            "occurrences": [
+              {
+                "line": 68,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 94,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "pilmoji",
+            "normalizedName": "pilmoji",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/jay3332/pilmoji",
+            "sourceRepo": {
+              "owner": "jay3332",
+              "name": "pilmoji"
+            },
+            "createdAt": "2021-05-13T23:38:43.582427Z",
+            "latestVersion": "2.0.5",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "jay3332",
+            "name": "pilmoji"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package pilmoji is not pinned to an exact version: no version is given.",
+              "ecosystem": "pypi",
+              "package": "pilmoji",
+              "lines": [
+                68,
+                94
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "emoji",
+            "normalizedName": "emoji",
+            "version": "<2.0.0",
+            "pinned": false,
+            "runner": "pip install",
+            "occurrences": [
+              {
+                "line": 68,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 94,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 247,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "emoji",
+            "normalizedName": "emoji",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/carpedm20/emoji/",
+            "sourceRepo": {
+              "owner": "carpedm20",
+              "name": "emoji"
+            },
+            "createdAt": "2014-08-18T08:46:50.523393Z",
+            "latestVersion": "2.16.0",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "carpedm20",
+            "name": "emoji"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package emoji is not pinned to an exact version: it is written as \"<2.0.0\".",
+              "ecosystem": "pypi",
+              "package": "emoji",
+              "lines": [
+                68,
+                94,
+                247
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "asklokesh",
+          "name": "claudeskill-loki-mode"
+        },
+        "canonical": {
+          "owner": "asklokesh",
+          "name": "loki-mode"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "loki-mode"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T11:34:46Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "loki-mode",
+            "normalizedName": "loki-mode",
+            "version": null,
+            "pinned": false,
+            "runner": "npm install",
+            "occurrences": [
+              {
+                "line": 21,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 24,
+                "text": "[withheld until disclosure]",
+                "context": "inline"
+              },
+              {
+                "line": 29,
+                "text": "npx loki-mode start # no git repo: a real receipt, no key, no spend",
+                "context": "fence"
+              },
+              {
+                "line": 30,
+                "text": "npx loki-mode tour # the same receipt when you are already inside a repo",
+                "context": "fence"
+              },
+              {
+                "line": 36,
+                "text": "npx loki-mode wow # a provider is ready: one tiny real task in a temp repo, its own receipt",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "own",
+          "package": {
+            "ecosystem": "npm",
+            "name": "loki-mode",
+            "normalizedName": "loki-mode",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/asklokesh/loki-mode.git",
+            "sourceRepo": {
+              "owner": "asklokesh",
+              "name": "loki-mode"
+            },
+            "createdAt": "2026-01-24T04:12:11.445Z",
+            "latestVersion": "11.200.0",
+            "deprecated": false,
+            "provenance": false
+          },
+          "sourceRepoCanonical": {
+            "owner": "asklokesh",
+            "name": "loki-mode"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package loki-mode is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "loki-mode",
+              "lines": [
+                21,
+                24,
+                29,
+                30,
+                36
+              ]
+            },
+            {
+              "code": "NO_PROVENANCE",
+              "severity": "info",
+              "message": "The latest version of the npm package loki-mode has no provenance attestation.",
+              "ecosystem": "npm",
+              "package": "loki-mode",
+              "lines": [
+                21,
+                24,
+                29,
+                30,
+                36
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [
+        {
+          "kind": "skipped",
+          "reason": "no-package",
+          "raw": "[withheld until disclosure]",
+          "line": 188
+        }
+      ],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "trailofbits",
+          "name": "skills"
+        },
+        "canonical": {
+          "owner": "trailofbits",
+          "name": "skills"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-02T16:36:49Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "zarazhangrui",
+          "name": "frontend-slides"
+        },
+        "canonical": {
+          "owner": "zarazhangrui",
+          "name": "frontend-slides"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-06-23T20:08:19Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "expo",
+          "name": "skills"
+        },
+        "canonical": {
+          "owner": "expo",
+          "name": "skills"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "expo-skills"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T18:07:31Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "version": "latest",
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 37,
+                "text": "npx skills@latest add expo/skills --skill '*'",
+                "context": "fence"
+              },
+              {
+                "line": 81,
+                "text": "npx skills@latest update",
+                "context": "fence"
+              },
+              {
+                "line": 87,
+                "text": "npx skills@latest update expo-router",
+                "context": "fence"
+              },
+              {
+                "line": 168,
+                "text": "npx skills@latest add expo/skills --skill '*'",
+                "context": "inline"
+              },
+              {
+                "line": 172,
+                "text": "npx skills@latest add expo/skills --skill '*'",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/vercel-labs/skills.git",
+            "sourceRepo": {
+              "owner": "vercel-labs",
+              "name": "skills"
+            },
+            "createdAt": "2016-10-06T18:56:01.340Z",
+            "latestVersion": "1.10.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "vercel-labs",
+            "name": "skills"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package skills is not pinned to an exact version: it is written as \"latest\".",
+              "ecosystem": "npm",
+              "package": "skills",
+              "lines": [
+                37,
+                81,
+                87,
+                168,
+                172
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "expo",
+            "normalizedName": "expo",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 160,
+                "text": "[withheld until disclosure]",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "npm",
+            "name": "expo",
+            "normalizedName": "expo",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/expo/expo.git",
+            "sourceRepo": {
+              "owner": "expo",
+              "name": "expo"
+            },
+            "createdAt": "2013-05-27T20:07:14.149Z",
+            "latestVersion": "58.1.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "expo",
+            "name": "expo"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package expo is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "expo",
+              "lines": [
+                160
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "gsd-build",
+          "name": "get-shit-done"
+        },
+        "canonical": {
+          "owner": "gsd-build",
+          "name": "get-shit-done"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "get-shit-done-cc"
+          }
+        ],
+        "archived": true,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-05-31T17:46:54Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "REPO_ARCHIVED",
+          "severity": "medium",
+          "message": "The repo gsd-build/get-shit-done is archived on GitHub.",
+          "ecosystem": null,
+          "package": null,
+          "lines": []
+        }
+      ],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "yusufkaraaslan",
+          "name": "Skill_Seekers"
+        },
+        "canonical": {
+          "owner": "yusufkaraaslan",
+          "name": "Skill_Seekers"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "pypi",
+            "name": "skill-seekers"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T16:05:33Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "pypi",
+            "name": "skill-seekers",
+            "normalizedName": "skill-seekers",
+            "version": null,
+            "pinned": false,
+            "runner": "pip install",
+            "occurrences": [
+              {
+                "line": 38,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 103,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 104,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 105,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              },
+              {
+                "line": 106,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "own",
+          "package": {
+            "ecosystem": "pypi",
+            "name": "skill-seekers",
+            "normalizedName": "skill-seekers",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "https://github.com/yusufkaraaslan/Skill_Seekers",
+            "sourceRepo": {
+              "owner": "yusufkaraaslan",
+              "name": "Skill_Seekers"
+            },
+            "createdAt": "2025-11-11T18:16:35.512872Z",
+            "latestVersion": "3.11.0",
+            "deprecated": false,
+            "provenance": null
+          },
+          "sourceRepoCanonical": {
+            "owner": "yusufkaraaslan",
+            "name": "Skill_Seekers"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The PyPI package skill-seekers is not pinned to an exact version: no version is given.",
+              "ecosystem": "pypi",
+              "package": "skill-seekers",
+              "lines": [
+                38,
+                103,
+                104,
+                105,
+                106
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "B"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "anthropics",
+          "name": "claude-cookbooks"
+        },
+        "canonical": {
+          "owner": "anthropics",
+          "name": "claude-cookbooks"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "pypi",
+            "name": "anthropic-cookbook"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-11-20T22:16:45Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    }
+  ],
+  "summary": {
+    "reposLinked": 17,
+    "reposFetched": 17,
+    "reposWithReadme": 16,
+    "reposWithCommands": 7,
+    "commands": 12,
+    "commandsByEcosystem": {
+      "npm": 6,
+      "pypi": 6
+    },
+    "uniquePackages": 8,
+    "findingsByCode": {
+      "CLAIMABLE": 0,
+      "UNREGISTERED": 0,
+      "IDENTITY_MISMATCH": 0,
+      "NO_SOURCE_LINK": 0,
+      "NEW_PACKAGE": 0,
+      "DEPRECATED": 0,
+      "PIPE_TO_SHELL": 2,
+      "UNPINNED": 12,
+      "NO_PROVENANCE": 1,
+      "REPO_ARCHIVED": 2,
+      "REPO_GONE": 0
+    },
+    "reposByGrade": {
+      "A": 0,
+      "B": 6,
+      "C": 1,
+      "D": 0,
+      "F": 0,
+      "N/A": 10
+    },
+    "pipeToShell": 2,
+    "reposFailed": 0,
+    "lookupsFailed": 0
+  },
+  "grade": "A"
+}

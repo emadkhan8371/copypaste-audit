@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "copypaste-audit",
+    "version": "0.1.0"
+  },
+  "auditedAt": "2026-12-07T21:48:31.650Z",
+  "tokenUsed": true,
+  "source": {
+    "input": "VoltAgent/awesome-claude-code-subagents",
+    "kind": "github-repo",
+    "repo": {
+      "owner": "VoltAgent",
+      "name": "awesome-claude-code-subagents"
+    }
+  },
+  "repos": [
+    {
+      "repo": {
+        "ref": {
+          "owner": "VoltAgent",
+          "name": "voltagent"
+        },
+        "canonical": {
+          "owner": "VoltAgent",
+          "name": "voltagent"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "voltagent"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T18:32:17Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "VoltAgent",
+          "name": "official-mcp-servers"
+        },
+        "canonical": {
+          "owner": "VoltAgent",
+          "name": "official-mcp-servers"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T06:00:29Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "agiletec-inc",
+          "name": "airis-mcp-gateway"
+        },
+        "canonical": {
+          "owner": "agiletec-inc",
+          "name": "airis-mcp-gateway"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "airis-mcp-gateway"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-11-28T11:33:50Z"
+      },
+      "commands": [],
+      "pipeToShell": [
+        {
+          "kind": "pipe-to-shell",
+          "url": "[withheld until disclosure]",
+          "mutable": true,
+          "occurrences": [
+            {
+              "line": 11,
+              "text": "[withheld until disclosure]",
+              "context": "fence"
+            }
+          ]
+        }
+      ],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "[withheld until disclosure]",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            11
+          ]
+        }
+      ],
+      "grade": "C"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "modu-ai",
+          "name": "moai-adk"
+        },
+        "canonical": {
+          "owner": "modu-ai",
+          "name": "moai-adk"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T21:05:21Z"
+      },
+      "commands": [],
+      "pipeToShell": [
+        {
+          "kind": "pipe-to-shell",
+          "url": "[withheld until disclosure]",
+          "mutable": true,
+          "occurrences": [
+            {
+              "line": 244,
+              "text": "[withheld until disclosure]",
+              "context": "fence"
+            }
+          ]
+        },
+        {
+          "kind": "pipe-to-shell",
+          "url": "[withheld until disclosure]",
+          "mutable": true,
+          "occurrences": [
+            {
+              "line": 250,
+              "text": "[withheld until disclosure]",
+              "context": "fence"
+            }
+          ]
+        }
+      ],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "[withheld until disclosure]",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            244
+          ]
+        },
+        {
+          "code": "PIPE_TO_SHELL",
+          "severity": "medium",
+          "message": "[withheld until disclosure]",
+          "ecosystem": null,
+          "package": null,
+          "lines": [
+            250
+          ]
+        }
+      ],
+      "grade": "C"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "sathish316",
+          "name": "pied-piper"
+        },
+        "canonical": {
+          "owner": "sathish316",
+          "name": "pied-piper"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-08-05T17:45:47Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "taskade",
+          "name": "mcp"
+        },
+        "canonical": {
+          "owner": "taskade",
+          "name": "mcp"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [
+          {
+            "ecosystem": "npm",
+            "name": "@taskade/mcp"
+          }
+        ],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-12-07T14:22:38Z"
+      },
+      "commands": [
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "@taskade/mcp-server",
+            "normalizedName": "@taskade/mcp-server",
+            "version": null,
+            "pinned": false,
+            "runner": "json:npx",
+            "occurrences": [
+              {
+                "line": 29,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              },
+              {
+                "line": 153,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "inline"
+              },
+              {
+                "line": 583,
+                "text": "npx @modelcontextprotocol/inspector -e TASKADE_API_KEY=your-api-key-here -- npx -y @taskade/mcp-server",
+                "context": "fence"
+              },
+              {
+                "line": 589,
+                "text": "npx @modelcontextprotocol/inspector --cli -e TASKADE_API_KEY=your-api-key-here --method tools/list -- npx -y @taskade/mcp-server",
+                "context": "fence"
+              },
+              {
+                "line": 606,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "inline"
+              },
+              {
+                "line": 607,
+                "text": "npx -y @taskade/mcp-server --legacy",
+                "context": "inline"
+              },
+              {
+                "line": 622,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "inline"
+              },
+              {
+                "line": 664,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              },
+              {
+                "line": 677,
+                "text": "claude mcp add --transport stdio taskade --env TASKADE_API_KEY=your-api-key-here -- npx -y @taskade/mcp-server",
+                "context": "fence"
+              },
+              {
+                "line": 688,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              },
+              {
+                "line": 708,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              },
+              {
+                "line": 728,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              },
+              {
+                "line": 755,
+                "text": "npx -y @taskade/mcp-server",
+                "context": "json"
+              }
+            ]
+          },
+          "role": "own",
+          "package": {
+            "ecosystem": "npm",
+            "name": "@taskade/mcp-server",
+            "normalizedName": "@taskade/mcp-server",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/taskade/mcp.git",
+            "sourceRepo": {
+              "owner": "taskade",
+              "name": "mcp"
+            },
+            "createdAt": "2025-05-30T07:15:08.964Z",
+            "latestVersion": "1.0.0",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "taskade",
+            "name": "mcp"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package @taskade/mcp-server is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "@taskade/mcp-server",
+              "lines": [
+                29,
+                153,
+                583,
+                589,
+                606,
+                607,
+                622,
+                664,
+                677,
+                688,
+                708,
+                728,
+                755
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "@taskade/cli",
+            "normalizedName": "@taskade/cli",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 101,
+                "text": "npx @taskade/cli plug <client>",
+                "context": "fence"
+              },
+              {
+                "line": 537,
+                "text": "npx @taskade/cli doctor",
+                "context": "fence"
+              },
+              {
+                "line": 564,
+                "text": "npx @taskade/cli doctor",
+                "context": "inline"
+              },
+              {
+                "line": 1172,
+                "text": "npx @taskade/cli plug <client>",
+                "context": "inline"
+              },
+              {
+                "line": 1172,
+                "text": "npx @taskade/cli doctor",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "npm",
+            "name": "@taskade/cli",
+            "normalizedName": "@taskade/cli",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/taskade/cli.git",
+            "sourceRepo": {
+              "owner": "taskade",
+              "name": "cli"
+            },
+            "createdAt": "2026-11-18T23:15:45.439Z",
+            "latestVersion": "0.2.0",
+            "deprecated": false,
+            "provenance": false
+          },
+          "sourceRepoCanonical": {
+            "owner": "taskade",
+            "name": "cli"
+          },
+          "findings": [
+            {
+              "code": "NEW_PACKAGE",
+              "severity": "medium",
+              "message": "The npm package @taskade/cli was first published 18 days before this audit (2026-11-18).",
+              "ecosystem": "npm",
+              "package": "@taskade/cli",
+              "lines": [
+                101,
+                537,
+                564,
+                1172,
+                1172
+              ]
+            },
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package @taskade/cli is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "@taskade/cli",
+              "lines": [
+                101,
+                537,
+                564,
+                1172,
+                1172
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 111,
+                "text": "npx skills add taskade/skills",
+                "context": "fence"
+              },
+              {
+                "line": 216,
+                "text": "npx skills add taskade/skills",
+                "context": "inline"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "skills",
+            "normalizedName": "skills",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/vercel-labs/skills.git",
+            "sourceRepo": {
+              "owner": "vercel-labs",
+              "name": "skills"
+            },
+            "createdAt": "2016-10-06T18:56:01.340Z",
+            "latestVersion": "1.10.1",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "vercel-labs",
+            "name": "skills"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package skills is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "skills",
+              "lines": [
+                111,
+                216
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "mcp-remote",
+            "normalizedName": "mcp-remote",
+            "version": null,
+            "pinned": false,
+            "runner": "json:npx",
+            "occurrences": [
+              {
+                "line": 393,
+                "text": "npx -y mcp-remote https://www.taskade.com/mcp",
+                "context": "json"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "mcp-remote",
+            "normalizedName": "mcp-remote",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/punkpeye/mcp-remote.git",
+            "sourceRepo": {
+              "owner": "punkpeye",
+              "name": "mcp-remote"
+            },
+            "createdAt": "2025-03-17T03:34:26.182Z",
+            "latestVersion": "0.18.0",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "punkpeye",
+            "name": "mcp-remote"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package mcp-remote is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "mcp-remote",
+              "lines": [
+                393
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/inspector",
+            "normalizedName": "@modelcontextprotocol/inspector",
+            "version": null,
+            "pinned": false,
+            "runner": "npx",
+            "occurrences": [
+              {
+                "line": 583,
+                "text": "npx @modelcontextprotocol/inspector -e TASKADE_API_KEY=your-api-key-here -- npx -y @taskade/mcp-server",
+                "context": "fence"
+              },
+              {
+                "line": 589,
+                "text": "npx @modelcontextprotocol/inspector --cli -e TASKADE_API_KEY=your-api-key-here --method tools/list -- npx -y @taskade/mcp-server",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "helper",
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/inspector",
+            "normalizedName": "@modelcontextprotocol/inspector",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/modelcontextprotocol/inspector.git",
+            "sourceRepo": {
+              "owner": "modelcontextprotocol",
+              "name": "inspector"
+            },
+            "createdAt": "2024-11-19T19:27:34.382Z",
+            "latestVersion": "2.18.0",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "modelcontextprotocol",
+            "name": "inspector"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package @modelcontextprotocol/inspector is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "@modelcontextprotocol/inspector",
+              "lines": [
+                583,
+                589
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "@taskade/mcp-openapi-codegen",
+            "normalizedName": "@taskade/mcp-openapi-codegen",
+            "version": null,
+            "pinned": false,
+            "runner": "npm install",
+            "occurrences": [
+              {
+                "line": 1078,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "own",
+          "package": {
+            "ecosystem": "npm",
+            "name": "@taskade/mcp-openapi-codegen",
+            "normalizedName": "@taskade/mcp-openapi-codegen",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git+https://github.com/taskade/mcp.git",
+            "sourceRepo": {
+              "owner": "taskade",
+              "name": "mcp"
+            },
+            "createdAt": "2025-05-30T07:15:09.680Z",
+            "latestVersion": "0.0.9",
+            "deprecated": false,
+            "provenance": true
+          },
+          "sourceRepoCanonical": {
+            "owner": "taskade",
+            "name": "mcp"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package @taskade/mcp-openapi-codegen is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "@taskade/mcp-openapi-codegen",
+              "lines": [
+                1078
+              ]
+            }
+          ]
+        },
+        {
+          "command": {
+            "kind": "registry",
+            "ecosystem": "npm",
+            "name": "@readme/openapi-parser",
+            "normalizedName": "@readme/openapi-parser",
+            "version": null,
+            "pinned": false,
+            "runner": "npm install",
+            "occurrences": [
+              {
+                "line": 1078,
+                "text": "[withheld until disclosure]",
+                "context": "fence"
+              }
+            ]
+          },
+          "role": "unknown",
+          "package": {
+            "ecosystem": "npm",
+            "name": "@readme/openapi-parser",
+            "normalizedName": "@readme/openapi-parser",
+            "status": "found",
+            "claimability": null,
+            "similarTo": null,
+            "sourceUrl": "git://github.com/readmeio/oas.git",
+            "sourceRepo": {
+              "owner": "readmeio",
+              "name": "oas"
+            },
+            "createdAt": "2021-10-18T21:32:19.098Z",
+            "latestVersion": "11.0.0",
+            "deprecated": false,
+            "provenance": false
+          },
+          "sourceRepoCanonical": {
+            "owner": "readmeio",
+            "name": "oas"
+          },
+          "findings": [
+            {
+              "code": "UNPINNED",
+              "severity": "low",
+              "message": "The npm package @readme/openapi-parser is not pinned to an exact version: no version is given.",
+              "ecosystem": "npm",
+              "package": "@readme/openapi-parser",
+              "lines": [
+                1078
+              ]
+            }
+          ]
+        }
+      ],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "C"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "connerlambden",
+          "name": "bgpt-mcp"
+        },
+        "canonical": null,
+        "status": "not-found",
+        "readmePath": null,
+        "manifestNames": [],
+        "archived": null,
+        "isFork": null,
+        "parent": null,
+        "pushedAt": null
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [
+        {
+          "code": "REPO_GONE",
+          "severity": "medium",
+          "message": "The repo connerlambden/bgpt-mcp returns 404: it no longer exists or is not public.",
+          "ecosystem": null,
+          "package": null,
+          "lines": []
+        }
+      ],
+      "grade": "N/A"
+    },
+    {
+      "repo": {
+        "ref": {
+          "owner": "VoltAgent",
+          "name": "awesome-codex-subagents"
+        },
+        "canonical": {
+          "owner": "VoltAgent",
+          "name": "awesome-codex-subagents"
+        },
+        "status": "ok",
+        "readmePath": "README.md",
+        "manifestNames": [],
+        "archived": false,
+        "isFork": false,
+        "parent": null,
+        "pushedAt": "2026-11-02T06:51:46Z"
+      },
+      "commands": [],
+      "pipeToShell": [],
+      "skipped": [],
+      "findings": [],
+      "grade": "N/A"
+    }
+  ],
+  "summary": {
+    "reposLinked": 8,
+    "reposFetched": 8,
+    "reposWithReadme": 7,
+    "reposWithCommands": 1,
+    "commands": 7,
+    "commandsByEcosystem": {
+      "npm": 7,
+      "pypi": 0
+    },
+    "uniquePackages": 7,
+    "findingsByCode": {
+      "CLAIMABLE": 0,
+      "UNREGISTERED": 0,
+      "IDENTITY_MISMATCH": 0,
+      "NO_SOURCE_LINK": 0,
+      "NEW_PACKAGE": 1,
+      "DEPRECATED": 0,
+      "PIPE_TO_SHELL": 3,
+      "UNPINNED": 7,
+      "NO_PROVENANCE": 0,
+      "REPO_ARCHIVED": 0,
+      "REPO_GONE": 1
+    },
+    "reposByGrade": {
+      "A": 0,
+      "B": 0,
+      "C": 3,
+      "D": 0,
+      "F": 0,
+      "N/A": 5
+    },
+    "pipeToShell": 3,
+    "reposFailed": 0,
+    "lookupsFailed": 0
+  },
+  "grade": "A"
+}

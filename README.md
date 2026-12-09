@@ -99,11 +99,14 @@ Repos linked from several lists are counted once.
 ## Disclosure
 
 The names of the claimable and unregistered packages, and of the repos whose READMEs contain them,
-are withheld from the published data until the disclosure date, so maintainers can fix their
-READMEs first. They appear as `withheld repo #n`. Every count is published now. If you maintain an
-MCP server or skill, run the tool on your own README: it takes a second.
+are withheld from the published data, so this page is not a shopping list. They appear as
+`withheld repo #n`. Every count is published. If you maintain an MCP server or skill, run the tool
+on your own README: it takes a second.
 
-Nothing in this project registers, reserves or squats any name it finds.
+Nothing in this project registers, reserves or squats any name it finds. If you find one of these
+names yourself, don't be stupid: publishing under a name someone else's README points at is
+squatting, it breaks npm's and PyPI's rules, and it puts your code on the machine of everyone who
+follows that README. Tell the maintainer instead.
 
 ## Limitations
 

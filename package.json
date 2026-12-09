@@ -1,6 +1,6 @@
 {
   "name": "hijackable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Audit the install commands that awesome-lists tell people (and agents) to copy-paste.",
   "type": "module",
   "license": "MIT",

@@ -8,7 +8,7 @@ looks packages up on npm / PyPI and GitHub and never installs or executes anythi
 - **MCP server** (`hijackable-mcp`): exposes three read-only tools, `check_install_command`,
   `audit_repo` and `audit_list`.
 
-Every snippet below pins `hijackable@0.1.0`. Pinning is the point of the tool; bump it on purpose.
+Every snippet below pins `hijackable@0.1.1`. Pinning is the point of the tool; bump it on purpose.
 
 ## Claude Code skill
 
@@ -21,7 +21,7 @@ mkdir -p ~/.claude/skills/hijackable
 cp skill/SKILL.md ~/.claude/skills/hijackable/
 ```
 
-Restart Claude Code. The skill runs `npx -y hijackable@0.1.0 check '<command>'`, or uses the MCP
+Restart Claude Code. The skill runs `npx -y hijackable@0.1.1 check '<command>'`, or uses the MCP
 tools below when they are connected.
 
 ## MCP server
@@ -36,13 +36,13 @@ for 24 hours.
 ### Claude Code
 
 ```sh
-claude mcp add hijackable -- npx -y -p hijackable@0.1.0 hijackable-mcp
+claude mcp add hijackable -- npx -y -p hijackable@0.1.1 hijackable-mcp
 ```
 
 With a token:
 
 ```sh
-claude mcp add hijackable -e GITHUB_TOKEN=<your-token> -- npx -y -p hijackable@0.1.0 hijackable-mcp
+claude mcp add hijackable -e GITHUB_TOKEN=<your-token> -- npx -y -p hijackable@0.1.1 hijackable-mcp
 ```
 
 ### Claude Desktop
@@ -54,7 +54,7 @@ In `claude_desktop_config.json` (Settings → Developer → Edit Config):
   "mcpServers": {
     "hijackable": {
       "command": "npx",
-      "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"]
+      "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"]
     }
   }
 }
@@ -69,7 +69,7 @@ In `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
   "mcpServers": {
     "hijackable": {
       "command": "npx",
-      "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"]
+      "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"]
     }
   }
 }

@@ -19,7 +19,7 @@ method fixed in advance in [`PREREG.md`](PREREG.md) · definitions in [`DEFINITI
 ## Check a command before you run it
 
 ```console
-$ npx hijackable@0.1.0 check 'npx -y cpa-demo-unclaimed'
+$ npx hijackable@0.1.1 check 'npx -y cpa-demo-unclaimed'
 Findings
    CLAIMABLE  npm:cpa-demo-unclaimed  No npm package named cpa-demo-unclaimed exists,
               and no existing name blocks it: anyone can register it.  (L1)
@@ -30,9 +30,9 @@ Findings
 Audit a whole awesome-list (every linked repo, one hop) or a single repo:
 
 ```sh
-npx hijackable@0.1.0 punkpeye/awesome-mcp-servers --limit 100
-npx hijackable@0.1.0 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
-npx hijackable@0.1.0 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
+npx hijackable@0.1.1 punkpeye/awesome-mcp-servers --limit 100
+npx hijackable@0.1.1 repo owner/name --fail-on high      # exit 1 in CI on high+ findings
+npx hijackable@0.1.1 owner/list --json > report.json     # or --md; --badge grade.svg writes a badge
 ```
 
 Set `GITHUB_TOKEN` (or `GH_TOKEN`) to enable the archived / gone / identity checks. The tool never
@@ -41,7 +41,7 @@ installs or runs anything it reads; it only queries GitHub, npm and PyPI.
 ### For agents (MCP)
 
 ```json
-{ "mcpServers": { "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.0", "hijackable-mcp"] } } }
+{ "mcpServers": { "hijackable": { "command": "npx", "args": ["-y", "-p", "hijackable@0.1.1", "hijackable-mcp"] } } }
 ```
 
 Tools: `check_install_command`, `audit_repo`, `audit_list` (read-only). A Claude skill that tells
